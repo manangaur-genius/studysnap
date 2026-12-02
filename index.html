@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>StudySnap ⚡ AI Quiz, Photo Snap & Voice Tutor</title>
+  <title>StudySnap ⚡ Quiz Arcade & Snap AI Tutor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -64,7 +64,7 @@
       z-index: 100;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       transform: translateX(-100%);
       transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -80,13 +80,13 @@
 
     .new-snap-btn {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 99px;
       background: var(--surface-hover);
       border: 1px solid var(--border);
       color: var(--primary);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -125,20 +125,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      transition: 0.15s;
     }
-    .history-item:hover {
-      background: var(--surface-hover);
-      border-color: var(--border);
-    }
-    .history-item span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .history-item:hover { background: var(--surface-hover); border-color: var(--border); }
+    .history-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* =========================================
-       TOP HEADER (GEMINI HEADER + TOP-LEFT BACK)
+       TOP HEADER
        ========================================= */
     .topbar {
       width: 100%;
@@ -151,11 +143,7 @@
       gap: 10px;
     }
 
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
 
     .back-btn {
       background: var(--surface-hover);
@@ -170,7 +158,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: 0.2s;
     }
     .back-btn:hover { background: rgba(0, 245, 212, 0.12); }
 
@@ -186,11 +173,7 @@
       cursor: pointer;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
       background: var(--surface);
@@ -203,7 +186,6 @@
       font-size: 1rem;
       display: grid;
       place-items: center;
-      transition: 0.2s;
     }
     .icon-btn:hover { border-color: var(--primary); }
 
@@ -222,7 +204,6 @@
       gap: 6px;
     }
 
-    /* Main Container */
     .main-wrap {
       width: 100%;
       max-width: 680px;
@@ -234,21 +215,28 @@
       gap: 14px;
     }
 
-    /* Ad Slot */
+    /* =========================================
+       ADSTERRA AD SLOTS (HOME, SNAP AI, RESULTS)
+       ========================================= */
     .ad-slot {
       width: 100%;
       min-height: 54px;
-      max-height: 92px;
       background: rgba(255, 255, 255, 0.02);
       border: 1px dashed var(--border);
       border-radius: 12px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-size: 11px;
+      padding: 4px;
+      text-align: center;
+    }
+    .ad-label {
+      font-size: 10px;
       color: #475569;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
     }
 
     /* =========================================
@@ -257,8 +245,8 @@
     .gemini-home {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      padding-top: 8px;
+      gap: 16px;
+      padding-top: 4px;
       animation: fadeIn 0.3s ease;
     }
 
@@ -267,25 +255,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .greeting-box {
-      text-align: left;
-      padding: 4px 4px 0;
-    }
-
     .greeting-title {
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 700;
       line-height: 1.18;
       background: linear-gradient(90deg, #60a5fa, #c084fc, var(--primary));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .greeting-sub {
-      font-size: 0.98rem;
-      color: var(--muted);
-    }
+    .greeting-sub { font-size: 0.94rem; color: var(--muted); }
 
     .challenge-banner {
       background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(0, 245, 212, 0.16));
@@ -298,11 +278,51 @@
       gap: 8px;
     }
 
+    /* Mode Switcher Pill Bar (Quiz Mode vs Ask Snap AI) */
+    .engine-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+
+    .engine-tab {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .engine-tab.active[data-engine="quiz"] {
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--primary);
+      box-shadow: 0 2px 10px rgba(0, 245, 212, 0.12);
+    }
+
+    .engine-tab.active[data-engine="snap"] {
+      background: rgba(139, 92, 246, 0.22);
+      color: #ddd6fe;
+      box-shadow: 0 2px 10px rgba(139, 92, 246, 0.18);
+    }
+
     /* Floating Gemini Prompt Box */
     .gemini-prompt-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 26px;
+      border-radius: 24px;
       padding: 14px 16px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -314,7 +334,11 @@
       box-shadow: 0 0 0 3px var(--primary-glow), 0 18px 40px rgba(0, 0, 0, 0.5);
     }
 
-    /* Attachment Preview Badge (Photo or Notes mode) */
+    .gemini-prompt-box.snap-active:focus-within {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25), 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
     .attachment-bar {
       display: flex;
       flex-wrap: wrap;
@@ -334,22 +358,8 @@
       align-items: center;
       gap: 8px;
     }
-
-    .attach-chip img {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      object-fit: cover;
-    }
-
-    .attach-remove {
-      background: none;
-      border: none;
-      color: var(--danger);
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
+    .attach-chip img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
+    .attach-remove { background: none; border: none; color: var(--danger); font-weight: 700; cursor: pointer; font-size: 0.95rem; }
 
     .prompt-textarea {
       width: 100%;
@@ -361,8 +371,8 @@
       line-height: 1.45;
       resize: none;
       outline: none;
-      min-height: 48px;
-      max-height: 160px;
+      min-height: 52px;
+      max-height: 170px;
     }
 
     .prompt-toolbar {
@@ -393,22 +403,12 @@
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: 0.15s;
     }
     .circle-tool-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .circle-tool-btn.listening {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #fff;
-      animation: pulse 1s infinite;
-    }
+    .circle-tool-btn.listening { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1s infinite; }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
-    /* + Attachment Popover Menu */
     .plus-menu {
       position: absolute;
       bottom: 46px;
@@ -417,7 +417,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 6px;
-      width: 220px;
+      width: 230px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.6);
       z-index: 30;
       display: flex;
@@ -432,7 +432,7 @@
       padding: 10px 12px;
       border-radius: 10px;
       text-align: left;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
       display: flex;
@@ -445,7 +445,7 @@
       background: var(--surface-hover);
       border: 1px solid var(--border);
       color: var(--primary);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 99px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -467,17 +467,20 @@
       align-items: center;
       gap: 6px;
       box-shadow: 0 4px 16px var(--primary-glow);
-      transition: 0.15s;
+    }
+    .send-btn.snap-mode-btn {
+      background: linear-gradient(135deg, #a78bfa, #6366f1);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
     }
     .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Gemini Suggestion Cards Grid */
+    /* Suggestion Cards */
     .suggestion-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
-
     @media (max-width: 480px) {
       .suggestion-grid { grid-template-columns: 1fr; }
       .greeting-title { font-size: 1.65rem; }
@@ -497,11 +500,7 @@
       gap: 10px;
       transition: 0.2s;
     }
-    .suggest-card:hover {
-      background: var(--surface-hover);
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
+    .suggest-card:hover { background: var(--surface-hover); border-color: var(--primary); transform: translateY(-2px); }
     .suggest-title { font-size: 0.86rem; font-weight: 600; }
     .suggest-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
     .suggest-icon {
@@ -515,14 +514,13 @@
       flex-shrink: 0;
     }
 
-    /* Offline CBSE Deck Bar */
+    /* Offline Panel */
     .offline-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px 16px;
     }
-
     .panel-label {
       font-size: 0.74rem;
       font-weight: 700;
@@ -533,55 +531,15 @@
       display: flex;
       justify-content: space-between;
     }
-
-    .cbse-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .cbse-select {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      outline: none;
-    }
-
-    .mini-play-btn {
-      background: var(--surface-hover);
-      border: 1px solid var(--primary);
-      color: var(--primary);
-      padding: 0 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .cbse-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; }
+    .cbse-select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; outline: none; }
+    .mini-play-btn { background: var(--surface-hover); border: 1px solid var(--primary); color: var(--primary); padding: 0 16px; border-radius: 12px; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .chip:hover { border-color: var(--accent); color: var(--accent); }
 
     /* =========================================
-       CARDS FOR GAMEPLAY, RESULTS, FLASHCARDS
+       SHARED CARD CONTAINER
        ========================================= */
     .card {
       background: var(--surface);
@@ -592,7 +550,93 @@
       animation: fadeIn 0.25s ease;
     }
 
-    /* Gameplay HUD + STOP TIMER BUTTON */
+    /* =========================================
+       SCREEN 2: "SNAP AI" OPEN CHAT & ANSWER SCREEN
+       ========================================= */
+    .snap-chat-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .snap-user-bubble {
+      align-self: flex-end;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 18px 18px 4px 18px;
+      padding: 12px 15px;
+      max-width: 88%;
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    .snap-user-bubble img {
+      max-width: 180px;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .snap-ai-bubble {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.12), var(--bg));
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 18px 18px 18px 4px;
+      padding: 16px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .snap-badge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #c4b5fd;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .snap-answer-body {
+      white-space: pre-line;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .snap-takeaway {
+      background: rgba(0, 245, 212, 0.08);
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #ccfbf1;
+      margin-bottom: 12px;
+    }
+
+    .snap-followup-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .snap-followup-input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .snap-followup-input:focus { border-color: var(--secondary); }
+
+    /* =========================================
+       SCREEN 3: QUIZ GAMEPLAY + STOP TIMER
+       ========================================= */
     .hud {
       display: flex;
       justify-content: space-between;
@@ -611,7 +655,6 @@
       font-weight: 700;
       border: 1px solid var(--border);
     }
-
     .streak-badge { color: var(--accent); border-color: rgba(245, 158, 11, 0.4); }
     .score-badge { color: var(--primary); }
 
@@ -625,17 +668,9 @@
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: 0.15s;
     }
-    .pause-btn.paused {
-      background: var(--accent);
-      color: #05080f;
-    }
+    .pause-btn.paused { background: var(--accent); color: #05080f; }
 
-    /* Ghost Race Bar */
     .ghost-bar {
       background: rgba(139, 92, 246, 0.12);
       border: 1px solid rgba(139, 92, 246, 0.35);
@@ -649,46 +684,14 @@
       align-items: center;
     }
 
-    .timer-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-
-    .timer-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      transition: width 0.1s linear, background 0.3s;
-    }
+    .timer-track { width: 100%; height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+    .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.1s linear, background 0.3s; }
     .timer-fill.danger { background: var(--danger); }
     .timer-fill.paused-bar { background: var(--accent); }
+    .pause-notice { font-size: 0.74rem; color: var(--accent); text-align: right; margin-bottom: 10px; }
 
-    .pause-notice {
-      font-size: 0.74rem;
-      color: var(--accent);
-      text-align: right;
-      margin-bottom: 10px;
-    }
-
-    .question-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 8px;
-      margin-bottom: 16px;
-    }
-
-    .question-text {
-      font-size: 1.1rem;
-      line-height: 1.45;
-      font-weight: 700;
-      flex: 1;
-    }
+    .question-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 8px; margin-bottom: 16px; }
+    .question-text { font-size: 1.1rem; line-height: 1.45; font-weight: 700; flex: 1; }
 
     .speak-btn {
       background: var(--bg);
@@ -707,12 +710,7 @@
     .speak-btn:hover { border-color: var(--primary); }
     .speak-btn.speaking { background: rgba(0, 245, 212, 0.15); border-color: var(--primary); }
 
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
     .option-btn {
       width: 100%;
       text-align: left;
@@ -724,32 +722,17 @@
       font-size: 0.94rem;
       font-weight: 500;
       cursor: pointer;
-      transition: 0.15s;
       display: flex;
       align-items: center;
       gap: 12px;
     }
     .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-hover); }
-
-    .option-letter {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: var(--surface-hover);
-      display: grid;
-      place-items: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
+    .option-letter { width: 26px; height: 26px; border-radius: 7px; background: var(--surface-hover); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
     .option-btn.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
     .option-btn.correct .option-letter { background: var(--success); color: #05080f; }
-
     .option-btn.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
     .option-btn.wrong .option-letter { background: var(--danger); color: #fff; }
 
-    /* Explanation + AI Tutor + Concept Video */
     .explanation-box {
       margin-top: 16px;
       padding: 14px;
@@ -760,13 +743,7 @@
       line-height: 1.5;
     }
 
-    .tutor-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    .tutor-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .ai-tutor-btn {
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(0, 245, 212, 0.2));
       border: 1px solid var(--secondary);
@@ -774,6 +751,18 @@
       padding: 7px 12px;
       border-radius: 10px;
       font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-from-snap-btn {
+      background: linear-gradient(135deg, var(--primary), #00bbf9);
+      border: none;
+      color: #05080f;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -818,7 +807,7 @@
       margin-top: 12px;
     }
 
-    /* Results Screen */
+    /* Results & Flashcards */
     .result-card {
       text-align: center;
       background: linear-gradient(180deg, var(--surface-hover), var(--surface));
@@ -827,192 +816,38 @@
       padding: 20px;
       margin-bottom: 12px;
     }
-
-    .rank-pill {
-      display: inline-block;
-      background: rgba(0, 245, 212, 0.15);
-      color: var(--primary);
-      padding: 5px 14px;
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .final-score {
-      font-size: 2.9rem;
-      font-weight: 700;
-      font-family: 'Space Grotesk', sans-serif;
-      line-height: 1.1;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
+    .rank-pill { display: inline-block; background: rgba(0, 245, 212, 0.15); color: var(--primary); padding: 5px 14px; border-radius: 99px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+    .final-score { font-size: 2.9rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; line-height: 1.1; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
     .stat-val { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
     .stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
 
-    .action-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .action-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn-share { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; margin-top: 0; }
+    .btn-flashcard { background: linear-gradient(135deg, #8b5cf6, #6366f1); color: #fff; border: none; border-radius: 12px; padding: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+    .btn-secondary { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
 
-    .btn-share {
-      background: linear-gradient(135deg, #25D366, #128C7E);
-      color: #fff;
-      margin-top: 0;
-    }
-
-    .btn-flashcard {
-      background: linear-gradient(135deg, #8b5cf6, #6366f1);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .review-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .review-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.84rem;
-    }
+    .review-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .review-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.84rem; }
     .review-q { font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
     .review-ans { color: #6ee7b7; font-weight: 600; margin-bottom: 4px; }
     .review-exp { color: var(--muted); font-size: 0.8rem; margin-bottom: 8px; }
 
-    /* =========================================
-       FLASHCARD 3D FLIP DECK SCREEN
-       ========================================= */
-    .flashcard-stage {
-      perspective: 1000px;
-      margin: 16px 0;
-      cursor: pointer;
-    }
-
-    .flashcard-inner {
-      position: relative;
-      width: 100%;
-      min-height: 230px;
-      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
-      transform-style: preserve-3d;
-    }
+    .flashcard-stage { perspective: 1000px; margin: 16px 0; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; min-height: 230px; transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
     .flashcard-inner.flipped { transform: rotateY(180deg); }
+    .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; background: var(--bg); border: 1px solid var(--primary); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .flashcard-back { transform: rotateY(180deg); border-color: var(--secondary); background: linear-gradient(180deg, rgba(139, 92, 246, 0.14), var(--bg)); }
 
-    .flashcard-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      background: var(--bg);
-      border: 1px solid var(--primary);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-
-    .flashcard-back {
-      transform: rotateY(180deg);
-      border-color: var(--secondary);
-      background: linear-gradient(180deg, rgba(139, 92, 246, 0.14), var(--bg));
-    }
-
-    /* =========================================
-       PROFILE / LOGIN & LEADERBOARD MODAL
-       ========================================= */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(5px);
-      z-index: 120;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      width: 100%;
-      max-width: 440px;
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-
-    .modal-input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 13px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-    }
-
-    .lb-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 6px;
-      font-size: 0.86rem;
-    }
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px); z-index: 120; display: grid; place-items: center; padding: 16px; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; }
+    .modal-input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px 13px; border-radius: 10px; margin-bottom: 10px; font-size: 0.9rem; }
+    .lb-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 6px; font-size: 0.86rem; }
     .lb-row.me { border-color: var(--primary); background: rgba(0, 245, 212, 0.08); }
 
-    .status-msg {
-      font-size: 0.84rem;
-      color: var(--accent);
-      text-align: center;
-    }
-
-    .spinner {
-      display: inline-block;
-      width: 15px;
-      height: 15px;
-      border: 2.5px solid rgba(5, 8, 15, 0.3);
-      border-top-color: #05080f;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
+    .status-msg { font-size: 0.84rem; color: var(--accent); text-align: center; }
+    .spinner { display: inline-block; width: 15px; height: 15px; border: 2.5px solid rgba(5, 8, 15, 0.3); border-top-color: #05080f; border-radius: 50%; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -1028,10 +863,11 @@
       <button id="close-sidebar-btn" class="icon-btn" style="width:32px;height:32px;">✕</button>
     </div>
 
-    <button id="sidebar-new-btn" class="new-snap-btn">＋ New AI Quiz Snap</button>
+    <button id="sidebar-new-quiz-btn" class="new-snap-btn">⚡ New Quiz Battle</button>
+    <button id="sidebar-new-snap-btn" class="new-snap-btn" style="color: #c4b5fd;">✨ Ask Snap AI Anything</button>
     <button id="open-leaderboard-btn" class="new-snap-btn" style="color: var(--accent);">🏆 Student Leaderboard</button>
 
-    <div class="sidebar-section-title">Recent Quiz History</div>
+    <div class="sidebar-section-title">Saved Quizzes</div>
     <div id="sidebar-history-list" class="history-list">
       <div style="font-size:0.8rem;color:var(--muted);padding:8px;">No quizzes yet. Generate one to save it here!</div>
     </div>
@@ -1042,7 +878,6 @@
        ========================================== -->
   <header class="topbar">
     <div class="nav-left">
-      <!-- Hamburger Menu (Home Only) -->
       <button id="open-sidebar-btn" class="icon-btn" title="History & Menu">☰</button>
       <!-- Top-Left Back Button (Visible on EVERY page EXCEPT Home) -->
       <button id="back-home-btn" class="back-btn hidden" title="Return to Home">← Home</button>
@@ -1059,19 +894,22 @@
   </header>
 
   <main class="main-wrap">
-    <!-- TOP AD BANNER (HOME SCREEN ONLY) -->
+    <!-- ==========================================
+         AD SLOT #1: TOP HOME BANNER (320x50 / 728x90)
+         Paste your Adsterra Banner <script> directly inside below
+         ========================================== -->
     <div id="top-ad-slot" class="ad-slot">
       <!-- ADSTERRA_TOP_BANNER_HERE -->
-      <span>SPONSORED AD SLOT (320x50 / 728x90)</span>
+      <span class="ad-label">Advertisement • 320x50 / 728x90 Banner</span>
     </div>
 
     <!-- ==========================================
-         SCREEN 1: GEMINI-STYLE HOME INTERFACE
+         SCREEN 1: GEMINI-STYLE HOME (QUIZ + ASK SNAP AI)
          ========================================== -->
     <section id="home-screen" class="gemini-home">
-      <div class="greeting-box">
+      <div>
         <div class="greeting-title" id="greeting-title">Hello, Scholar</div>
-        <div class="greeting-sub">Ask any NCERT chapter, snap a textbook page, or paste notes.</div>
+        <div class="greeting-sub" id="greeting-sub">Generate a 5-question quiz battle or switch to Snap AI to ask any doubt.</div>
       </div>
 
       <div id="challenge-banner" class="challenge-banner hidden">
@@ -1081,8 +919,14 @@
 
       <div id="error-msg" class="status-msg hidden"></div>
 
-      <!-- Floating Gemini Input Bar -->
-      <div class="gemini-prompt-box">
+      <!-- Floating Gemini Input Box -->
+      <div id="gemini-prompt-box" class="gemini-prompt-box">
+        <!-- QUIZ MODE vs ASK SNAP AI SWITCHER -->
+        <div class="engine-switcher">
+          <button type="button" class="engine-tab active" data-engine="quiz">⚡ Quiz Mode</button>
+          <button type="button" class="engine-tab" data-engine="snap">✨ Ask Snap AI</button>
+        </div>
+
         <div id="attachment-bar" class="attachment-bar hidden"></div>
 
         <textarea
@@ -1094,20 +938,16 @@
 
         <div class="prompt-toolbar">
           <div class="tool-group-left">
-            <!-- + Attachment Button -->
             <button type="button" id="plus-attach-btn" class="circle-tool-btn" title="Attach Photo or Notes">＋</button>
 
-            <!-- Popover Menu -->
             <div id="plus-menu" class="plus-menu hidden">
               <button type="button" id="trigger-photo-btn" class="plus-menu-item">📷 Snap / Upload Textbook Photo</button>
-              <button type="button" id="trigger-notes-btn" class="plus-menu-item">📝 Switch to Long Study Notes</button>
+              <button type="button" id="trigger-notes-btn" class="plus-menu-item">📝 Paste Long Study Notes</button>
             </div>
             <input type="file" id="photo-file-input" accept="image/*" capture="environment" class="hidden" />
 
-            <!-- Voice Mic Input -->
-            <button type="button" id="voice-input-btn" class="circle-tool-btn" title="Speak Topic">🎙️</button>
+            <button type="button" id="voice-input-btn" class="circle-tool-btn" title="Speak Topic or Question">🎙️</button>
 
-            <!-- Inline Difficulty Pill -->
             <select id="difficulty-select" class="diff-select-pill" title="Difficulty Level">
               <option value="Easy">Easy</option>
               <option value="Medium" selected>Medium</option>
@@ -1116,15 +956,15 @@
           </div>
 
           <button type="button" id="start-btn" class="send-btn">
-            <span>Snap Quiz</span>
+            <span id="start-btn-label">Snap Quiz</span>
             <span>➤</span>
           </button>
         </div>
       </div>
 
-      <!-- Gemini-Style 2x2 Suggestion Cards -->
-      <div class="suggestion-grid">
-        <button type="button" class="suggest-card" data-topic="Class 10 Electricity & Ohm's Law">
+      <!-- 2x2 Quick Prompts (Adapts to Quiz Mode or Ask Snap AI!) -->
+      <div class="suggestion-grid" id="suggestion-grid">
+        <button type="button" class="suggest-card" data-quiz="Class 10 Electricity & Ohm's Law" data-snap="Explain Ohm's Law and series vs parallel circuits with an easy example.">
           <div>
             <div class="suggest-title">Class 10 Electricity</div>
             <div class="suggest-sub">Ohm's Law, circuits & power</div>
@@ -1132,7 +972,7 @@
           <div class="suggest-icon">⚡</div>
         </button>
 
-        <button type="button" class="suggest-card" data-topic="Photosynthesis in Higher Plants">
+        <button type="button" class="suggest-card" data-quiz="Photosynthesis in Higher Plants" data-snap="Explain the difference between Light Reaction and Calvin Cycle in photosynthesis.">
           <div>
             <div class="suggest-title">Photosynthesis</div>
             <div class="suggest-sub">Light reaction & Calvin cycle</div>
@@ -1140,7 +980,7 @@
           <div class="suggest-icon">🌿</div>
         </button>
 
-        <button type="button" class="suggest-card" data-topic="The French Revolution Class 9">
+        <button type="button" class="suggest-card" data-quiz="The French Revolution Class 9" data-snap="Summarize the main causes of the French Revolution in 1789 simply.">
           <div>
             <div class="suggest-title">French Revolution</div>
             <div class="suggest-sub">1789, Estates & Napoleon</div>
@@ -1148,7 +988,7 @@
           <div class="suggest-icon">🏛️</div>
         </button>
 
-        <button type="button" class="suggest-card" data-topic="Chemical Reactions and Equations Class 10">
+        <button type="button" class="suggest-card" data-quiz="Chemical Reactions and Equations Class 10" data-snap="How do you identify oxidation and reduction in a redox reaction?">
           <div>
             <div class="suggest-title">Chemical Reactions</div>
             <div class="suggest-sub">Redox, balancing & types</div>
@@ -1183,7 +1023,29 @@
     </section>
 
     <!-- ==========================================
-         SCREEN 2: ACTIVE GAMEPLAY + PAUSE TIMER
+         SCREEN 2: "ASK SNAP AI" OPEN TUTOR RESPONSE SCREEN
+         ========================================== -->
+    <section id="snap-screen" class="card hidden">
+      <div class="snap-chat-thread" id="snap-chat-thread"></div>
+
+      <!-- Follow-up Input inside Snap AI -->
+      <div class="snap-followup-bar">
+        <input type="text" id="snap-followup-input" class="snap-followup-input" placeholder="Ask Snap AI a follow-up question..." />
+        <button type="button" id="snap-followup-btn" class="send-btn snap-mode-btn">Ask ➤</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         AD SLOT #2: SNAP AI SCREEN BANNER
+         Paste your Adsterra Banner <script> directly inside below
+         ========================================== -->
+    <div id="snap-ad-slot" class="ad-slot hidden">
+      <!-- ADSTERRA_SNAP_BANNER_HERE -->
+      <span class="ad-label">Advertisement • 320x50 / 728x90 Banner</span>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 3: ACTIVE QUIZ GAMEPLAY (100% AD-FREE)
          ========================================== -->
     <section id="quiz-screen" class="card hidden">
       <div class="hud">
@@ -1210,7 +1072,6 @@
 
       <div id="options-list" class="options-list"></div>
 
-      <!-- Explanation + Voice Hearing + AI Deep Tutor + Concept Video -->
       <div id="explanation-box" class="explanation-box hidden">
         <div id="explanation-text"></div>
 
@@ -1232,7 +1093,7 @@
     </section>
 
     <!-- ==========================================
-         SCREEN 3: VIRAL RESULTS + VIDEOS + FLASHCARDS
+         SCREEN 4: VIRAL RESULTS + VIDEOS + FLASHCARDS
          ========================================== -->
     <section id="result-screen" class="card hidden">
       <div class="result-card">
@@ -1271,7 +1132,7 @@
     </section>
 
     <!-- ==========================================
-         SCREEN 4: INSTANT FLASHCARDS MODE (0 API CALLS)
+         SCREEN 5: INSTANT FLASHCARDS MODE (0 API CALLS)
          ========================================== -->
     <section id="flashcard-screen" class="card hidden">
       <div class="hud">
@@ -1299,10 +1160,13 @@
       </div>
     </section>
 
-    <!-- BOTTOM AD BANNER (RESULTS SCREEN ONLY) -->
+    <!-- ==========================================
+         AD SLOT #3: RESULTS SCREEN BANNER (320x50 / 728x90)
+         Paste your Adsterra Banner <script> directly inside below
+         ========================================== -->
     <div id="results-ad-slot" class="ad-slot hidden">
       <!-- ADSTERRA_RESULTS_BANNER_HERE -->
-      <span>SPONSORED AD SLOT (320x50 / 728x90)</span>
+      <span class="ad-label">Advertisement • 320x50 / 728x90 Banner</span>
     </div>
   </main>
 
@@ -1502,7 +1366,8 @@
     /* =========================================
        3. STORAGE, PROFILE, SIDEBAR HISTORY & COOLDOWN
        ========================================= */
-    const CACHE_KEY = 'studysnap_quiz_cache_v3';
+    const CACHE_KEY = 'studysnap_quiz_cache_v4';
+    const SNAP_CACHE_KEY = 'studysnap_snap_cache_v1';
     const EXPLAIN_CACHE_KEY = 'studysnap_explain_cache_v2';
     const PROFILE_KEY = 'studysnap_profile_v1';
     const MAX_CACHE_ITEMS = 25;
@@ -1598,7 +1463,7 @@
       } catch {}
     }
 
-    function startCooldown(seconds = 12) {
+    function startCooldown(seconds = 10) {
       cooldownSeconds = seconds;
       const btn = $('start-btn');
       btn.disabled = true;
@@ -1608,21 +1473,23 @@
         if (cooldownSeconds <= 0) {
           clearInterval(cooldownTimer);
           btn.disabled = false;
-          btn.innerHTML = '<span>Snap Quiz</span><span>➤</span>';
+          updateEngineUI();
         } else {
-          btn.innerHTML = `<span>Wait ${cooldownSeconds}s</span>`;
+          $('start-btn-label').textContent = `Wait ${cooldownSeconds}s`;
         }
       }, 1000);
     }
 
     /* =========================================
-       4. NAVIGATION, SIDEBAR & MODAL CONTROLS
+       4. NAVIGATION, ENGINE SWITCHER & SIDEBAR
        ========================================= */
     let state = {
-      inputMode: 'topic', // 'topic' | 'notes' | 'photo'
+      engine: 'quiz',      // 'quiz' | 'snap'
+      inputMode: 'topic',  // 'topic' | 'notes' | 'photo'
       photoBase64: null,
       photoMimeType: null,
       photoPreviewUrl: null,
+      snapHistory: [],
       quiz: null,
       currentIndex: 0,
       score: 0,
@@ -1643,11 +1510,52 @@
       fcIndex: 0
     };
 
+    function setEngine(engineName) {
+      state.engine = engineName;
+      document.querySelectorAll('.engine-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.engine === engineName);
+      });
+      updateEngineUI();
+    }
+
+    function updateEngineUI() {
+      const isSnap = state.engine === 'snap';
+      const promptBox = $('gemini-prompt-box');
+      const startBtn = $('start-btn');
+      const diffSelect = $('difficulty-select');
+
+      promptBox.classList.toggle('snap-active', isSnap);
+      startBtn.classList.toggle('snap-mode-btn', isSnap);
+      diffSelect.classList.toggle('hidden', isSnap);
+
+      if (cooldownSeconds <= 0) {
+        $('start-btn-label').textContent = isSnap ? 'Ask Snap AI' : 'Snap Quiz';
+      }
+
+      $('greeting-sub').textContent = isSnap
+        ? 'Ask Snap AI any homework doubt, concept, or upload a photo of a problem.'
+        : 'Generate a 5-question quiz battle or switch to Snap AI to ask any doubt.';
+
+      if (state.inputMode !== 'photo' && state.inputMode !== 'notes') {
+        $('main-prompt-input').placeholder = isSnap
+          ? 'Ask Snap AI anything (e.g., "Solve x² - 5x + 6 = 0" or "Explain Newton\'s 3rd Law")...'
+          : 'Type any topic, CBSE chapter, or tap + to snap a textbook photo...';
+      }
+    }
+
+    document.querySelectorAll('.engine-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        sfx.tick();
+        setEngine(tab.dataset.engine);
+      });
+    });
+
     function switchScreen(screenName) {
       clearInterval(state.timerInterval);
       stopSpeaking();
 
       $('home-screen').classList.toggle('hidden', screenName !== 'home');
+      $('snap-screen').classList.toggle('hidden', screenName !== 'snap');
       $('quiz-screen').classList.toggle('hidden', screenName !== 'quiz');
       $('result-screen').classList.toggle('hidden', screenName !== 'result');
       $('flashcard-screen').classList.toggle('hidden', screenName !== 'flashcard');
@@ -1656,31 +1564,27 @@
       $('back-home-btn').classList.toggle('hidden', screenName === 'home');
       $('open-sidebar-btn').classList.toggle('hidden', screenName !== 'home');
 
-      // Ad slots strictly on Home and Results only
+      // Ad slots strictly on Home, Snap AI, and Results (NEVER during active Quiz gameplay)
       $('top-ad-slot').classList.toggle('hidden', screenName !== 'home');
+      $('snap-ad-slot').classList.toggle('hidden', screenName !== 'snap');
       $('results-ad-slot').classList.toggle('hidden', screenName !== 'result');
     }
 
-    function openSidebar() {
-      $('history-sidebar').classList.add('open');
-      $('sidebar-backdrop').classList.remove('hidden');
-    }
-    function closeSidebar() {
-      $('history-sidebar').classList.remove('open');
-      $('sidebar-backdrop').classList.add('hidden');
-    }
+    function openSidebar() { $('history-sidebar').classList.add('open'); $('sidebar-backdrop').classList.remove('hidden'); }
+    function closeSidebar() { $('history-sidebar').classList.remove('open'); $('sidebar-backdrop').classList.add('hidden'); }
 
     $('open-sidebar-btn').addEventListener('click', openSidebar);
     $('close-sidebar-btn').addEventListener('click', closeSidebar);
     $('sidebar-backdrop').addEventListener('click', closeSidebar);
-    $('sidebar-new-btn').addEventListener('click', () => { closeSidebar(); switchScreen('home'); });
+
+    $('sidebar-new-quiz-btn').addEventListener('click', () => { closeSidebar(); setEngine('quiz'); switchScreen('home'); });
+    $('sidebar-new-snap-btn').addEventListener('click', () => { closeSidebar(); setEngine('snap'); switchScreen('home'); });
     $('open-leaderboard-btn').addEventListener('click', () => { closeSidebar(); $('profile-modal').classList.remove('hidden'); });
 
     $('back-home-btn').addEventListener('click', () => { sfx.tick(); switchScreen('home'); });
     $('play-again-btn').addEventListener('click', () => { sfx.tick(); switchScreen('home'); });
     $('header-brand').addEventListener('click', () => switchScreen('home'));
 
-    // Profile Modal
     $('profile-btn').addEventListener('click', () => $('profile-modal').classList.remove('hidden'));
     $('close-modal-btn').addEventListener('click', () => $('profile-modal').classList.add('hidden'));
     $('save-profile-btn').addEventListener('click', () => {
@@ -1711,9 +1615,7 @@
           ? `Friend scored ${targetScore} PTS on "${sharedTopic}"! Beat their Ghost!`
           : `You've been challenged on "${sharedTopic}"!`;
       }
-      if (sharedDiff) {
-        $('difficulty-select').value = sharedDiff;
-      }
+      if (sharedDiff) $('difficulty-select').value = sharedDiff;
       if (ghostStr) {
         state.ghostTimes = ghostStr.split(',').map(Number);
         state.ghostTargetScore = Number(targetScore) || 0;
@@ -1727,14 +1629,12 @@
       if (sfx.enabled) sfx.tick();
     });
 
-    // + Attachment Menu Toggle
     $('plus-attach-btn').addEventListener('click', (e) => {
       e.stopPropagation();
       $('plus-menu').classList.toggle('hidden');
     });
     document.addEventListener('click', () => $('plus-menu').classList.add('hidden'));
 
-    // Switch to Long Study Notes Mode
     $('trigger-notes-btn').addEventListener('click', () => {
       clearPhotoAttachment();
       state.inputMode = 'notes';
@@ -1744,16 +1644,12 @@
       renderAttachmentChips();
     });
 
-    // Trigger Photo Upload / Camera Snap
-    $('trigger-photo-btn').addEventListener('click', () => {
-      $('photo-file-input').click();
-    });
+    $('trigger-photo-btn').addEventListener('click', () => $('photo-file-input').click());
 
     $('photo-file-input').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
 
-      // Compress image via Canvas so payload is fast & under serverless limits
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
@@ -1768,8 +1664,7 @@
           }
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
 
           const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
           state.inputMode = 'photo';
@@ -1778,7 +1673,9 @@
           state.photoMimeType = 'image/jpeg';
 
           $('main-prompt-input').rows = 2;
-          $('main-prompt-input').placeholder = 'Optional: Add instructions (e.g., "Focus on the diagram") or just hit Snap Quiz ➤';
+          $('main-prompt-input').placeholder = state.engine === 'snap'
+            ? 'Optional: Ask a specific question about this photo or hit Ask Snap AI ➤'
+            : 'Optional: Add focus instructions or just hit Snap Quiz ➤';
           renderAttachmentChips();
         };
         img.src = ev.target.result;
@@ -1802,13 +1699,13 @@
         bar.innerHTML = `
           <div class="attach-chip">
             <img src="${state.photoPreviewUrl}" alt="Page preview" />
-            <span>📷 Textbook Photo Ready</span>
+            <span>📷 Photo Attached</span>
             <button type="button" class="attach-remove" id="remove-attach-btn">✕</button>
           </div>`;
         $('remove-attach-btn').addEventListener('click', () => {
           clearPhotoAttachment();
           state.inputMode = 'topic';
-          $('main-prompt-input').placeholder = 'Type any topic, CBSE chapter, or tap + to snap a textbook photo...';
+          updateEngineUI();
           renderAttachmentChips();
         });
       } else if (state.inputMode === 'notes') {
@@ -1820,9 +1717,8 @@
           </div>`;
         $('remove-attach-btn').addEventListener('click', () => {
           state.inputMode = 'topic';
-          const input = $('main-prompt-input');
-          input.rows = 2;
-          input.placeholder = 'Type any topic, CBSE chapter, or tap + to snap a textbook photo...';
+          $('main-prompt-input').rows = 2;
+          updateEngineUI();
           renderAttachmentChips();
         });
       } else {
@@ -1844,7 +1740,7 @@
 
       const micBtn = $('voice-input-btn');
       micBtn.classList.add('listening');
-      $('main-prompt-input').placeholder = 'Listening... Speak your chapter or topic now!';
+      $('main-prompt-input').placeholder = 'Listening... Speak now!';
 
       rec.onresult = (e) => {
         $('main-prompt-input').value = e.results[0][0].transcript;
@@ -1853,18 +1749,18 @@
       rec.onerror = () => showError('Could not hear clearly. Tap the mic and try again.');
       rec.onend = () => {
         micBtn.classList.remove('listening');
-        $('main-prompt-input').placeholder = 'Type any topic, CBSE chapter, or tap + to snap a textbook photo...';
+        updateEngineUI();
       };
       rec.start();
     });
 
-    // Suggestion Cards
+    // Suggestion Cards (adapts to Quiz Mode or Ask Snap AI)
     document.querySelectorAll('.suggest-card').forEach(card => {
       card.addEventListener('click', () => {
         clearPhotoAttachment();
         state.inputMode = 'topic';
         renderAttachmentChips();
-        $('main-prompt-input').value = card.dataset.topic;
+        $('main-prompt-input').value = state.engine === 'snap' ? card.dataset.snap : card.dataset.quiz;
         $('start-btn').click();
       });
     });
@@ -1882,20 +1778,27 @@
       });
     });
 
-    // Generate AI Quiz
+    // Main Submit Button (Routes to either "Ask Snap AI" OR "Quiz Mode")
     $('start-btn').addEventListener('click', async () => {
       if (cooldownSeconds > 0) return;
       sfx.init();
 
       const content = $('main-prompt-input').value.trim();
-      const difficulty = $('difficulty-select').value;
-
       if (state.inputMode !== 'photo' && !content) {
-        showError('Type a topic, paste notes, or snap a textbook photo first!');
+        showError(state.engine === 'snap' ? 'Type a question, speak, or snap a photo for Snap AI!' : 'Type a topic, paste notes, or snap a textbook photo first!');
         return;
       }
 
-      // Check local cache for text/notes queries (0 API calls)
+      if (state.engine === 'snap') {
+        state.snapHistory = [];
+        $('snap-chat-thread').innerHTML = '';
+        switchScreen('snap');
+        await runSnapAI(content, state.photoBase64, state.photoMimeType, state.photoPreviewUrl);
+        return;
+      }
+
+      // Otherwise, run Quiz Mode
+      const difficulty = $('difficulty-select').value;
       if (state.inputMode !== 'photo') {
         const cacheKey = getCacheKey(state.inputMode, content, difficulty);
         const cached = getCachedQuiz(cacheKey);
@@ -1909,12 +1812,7 @@
       $('error-msg').classList.add('hidden');
 
       try {
-        const payload = {
-          action: 'quiz',
-          mode: state.inputMode,
-          content,
-          difficulty
-        };
+        const payload = { action: 'quiz', mode: state.inputMode, content, difficulty };
         if (state.inputMode === 'photo') {
           payload.imageBase64 = state.photoBase64;
           payload.imageMimeType = state.photoMimeType;
@@ -1934,7 +1832,7 @@
           : getCacheKey(state.inputMode, content, difficulty);
 
         saveCachedQuiz(saveKey, data);
-        startCooldown(12);
+        startCooldown(10);
         startQuiz(data);
       } catch (err) {
         setLoading(false);
@@ -1951,13 +1849,130 @@
     function setLoading(isLoading) {
       const btn = $('start-btn');
       btn.disabled = isLoading;
-      btn.innerHTML = isLoading
-        ? '<span class="spinner"></span><span>Snapping...</span>'
-        : '<span>Snap Quiz</span><span>➤</span>';
+      if (isLoading) {
+        btn.innerHTML = '<span class="spinner"></span><span>Thinking...</span>';
+      } else {
+        btn.innerHTML = `<span id="start-btn-label">${state.engine === 'snap' ? 'Ask Snap AI' : 'Snap Quiz'}</span><span>➤</span>`;
+      }
     }
 
     /* =========================================
-       6. GAMEPLAY LOOP, STOP TIMER, GHOST & AI TUTOR
+       6. "ASK SNAP AI" OPEN TUTOR ENGINE
+       ========================================= */
+    async function runSnapAI(questionText, imgBase64 = null, imgMime = null, previewUrl = null) {
+      const thread = $('snap-chat-thread');
+
+      // Render User Bubble
+      const userDiv = document.createElement('div');
+      userDiv.className = 'snap-user-bubble';
+      userDiv.innerHTML = `${previewUrl ? `<img src="${previewUrl}" alt="Uploaded problem" />` : ''}${escapeHtml(questionText || 'Explain this photo')}`;
+      thread.appendChild(userDiv);
+
+      // Render Thinking Placeholder
+      const aiDiv = document.createElement('div');
+      aiDiv.className = 'snap-ai-bubble';
+      aiDiv.innerHTML = `<div class="snap-badge-header"><span>✨ Snap AI</span><span>Thinking...</span></div><div style="color:var(--muted);">Analyzing your question...</div>`;
+      thread.appendChild(aiDiv);
+
+      // Check local Snap cache for text-only first questions (0 API calls)
+      const snapKey = (questionText || '').toLowerCase().trim();
+      if (!imgBase64 && state.snapHistory.length === 0 && snapKey) {
+        try {
+          const sCache = JSON.parse(localStorage.getItem(SNAP_CACHE_KEY) || '{}');
+          if (sCache[snapKey]) {
+            renderSnapResponse(aiDiv, questionText, sCache[snapKey]);
+            return;
+          }
+        } catch {}
+      }
+
+      try {
+        const res = await fetch('/api/generate-quiz', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'ask_snap',
+            question: questionText,
+            imageBase64: imgBase64,
+            imageMimeType: imgMime,
+            history: state.snapHistory
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Snap AI busy');
+
+        // Save to Snap cache if text-only
+        if (!imgBase64 && state.snapHistory.length === 0 && snapKey) {
+          try {
+            const sCache = JSON.parse(localStorage.getItem(SNAP_CACHE_KEY) || '{}');
+            sCache[snapKey] = data;
+            localStorage.setItem(SNAP_CACHE_KEY, JSON.stringify(sCache));
+          } catch {}
+        }
+
+        state.snapHistory.push({ q: questionText || 'Photo question', a: data.answer });
+        startCooldown(8);
+        renderSnapResponse(aiDiv, questionText, data);
+      } catch (err) {
+        aiDiv.innerHTML = `<div class="snap-badge-header"><span>✨ Snap AI</span></div><div style="color:var(--danger);">Could not reach Snap AI (${err.message}). Please try again in a few seconds!</div>`;
+      }
+    }
+
+    function renderSnapResponse(containerEl, originalQ, data) {
+      const videoUrl = getYouTubeSearchUrl(data.videoQuery || originalQ || 'NCERT concept');
+      containerEl.innerHTML = `
+        <div class="snap-badge-header">
+          <span>✨ Snap AI Tutor</span>
+          <button type="button" class="speak-btn snap-read-btn">🔊 Hear Snap</button>
+        </div>
+        <div class="snap-answer-body">${escapeHtml(data.answer)}</div>
+        ${data.keyTakeaway ? `<div class="snap-takeaway"><strong>💡 Key Takeaway:</strong> ${escapeHtml(data.keyTakeaway)}</div>` : ''}
+        <div class="tutor-actions">
+          <button type="button" class="quiz-from-snap-btn">⚡ Quiz Me on This</button>
+          <a href="${videoUrl}" target="_blank" rel="noopener" class="video-link-btn">📺 Watch Concept Video</a>
+        </div>
+      `;
+
+      const readBtn = containerEl.querySelector('.snap-read-btn');
+      readBtn.addEventListener('click', () => {
+        speakText(`${data.answer}. Key takeaway: ${data.keyTakeaway || ''}`, readBtn);
+      });
+
+      const quizBtn = containerEl.querySelector('.quiz-from-snap-btn');
+      quizBtn.addEventListener('click', () => {
+        clearPhotoAttachment();
+        state.inputMode = 'topic';
+        renderAttachmentChips();
+        setEngine('quiz');
+        $('main-prompt-input').value = data.suggestedQuizTopic || originalQ;
+        switchScreen('home');
+        $('start-btn').click();
+      });
+    }
+
+    $('snap-followup-btn').addEventListener('click', async () => {
+      const input = $('snap-followup-input');
+      const followText = input.value.trim();
+      if (!followText) return;
+      input.value = '';
+      sfx.init();
+      await runSnapAI(followText);
+    });
+
+    $('snap-followup-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') $('snap-followup-btn').click();
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>');
+    }
+
+    /* =========================================
+       7. QUIZ GAMEPLAY LOOP, STOP TIMER & AI TUTOR
        ========================================= */
     function startQuiz(quizObj) {
       state.quiz = quizObj;
@@ -1983,7 +1998,6 @@
       state.currentDeepExplanation = '';
       state.timeLeft = 15.0;
 
-      // Reset Pause Button UI
       const pauseBtn = $('pause-timer-btn');
       pauseBtn.disabled = false;
       pauseBtn.classList.remove('paused');
@@ -1996,7 +2010,6 @@
       $('score-display').textContent = `${state.score} PTS`;
       $('question-text').textContent = qData.q;
 
-      // Ghost Race HUD
       if (state.ghostTimes && state.ghostTimes.length > 0) {
         $('ghost-bar').classList.remove('hidden');
         const ghostPace = state.ghostTimes[state.currentIndex] || 6.0;
@@ -2027,7 +2040,6 @@
       startTimer();
     }
 
-    // STOP / PAUSE TIMER BUTTON
     $('pause-timer-btn').addEventListener('click', () => {
       if (state.answered) return;
       sfx.tick();
@@ -2062,7 +2074,7 @@
       let lastSecond = 15;
 
       state.timerInterval = setInterval(() => {
-        if (state.isPaused) return; // Frozen while paused!
+        if (state.isPaused) return;
 
         state.timeLeft = Math.max(0, state.timeLeft - 0.1);
         fill.style.width = `${(state.timeLeft / 15) * 100}%`;
@@ -2109,7 +2121,6 @@
         state.streak++;
         state.bestStreak = Math.max(state.bestStreak, state.streak);
 
-        // Speed bonus only applies if timer wasn't paused
         const speedBonus = state.wasPausedThisQuestion ? 0 : Math.round(state.timeLeft * 5);
         const multiplier = 1 + (state.streak - 1) * 0.25;
         state.score += Math.round((100 + speedBonus) * multiplier);
@@ -2126,7 +2137,6 @@
       const statusLabel = isCorrect ? '✅ Spot on!' : selectedIndex === -1 ? '⏰ Time up!' : '❌ Not quite!';
       $('explanation-text').innerHTML = `<strong>${statusLabel}</strong> ${qData.explanation}`;
 
-      // Set Concept Video URL
       const videoQuery = qData.videoQuery || `${state.quiz.title} ${qData.q} explanation`;
       $('concept-video-link').href = getYouTubeSearchUrl(videoQuery);
 
@@ -2210,7 +2220,7 @@
     });
 
     /* =========================================
-       7. RESULTS, GHOST SHARE & FLASHCARD DECK
+       8. RESULTS, GHOST SHARE & FLASHCARD DECK
        ========================================= */
     function showResults() {
       sfx.win();
@@ -2219,7 +2229,6 @@
       const total = state.quiz.questions.length;
       const avgSpeed = (state.totalResponseTime / total).toFixed(1);
 
-      // Update Student XP & Profile
       const prof = getProfile();
       prof.xp += state.score;
       prof.games += 1;
@@ -2238,7 +2247,6 @@
       $('stat-streak').textContent = `${state.bestStreak}x`;
       $('stat-speed').textContent = `${avgSpeed}s`;
 
-      // Render Post-Game Concept Videos & Audio Review
       const reviewList = $('review-list');
       reviewList.innerHTML = '';
       state.quiz.questions.forEach((item, idx) => {
@@ -2263,7 +2271,6 @@
       });
     }
 
-    // Ghost Race Share Link
     $('share-btn').addEventListener('click', async () => {
       const topicParam = encodeURIComponent(
         state.inputMode === 'topic' && $('main-prompt-input').value.trim()
@@ -2289,7 +2296,6 @@
       }
     });
 
-    // Instant Flashcards Mode
     $('open-flashcards-btn').addEventListener('click', () => {
       state.fcIndex = 0;
       switchScreen('flashcard');
