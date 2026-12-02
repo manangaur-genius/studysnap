@@ -27,7 +27,92 @@ exports.handler = async (event) => {
     const action = body.action || "quiz";
 
     // ====================================================
-    // MODE A: AI DEEP TUTOR EXPLANATION
+    // MODE A: "ASK SNAP AI" OPEN HOMEWORK & CONCEPT TUTOR
+    // ====================================================
+    if (action === "ask_snap") {
+      const { question, imageBase64, imageMimeType, history } = body;
+
+      if (!question && !imageBase64) {
+        return {
+          statusCode: 400,
+          headers,
+          body: JSON.stringify({ error: "Please ask a question or upload a photo for Snap AI." }),
+        };
+      }
+
+      const parts = [];
+      let contextText = "";
+      if (Array.isArray(history) && history.length > 0) {
+        const recent = history.slice(-2).map(h => `Student: ${h.q}\nSnap AI: ${h.a}`).join("\n\n");
+        contextText = `Previous conversation context:\n${recent}\n\n`;
+      }
+
+      const promptText = `${contextText}You are "Snap", a friendly, brilliant AI study assistant for school and competitive exam students (CBSE/NCERT, Science, Maths, Humanities, Coding).
+Answer the student's question clearly, accurately, and step-by-step.
+Student's question: "${(question || "Solve and explain the problem shown in this image.").slice(0, 4000)}"`;
+
+      parts.push({ text: promptText });
+
+      if (imageBase64) {
+        parts.push({
+          inlineData: {
+            mimeType: imageMimeType || "image/jpeg",
+            data: imageBase64,
+          },
+        });
+      }
+
+      const systemInstruction = `Return ONLY valid JSON matching this exact structure:
+{
+  "answer": "Clear, structured step-by-step explanation in plain text with line breaks (do NOT use markdown asterisks ** or # so voice reader sounds natural).",
+  "keyTakeaway": "1-sentence core formula, rule, or memory trick.",
+  "videoQuery": "Short YouTube search query for a 3-minute animated explainer video on this exact concept",
+  "suggestedQuizTopic": "Short 3-5 word topic title so the student can immediately launch a 5-question quiz on this concept"
+}`;
+
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ parts }],
+            generationConfig: {
+              responseMimeType: "application/json",
+            },
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        return {
+          statusCode: response.status === 429 ? 429 : 502,
+          headers,
+          body: JSON.stringify({
+            error: response.status === 429 ? "Snap AI is cooling down (rate limit). Try again in a few seconds!" : "Snap AI is busy right now.",
+          }),
+        };
+      }
+
+      const data = await response.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      const parsed = JSON.parse(rawText || "{}");
+
+      return {
+        statusCode: 200,
+        headers,
+        body: JSON.stringify({
+          answer: parsed.answer || "Here is the explanation for your question.",
+          keyTakeaway: parsed.keyTakeaway || "",
+          videoQuery: parsed.videoQuery || question || "NCERT concept explanation",
+          suggestedQuizTopic: parsed.suggestedQuizTopic || (question || "General Science").slice(0, 40),
+        }),
+      };
+    }
+
+    // ====================================================
+    // MODE B: AI DEEP TUTOR EXPLANATION (IN-QUIZ)
     // ====================================================
     if (action === "explain") {
       const { question, options, userAnswer, correctAnswer, topic } = body;
@@ -93,11 +178,10 @@ Keep it conversational, encouraging, and easy to listen to when read aloud.`;
     }
 
     // ====================================================
-    // MODE B: 5-QUESTION QUIZ (TOPIC, NOTES, OR PHOTO)
+    // MODE C: 5-QUESTION ARCADE QUIZ GENERATOR
     // ====================================================
     const { mode, content, difficulty, imageBase64, imageMimeType } = body;
     const diffLevel = difficulty || "Medium";
-
     const parts = [];
 
     if (mode === "photo" && imageBase64) {
@@ -197,7 +281,7 @@ Rules:
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ error: "Failed to generate quiz. Launching offline backup." }),
+      body: JSON.stringify({ error: "Failed to generate response. Try again shortly." }),
     };
   }
 };
