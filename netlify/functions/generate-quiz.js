@@ -93,27 +93,40 @@ Keep it conversational, encouraging, and easy to listen to when read aloud.`;
     }
 
     // ====================================================
-    // MODE B: 5-QUESTION ARCADE QUIZ GENERATOR
+    // MODE B: 5-QUESTION QUIZ (TOPIC, NOTES, OR PHOTO)
     // ====================================================
-    const { mode, content, difficulty } = body;
-
-    if (!content || content.trim().length < 2) {
-      return {
-        statusCode: 400,
-        headers,
-        body: JSON.stringify({ error: "Please provide a topic or study notes." }),
-      };
-    }
-
-    const trimmedContent = content.slice(0, 6000);
+    const { mode, content, difficulty, imageBase64, imageMimeType } = body;
     const diffLevel = difficulty || "Medium";
 
-    const prompt =
-      mode === "notes"
-        ? `You are an expert CBSE/NCERT quiz designer. Create a fast-paced 5-question multiple-choice arcade quiz strictly based on the following study notes. Difficulty level: ${diffLevel}.
+    const parts = [];
+
+    if (mode === "photo" && imageBase64) {
+      const promptText = `You are an expert CBSE/NCERT and competitive exam quiz designer. Carefully read the textbook page, diagram, or handwritten notes in this image. Create a fast-paced 5-question multiple-choice arcade quiz based on the concepts shown. Difficulty level: ${diffLevel}.${content ? ` Additional focus: "${content.slice(0, 500)}"` : ""}`;
+      parts.push({ text: promptText });
+      parts.push({
+        inlineData: {
+          mimeType: imageMimeType || "image/jpeg",
+          data: imageBase64,
+        },
+      });
+    } else {
+      if (!content || content.trim().length < 2) {
+        return {
+          statusCode: 400,
+          headers,
+          body: JSON.stringify({ error: "Please provide a topic, study notes, or a photo." }),
+        };
+      }
+
+      const trimmedContent = content.slice(0, 6000);
+      const promptText =
+        mode === "notes"
+          ? `You are an expert CBSE/NCERT quiz designer. Create a fast-paced 5-question multiple-choice arcade quiz strictly based on the following study notes. Difficulty level: ${diffLevel}.
 Study Notes:
 """${trimmedContent}"""`
-        : `You are an expert CBSE/NCERT quiz designer. Create a fast-paced 5-question multiple-choice arcade quiz on the topic/chapter: "${trimmedContent}". Difficulty level: ${diffLevel}. Include high-yield conceptual and board-exam style questions.`;
+          : `You are an expert CBSE/NCERT quiz designer. Create a fast-paced 5-question multiple-choice arcade quiz on the topic/chapter: "${trimmedContent}". Difficulty level: ${diffLevel}. Include high-yield conceptual and board-exam style questions.`;
+      parts.push({ text: promptText });
+    }
 
     const systemInstruction = `Return ONLY valid JSON matching this exact structure:
 {
@@ -123,7 +136,8 @@ Study Notes:
       "q": "Concise, punchy question text (max 140 chars)",
       "options": ["Option A", "Option B", "Option C", "Option D"],
       "answerIndex": 0,
-      "explanation": "Crisp 1-2 sentence explanation of why the correct option is right."
+      "explanation": "Crisp 1-2 sentence explanation of why the correct option is right.",
+      "videoQuery": "Short YouTube search query for a 3-minute animated/NCERT concept video on this exact question"
     }
   ]
 }
@@ -131,7 +145,7 @@ Rules:
 - Exactly 5 questions.
 - Exactly 4 options per question.
 - answerIndex must be an integer 0, 1, 2, or 3.
-- Keep questions fast to read for a 15-second timer.`;
+- Keep questions crisp and readable for a 15-second timer.`;
 
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
@@ -140,7 +154,7 @@ Rules:
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ parts: [{ text: prompt }] }],
+          contents: [{ parts }],
           generationConfig: {
             responseMimeType: "application/json",
           },
@@ -183,7 +197,7 @@ Rules:
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ error: "Failed to process request. Launching offline backup." }),
+      body: JSON.stringify({ error: "Failed to generate quiz. Launching offline backup." }),
     };
   }
 };
