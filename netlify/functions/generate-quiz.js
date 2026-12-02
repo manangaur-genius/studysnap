@@ -23,7 +23,79 @@ exports.handler = async (event) => {
   }
 
   try {
-    const { mode, content, difficulty } = JSON.parse(event.body || "{}");
+    const body = JSON.parse(event.body || "{}");
+    const action = body.action || "quiz";
+
+    // ====================================================
+    // MODE A: AI DEEP TUTOR EXPLANATION
+    // ====================================================
+    if (action === "explain") {
+      const { question, options, userAnswer, correctAnswer, topic } = body;
+
+      if (!question || !correctAnswer) {
+        return {
+          statusCode: 400,
+          headers,
+          body: JSON.stringify({ error: "Missing question details for explanation." }),
+        };
+      }
+
+      const tutorPrompt = `You are a friendly, brilliant school tutor. A student just answered a quiz question on "${topic || "General"}".
+Question: "${question}"
+Options: ${JSON.stringify(options || [])}
+Student selected: "${userAnswer || "Timed out / No answer"}"
+Correct answer: "${correctAnswer}"
+
+Explain clearly in 3 to 4 short sentences:
+1. Why "${correctAnswer}" is the right answer using a simple, memorable real-world example or memory trick.
+2. If the student picked a wrong option, briefly clarify why that option is a common trap.
+Keep it conversational, encouraging, and easy to listen to when read aloud.`;
+
+      const systemInstruction = `Return ONLY valid JSON matching this exact structure:
+{
+  "explanation": "Your clear 3-4 sentence tutor explanation here without markdown asterisks."
+}`;
+
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ parts: [{ text: tutorPrompt }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+            },
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        return {
+          statusCode: response.status === 429 ? 429 : 502,
+          headers,
+          body: JSON.stringify({ error: "AI Tutor is busy right now. Try again shortly." }),
+        };
+      }
+
+      const data = await response.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      const parsed = JSON.parse(rawText || "{}");
+
+      return {
+        statusCode: 200,
+        headers,
+        body: JSON.stringify({
+          explanation: parsed.explanation || "Review the core concept behind this question and try another round!",
+        }),
+      };
+    }
+
+    // ====================================================
+    // MODE B: 5-QUESTION ARCADE QUIZ GENERATOR
+    // ====================================================
+    const { mode, content, difficulty } = body;
 
     if (!content || content.trim().length < 2) {
       return {
@@ -111,7 +183,7 @@ Rules:
     return {
       statusCode: 500,
       headers,
-      body: JSON.stringify({ error: "Failed to generate quiz. Launching offline backup." }),
+      body: JSON.stringify({ error: "Failed to process request. Launching offline backup." }),
     };
   }
 };
