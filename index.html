@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>StudySnap ⚡ AI Arcade Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #131622;
+      --surface-light: #1c2033;
+      --border: #2a304a;
+      --primary: #00f5d4;
+      --primary-glow: rgba(0, 245, 212, 0.25);
+      --secondary: #8b5cf6;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(0, 245, 212, 0.1), transparent 35%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ad-slot {
+      width: 100%;
+      min-height: 54px;
+      max-height: 92px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 11px;
+      color: #475569;
+      letter-spacing: 0.5px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, var(--primary), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      transition: 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    .challenge-banner {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(0, 245, 212, 0.15));
+      border: 1px solid var(--secondary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      padding: 10px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: 0.2s;
+      border: none;
+      background: transparent;
+    }
+
+    .tab.active {
+      background: var(--surface-light);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .diff-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .diff-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(0, 245, 212, 0.08);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #00bbf9);
+      color: #05080f;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--primary-glow);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .offline-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cbse-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cbse-row select { margin-bottom: 0; }
+
+    .btn-mini {
+      background: var(--surface-light);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .offline-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .badge {
+      background: var(--surface-light);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .streak-badge { color: var(--accent); border-color: rgba(245, 158, 11, 0.4); }
+    .score-badge { color: var(--primary); }
+
+    .timer-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.1s linear, background 0.3s;
+    }
+
+    .timer-fill.danger { background: var(--danger); }
+
+    .question-text {
+      font-size: 1.12rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-light);
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-light);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+    .option-btn.correct .option-letter { background: var(--success); color: #05080f; }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+    }
+    .option-btn.wrong .option-letter { background: var(--danger); color: #fff; }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.12);
+      border-left: 4px solid var(--secondary);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .next-btn {
+      margin-top: 14px;
+      background: var(--surface-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .result-card {
+      text-align: center;
+      background: linear-gradient(180deg, var(--surface-light), var(--surface));
+      border: 1px solid var(--primary);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .rank-pill {
+      display: inline-block;
+      background: rgba(0, 245, 212, 0.15);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .final-score {
+      font-size: 3rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-val { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+
+    .btn-share {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      font-size: 0.84rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(5, 8, 15, 0.3);
+      border-top-color: #05080f;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TOP AD BANNER (HOME SCREEN ONLY) -->
+    <div id="top-ad-slot" class="ad-slot">
+      <!-- ADSTERRA_TOP_BANNER_HERE -->
+      <span>SPONSORED AD SLOT (320x50 / 728x90)</span>
+    </div>
+
+    <header>
+      <div class="brand">⚡ StudySnap</div>
+      <button id="sound-toggle" class="icon-btn" title="Toggle Sound">🔊</button>
+    </header>
+
+    <!-- SCREEN 1: HOME / SETUP -->
+    <main id="home-screen" class="card">
+      <div id="challenge-banner" class="challenge-banner hidden">
+        <span>🔥</span>
+        <span id="challenge-text">Friend challenged you! Beat their score!</span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-mode="topic">🎯 Topic / NCERT</button>
+        <button class="tab" data-mode="notes">📝 Paste Notes</button>
+      </div>
+
+      <div id="topic-input-group">
+        <label for="topic-input">Any CBSE Chapter or Topic</label>
+        <input type="text" id="topic-input" placeholder="e.g., Class 10 Electricity, French Revolution, Photosynthesis..." />
+      </div>
+
+      <div id="notes-input-group" class="hidden">
+        <label for="notes-input">Paste Your Study Notes</label>
+        <textarea id="notes-input" placeholder="Paste any paragraph, summary, or textbook notes here..."></textarea>
+      </div>
+
+      <label>Select Difficulty</label>
+      <div class="diff-grid">
+        <button class="diff-btn" data-diff="Easy">Easy</button>
+        <button class="diff-btn active" data-diff="Medium">Medium</button>
+        <button class="diff-btn" data-diff="Board Exam Hard">Board Hard 🔥</button>
+      </div>
+
+      <div id="error-msg" class="status-msg hidden"></div>
+
+      <button id="start-btn" class="btn-primary">⚡ GENERATE 5-Q ARCADE QUIZ</button>
+
+      <!-- OFFLINE CBSE BACKUP BANK (0 API CALLS) -->
+      <div class="offline-section">
+        <label>📚 CBSE Offline Backup Bank (Instant • 0 API Calls)</label>
+        <div class="cbse-row">
+          <select id="cbse-class-select">
+            <option value="class6">Class 6 • Science: Components of Food</option>
+            <option value="class7">Class 7 • Science: Acids, Bases & Salts</option>
+            <option value="class8">Class 8 • Science: Force & Pressure</option>
+            <option value="class9">Class 9 • Science: Motion & Laws</option>
+            <option value="class10" selected>Class 10 • Science: Light Reflection</option>
+            <option value="class11">Class 11 • Bio: Cell - Unit of Life</option>
+            <option value="class12">Class 12 • Physics: Electrostatics</option>
+          </select>
+          <button id="play-cbse-btn" class="btn-mini">PLAY ▶</button>
+        </div>
+
+        <div class="offline-chips">
+          <button class="chip" data-offline="space">🚀 Space & Cosmos</button>
+          <button class="chip" data-offline="gk">🌍 World GK</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: ACTIVE GAMEPLAY (ZERO ADS) -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="hud">
+        <span class="badge" id="q-counter">Q 1 / 5</span>
+        <span class="badge streak-badge" id="streak-display">🔥 0x</span>
+        <span class="badge score-badge" id="score-display">0 PTS</span>
+      </div>
+
+      <div class="timer-track">
+        <div id="timer-fill" class="timer-fill"></div>
+      </div>
+
+      <div id="question-text" class="question-text">Loading question...</div>
+      <div id="options-list" class="options-list"></div>
+      <div id="explanation-box" class="explanation-box hidden"></div>
+
+      <button id="next-btn" class="btn-primary next-btn hidden">NEXT QUESTION ➔</button>
+    </section>
+
+    <!-- SCREEN 3: VIRAL RESULTS CARD -->
+    <section id="result-screen" class="card hidden">
+      <div class="result-card">
+        <div id="rank-pill" class="rank-pill">S-TIER SCHOLAR</div>
+        <h3 id="result-topic" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 6px;">Topic Name</h3>
+        <div class="final-score" id="final-score">0</div>
+        <div style="font-size: 0.8rem; color: var(--muted);">TOTAL ARCADE POINTS</div>
+
+        <div class="stats-row">
+          <div>
+            <div class="stat-val" id="stat-accuracy">0/5</div>
+            <div class="stat-lbl">Correct</div>
+          </div>
+          <div>
+            <div class="stat-val" id="stat-streak">0x</div>
+            <div class="stat-lbl">Best Streak</div>
+          </div>
+          <div>
+            <div class="stat-val" id="stat-speed">0.0s</div>
+            <div class="stat-lbl">Avg Speed</div>
+          </div>
+        </div>
+      </div>
+
+      <button id="share-btn" class="btn-primary btn-share">📲 CHALLENGE A FRIEND (COPY LINK)</button>
+      <button id="play-again-btn" class="btn-secondary">↻ PLAY ANOTHER TOPIC</button>
+    </section>
+
+    <!-- BOTTOM AD BANNER (RESULTS SCREEN ONLY) -->
+    <div id="results-ad-slot" class="ad-slot hidden">
+      <!-- ADSTERRA_RESULTS_BANNER_HERE -->
+      <span>SPONSORED AD SLOT (320x50 / 728x90)</span>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================
+       1. SYNTHESIZED ARCADE AUDIO (WEB AUDIO API)
+       ========================================= */
+    class SoundFX {
+      constructor() { this.enabled = true; this.ctx = null; }
+      init() {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      playTone(freq, type, duration, vol = 0.15, delay = 0) {
+        if (!this.enabled) return;
+        this.init();
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(this.ctx.currentTime + delay);
+        osc.stop(this.ctx.currentTime + delay + duration);
+      }
+      tick() { this.playTone(880, 'sine', 0.05, 0.05); }
+      correct() {
+        this.playTone(523.25, 'triangle', 0.12, 0.2, 0);
+        this.playTone(659.25, 'triangle', 0.12, 0.2, 0.08);
+        this.playTone(783.99, 'triangle', 0.22, 0.25, 0.16);
+      }
+      wrong() {
+        this.playTone(200, 'sawtooth', 0.18, 0.18, 0);
+        this.playTone(145, 'sawtooth', 0.28, 0.2, 0.14);
+      }
+      win() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.playTone(f, 'triangle', 0.25, 0.2, i * 0.1));
+      }
+    }
+    const sfx = new SoundFX();
+
+    /* =========================================
+       2. CBSE CLASSES 6-12 + GENERAL OFFLINE BANK
+       ========================================= */
+    const CBSE_OFFLINE_BANK = {
+      class6: {
+        title: "Class 6: Components of Food",
+        questions: [
+          { q: "Which nutrient is the primary energy source for our body?", options: ["Vitamins", "Carbohydrates", "Minerals", "Water"], answerIndex: 1, explanation: "Carbohydrates (like starch and sugars) and fats are our body's main energy-giving foods." },
+          { q: "Deficiency of Vitamin C causes which disease?", options: ["Rickets", "Beriberi", "Scurvy", "Goitre"], answerIndex: 2, explanation: "Lack of Vitamin C leads to Scurvy, characterized by bleeding gums and slow-healing wounds." },
+          { q: "Iodine solution turns blue-black in the presence of:", options: ["Protein", "Fat", "Starch", "Vitamin D"], answerIndex: 2, explanation: "Starch reacts with iodine to form a distinct blue-black complex." },
+          { q: "Which mineral is essential for preventing Goitre?", options: ["Iron", "Calcium", "Iodine", "Phosphorus"], answerIndex: 2, explanation: "Iodine is needed by the thyroid gland; its deficiency causes swelling in the neck called Goitre." },
+          { q: "Dietary fibres are also known as:", options: ["Proteins", "Roughage", "Lipids", "Enzymes"], answerIndex: 1, explanation: "Roughage (plant fibres) adds bulk to food and helps our body get rid of undigested waste." }
+        ]
+      },
+      class7: {
+        title: "Class 7: Acids, Bases & Salts",
+        questions: [
+          { q: "What color does blue litmus paper turn when dipped in an acid?", options: ["Green", "Red", "Yellow", "Colorless"], answerIndex: 1, explanation: "Acids turn blue litmus red, whereas bases turn red litmus blue." },
+          { q: "Which acid is injected into the skin by an ant's bite?", options: ["Acetic acid", "Citric acid", "Formic acid", "Lactic acid"], answerIndex: 2, explanation: "Ant stings contain formic acid, which can be neutralized using moist baking soda." },
+          { q: "The reaction between an acid and a base produces salt, water, and:", options: ["Oxygen", "Heat", "Nitrogen", "Carbon"], answerIndex: 1, explanation: "Neutralization reactions are exothermic, meaning heat is always evolved." },
+          { q: "Phenolphthalein turns what color in a basic solution?", options: ["Pink", "Blue", "Red", "Colorless"], answerIndex: 0, explanation: "Phenolphthalein stays colorless in acids but turns bright pink in basic solutions." },
+          { q: "Which base is found in Milk of Magnesia used to treat acidity?", options: ["Sodium hydroxide", "Calcium hydroxide", "Magnesium hydroxide", "Ammonium hydroxide"], answerIndex: 2, explanation: "Magnesium hydroxide is a mild antacid that neutralizes excess hydrochloric acid in the stomach." }
+        ]
+      },
+      class8: {
+        title: "Class 8: Force & Pressure",
+        questions: [
+          { q: "What is the SI unit of pressure?", options: ["Newton", "Joule", "Pascal", "Watt"], answerIndex: 2, explanation: "Pressure = Force / Area, measured in Newtons per square meter (N/m²), called Pascal (Pa)." },
+          { q: "Which of the following is a non-contact force?", options: ["Friction", "Muscular force", "Magnetic force", "Tension"], answerIndex: 2, explanation: "Magnetic, electrostatic, and gravitational forces act at a distance without physical contact." },
+          { q: "Why do school bags have wide straps?", options: ["To look stylish", "To increase force", "To decrease pressure on shoulders", "To reduce weight"], answerIndex: 2, explanation: "Wider straps increase surface area, which reduces the pressure exerted on your shoulders." },
+          { q: "Pressure exerted by a liquid at the bottom of a container depends on:", options: ["Shape of container", "Height of liquid column", "Color of liquid", "Surface area only"], answerIndex: 1, explanation: "Liquid pressure increases directly with depth (height of the liquid column)." },
+          { q: "If two equal forces act on an object in opposite directions, the net force is:", options: ["Doubled", "Zero", "Halved", "Infinite"], answerIndex: 1, explanation: "Equal opposite forces cancel each other out, resulting in a balanced net force of zero." }
+        ]
+      },
+      class9: {
+        title: "Class 9: Motion & Laws",
+        questions: [
+          { q: "The rate of change of velocity is called:", options: ["Speed", "Displacement", "Acceleration", "Momentum"], answerIndex: 2, explanation: "Acceleration (a) = (v - u) / t, measured in m/s²." },
+          { q: "What does the area under a velocity-time graph represent?", options: ["Acceleration", "Displacement", "Force", "Momentum"], answerIndex: 1, explanation: "Multiplying velocity by time (area under the v-t curve) gives the total displacement." },
+          { q: "Newton's First Law of Motion is also known as the Law of:", options: ["Momentum", "Gravitation", "Inertia", "Action-Reaction"], answerIndex: 2, explanation: "Inertia is the tendency of an object to resist any change in its state of rest or uniform motion." },
+          { q: "What is the SI unit of momentum?", options: ["kg·m/s", "kg·m/s²", "N/m²", "Joule"], answerIndex: 0, explanation: "Momentum p = mass × velocity, so its SI unit is kg·m/s." },
+          { q: "In uniform circular motion, which quantity remains constant?", options: ["Velocity", "Acceleration", "Speed", "Direction"], answerIndex: 2, explanation: "Speed stays constant, but velocity constantly changes because the direction of motion changes." }
+        ]
+      },
+      class10: {
+        title: "Class 10: Light Reflection",
+        questions: [
+          { q: "Which mirror always forms a virtual, erect, and diminished image?", options: ["Concave mirror", "Convex mirror", "Plane mirror", "Parabolic mirror"], answerIndex: 1, explanation: "Convex mirrors diverge light and always form smaller, upright images—ideal for vehicle rear-view mirrors." },
+          { q: "The relation between focal length (f) and radius of curvature (R) is:", options: ["R = f", "R = 2f", "f = 2R", "R = f/2"], answerIndex: 1, explanation: "For spherical mirrors of small aperture, the principal focus lies midway between pole and center of curvature (R = 2f)." },
+          { q: "What is the SI unit of power of a lens?", options: ["Meter", "Dioptre", "Watt", "Candela"], answerIndex: 1, explanation: "Power P = 1/f (in meters), measured in Dioptres (D)." },
+          { q: "Where should an object be placed in front of a concave mirror to get a same-sized real image?", options: ["At Focus (F)", "At Center of Curvature (C)", "Beyond C", "Between P and F"], answerIndex: 1, explanation: "Placing an object at C forms a real, inverted image of the exact same size at C." },
+          { q: "The refractive index of diamond is approximately:", options: ["1.33", "1.50", "2.42", "1.00"], answerIndex: 2, explanation: "Diamond has a very high refractive index of 2.42, causing strong internal reflection and sparkle." }
+        ]
+      },
+      class11: {
+        title: "Class 11: Cell - Unit of Life",
+        questions: [
+          { q: "Who proposed the 'Fluid Mosaic Model' of the plasma membrane?", options: ["Robert Hooke", "Singer and Nicolson", "Schleiden and Schwann", "Rudolf Virchow"], answerIndex: 1, explanation: "Singer and Nicolson (1972) described the quasi-fluid nature of lipids enabling lateral movement of proteins." },
+          { q: "Which organelle is called the 'suicidal bag' of the cell?", options: ["Ribosome", "Lysosome", "Peroxisome", "Vacuole"], answerIndex: 1, explanation: "Lysosomes contain hydrolytic enzymes capable of digesting worn-out organelles or the cell itself." },
+          { q: "Prokaryotic ribosomes are of which type?", options: ["80S", "70S", "60S", "40S"], answerIndex: 1, explanation: "Prokaryotes have 70S ribosomes (50S + 30S subunits), while eukaryotic cytoplasm has 80S ribosomes." },
+          { q: "Which plastid stores starch in plants like potatoes?", options: ["Elaioplast", "Aleuroplast", "Amyloplast", "Chromoplast"], answerIndex: 2, explanation: "Amyloplasts are colorless leucoplasts specialized for storing carbohydrates (starch)." },
+          { q: "The inner membrane of mitochondria folds into structures called:", options: ["Thylakoids", "Cristae", "Cisternae", "Grana"], answerIndex: 1, explanation: "Cristae increase the surface area available for ATP-generating oxidative phosphorylation." }
+        ]
+      },
+      class12: {
+        title: "Class 12: Electrostatics",
+        questions: [
+          { q: "What is the SI unit of electric flux?", options: ["N·m²/C", "N/C", "C/m²", "J/C"], answerIndex: 0, explanation: "Electric flux Φ = E·A, so its unit is (N/C)·m² = N·m²/C (or V·m)." },
+          { q: "Inside a charged hollow spherical conductor, the electric field is:", options: ["Maximum at center", "Zero everywhere", "Inversely proportional to r²", "Constant non-zero"], answerIndex: 1, explanation: "By Gauss's Law, since no charge is enclosed inside the hollow conductor, E = 0 everywhere inside." },
+          { q: "An electric dipole placed in a uniform electric field experiences:", options: ["Both net force and torque", "Zero net force, possible torque", "Net force only", "Neither force nor torque"], answerIndex: 1, explanation: "Equal and opposite forces on +q and -q cancel out (F_net = 0), but they form a couple producing torque τ = pE sinθ." },
+          { q: "The capacitance of a parallel plate capacitor increases if you:", options: ["Increase plate separation", "Insert a dielectric slab", "Decrease plate area", "Use vacuum"], answerIndex: 1, explanation: "Inserting a dielectric of constant K multiplies capacitance by K (C = Kε₀A/d)." },
+          { q: "Work done in moving a test charge between two points on an equipotential surface is:", options: ["Positive", "Negative", "Zero", "Infinite"], answerIndex: 2, explanation: "Since potential difference ΔV = 0 on an equipotential surface, Work W = qΔV = 0." }
+        ]
+      },
+      space: {
+        title: "Space & Cosmos (Offline)",
+        questions: [
+          { q: "Which planet has the highest surface temperature in our Solar System?", options: ["Mercury", "Venus", "Mars", "Jupiter"], answerIndex: 1, explanation: "Venus traps heat with a dense CO₂ atmosphere, reaching ~465°C—hotter than Mercury." },
+          { q: "What is the supermassive black hole at the center of the Milky Way?", options: ["Cygnus X-1", "Sagittarius A*", "Messier 87*", "TON 618"], answerIndex: 1, explanation: "Sagittarius A* lies at the Galactic Center with a mass ~4 million times our Sun." },
+          { q: "How long does sunlight take to reach Earth?", options: ["8 seconds", "8 min 20 sec", "42 minutes", "1.3 seconds"], answerIndex: 1, explanation: "Light travels ~150 million km from the Sun to Earth in roughly 500 seconds." },
+          { q: "Which moon of Saturn has liquid methane lakes?", options: ["Europa", "Enceladus", "Titan", "Ganymede"], answerIndex: 2, explanation: "Titan has a dense nitrogen atmosphere and stable surface lakes of liquid hydrocarbons." },
+          { q: "What was the first artificial satellite launched into Earth orbit?", options: ["Explorer 1", "Apollo 11", "Sputnik 1", "Voyager 1"], answerIndex: 2, explanation: "Sputnik 1 was launched on October 4, 1957, starting the Space Age." }
+        ]
+      },
+      gk: {
+        title: "World GK Blitz (Offline)",
+        questions: [
+          { q: "Which country has the most natural lakes in the world?", options: ["Russia", "Canada", "Brazil", "Finland"], answerIndex: 1, explanation: "Canada contains over 60% of the world's natural lakes—more than 2 million in total." },
+          { q: "What is the hardest naturally occurring substance on Earth?", options: ["Graphene", "Quartz", "Diamond", "Titanium"], answerIndex: 2, explanation: "Diamond ranks 10 on the Mohs hardness scale due to its rigid carbon lattice." },
+          { q: "Which tectonic boundary formed the Himalayan mountain range?", options: ["Divergent", "Convergent", "Transform", "Subduction"], answerIndex: 1, explanation: "The collision of the Indian Plate and Eurasian Plate pushed up the Himalayas." },
+          { q: "In computing, what does 'HTTP' stand for?", options: ["HyperText Transfer Protocol", "High Tech Transmission Process", "Hyperlink Text Terminal Protocol", "Host Transfer Text Program"], answerIndex: 0, explanation: "HyperText Transfer Protocol is the foundation of data communication on the Web." },
+          { q: "Which element gives emeralds their rich green color?", options: ["Copper", "Chromium & Vanadium", "Cobalt", "Iron"], answerIndex: 1, explanation: "Trace amounts of chromium and vanadium inside beryl crystals create emerald green." }
+        ]
+      }
+    };
+
+    /* =========================================
+       3. LOCALSTORAGE CACHE & 15s COOLDOWN
+       ========================================= */
+    const CACHE_KEY = 'studysnap_quiz_cache_v1';
+    const MAX_CACHE_ITEMS = 25;
+    let cooldownTimer = null;
+    let cooldownSeconds = 0;
+
+    function getCacheKey(mode, content, diff) {
+      return `${mode}|${diff}|${content.toLowerCase().trim().slice(0, 120)}`;
+    }
+
+    function getCachedQuiz(key) {
+      try {
+        const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+        return cache[key] || null;
+      } catch { return null; }
+    }
+
+    function saveCachedQuiz(key, quizObj) {
+      try {
+        const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+        const keys = Object.keys(cache);
+        if (keys.length >= MAX_CACHE_ITEMS) {
+          delete cache[keys[0]]; // Evict oldest
+        }
+        cache[key] = quizObj;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+      } catch { /* Ignore storage quota errors */ }
+    }
+
+    function startCooldown(seconds = 15) {
+      cooldownSeconds = seconds;
+      const btn = $('start-btn');
+      btn.disabled = true;
+      clearInterval(cooldownTimer);
+      cooldownTimer = setInterval(() => {
+        cooldownSeconds--;
+        if (cooldownSeconds <= 0) {
+          clearInterval(cooldownTimer);
+          btn.disabled = false;
+          btn.innerHTML = '⚡ GENERATE 5-Q ARCADE QUIZ';
+        } else {
+          btn.innerHTML = `⏳ COOLDOWN (${cooldownSeconds}s)...`;
+        }
+      }, 1000);
+    }
+
+    /* =========================================
+       4. GAME STATE & DOM EVENTS
+       ========================================= */
+    let state = {
+      mode: 'topic',
+      difficulty: 'Medium',
+      quiz: null,
+      currentIndex: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      correctCount: 0,
+      totalResponseTime: 0,
+      timerInterval: null,
+      timeLeft: 15.0,
+      answered: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const sharedTopic = params.get('topic');
+      const sharedDiff = params.get('diff');
+      const targetScore = params.get('beat');
+
+      if (sharedTopic) {
+        $('topic-input').value = sharedTopic;
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-text').textContent = targetScore
+          ? `Friend scored ${targetScore} PTS on "${sharedTopic}"! Beat them!`
+          : `You've been challenged on "${sharedTopic}"!`;
+      }
+      if (sharedDiff) {
+        document.querySelectorAll('.diff-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.diff === sharedDiff);
+          if (btn.dataset.diff === sharedDiff) state.difficulty = sharedDiff;
+        });
+      }
+    });
+
+    $('sound-toggle').addEventListener('click', () => {
+      sfx.enabled = !sfx.enabled;
+      $('sound-toggle').textContent = sfx.enabled ? '🔊' : '🔇';
+      if (sfx.enabled) sfx.tick();
+    });
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.mode = tab.dataset.mode;
+        $('topic-input-group').classList.toggle('hidden', state.mode !== 'topic');
+        $('notes-input-group').classList.toggle('hidden', state.mode !== 'notes');
+        $('error-msg').classList.add('hidden');
+      });
+    });
+
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.difficulty = btn.dataset.diff;
+      });
+    });
+
+    // Play Selected CBSE Class Offline Backup
+    $('play-cbse-btn').addEventListener('click', () => {
+      sfx.init();
+      const selectedClass = $('cbse-class-select').value;
+      startQuiz(CBSE_OFFLINE_BANK[selectedClass]);
+    });
+
+    // Play General Offline Chips
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        sfx.init();
+        startQuiz(CBSE_OFFLINE_BANK[chip.dataset.offline]);
+      });
+    });
+
+    // Generate AI Quiz (Checks Cache First -> Calls Netlify Function -> Starts Cooldown)
+    $('start-btn').addEventListener('click', async () => {
+      if (cooldownSeconds > 0) return;
+      sfx.init();
+      const content = state.mode === 'topic' ? $('topic-input').value.trim() : $('notes-input').value.trim();
+
+      if (!content) {
+        showError(state.mode === 'topic' ? 'Enter a topic or chapter name first!' : 'Paste some study notes first!');
+        return;
+      }
+
+      // 1. Check Local Cache First (0 API Calls!)
+      const cacheKey = getCacheKey(state.mode, content, state.difficulty);
+      const cached = getCachedQuiz(cacheKey);
+      if (cached) {
+        startQuiz(cached);
+        return;
+      }
+
+      // 2. Call Serverless Function
+      setLoading(true);
+      $('error-msg').classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/generate-quiz', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: state.mode, content, difficulty: state.difficulty })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Server busy');
+
+        saveCachedQuiz(cacheKey, data);
+        startCooldown(15);
+        startQuiz(data);
+      } catch (err) {
+        setLoading(false);
+        showError(`AI busy (${err.message}). Launching Class 10 Science backup!`);
+        setTimeout(() => startQuiz(CBSE_OFFLINE_BANK.class10), 1200);
+      }
+    });
+
+    function showError(msg) {
+      $('error-msg').textContent = msg;
+      $('error-msg').classList.remove('hidden');
+    }
+
+    function setLoading(isLoading) {
+      const btn = $('start-btn');
+      btn.disabled = isLoading;
+      btn.innerHTML = isLoading
+        ? '<span class="spinner"></span> BUILDING ARCADE QUIZ...'
+        : '⚡ GENERATE 5-Q ARCADE QUIZ';
+    }
+
+    /* =========================================
+       5. GAMEPLAY LOOP & SCORING ENGINE
+       ========================================= */
+    function startQuiz(quizObj) {
+      state.quiz = quizObj;
+      state.currentIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctCount = 0;
+      state.totalResponseTime = 0;
+
+      $('home-screen').classList.add('hidden');
+      $('result-screen').classList.add('hidden');
+      $('top-ad-slot').classList.add('hidden');
+      $('results-ad-slot').classList.add('hidden');
+      $('quiz-screen').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(state.timerInterval);
+      state.answered = false;
+      state.timeLeft = 15.0;
+
+      const qData = state.quiz.questions[state.currentIndex];
+      $('q-counter').textContent = `Q ${state.currentIndex + 1} / ${state.quiz.questions.length}`;
+      $('streak-display').textContent = `🔥 ${state.streak}x`;
+      $('score-display').textContent = `${state.score} PTS`;
+      $('question-text').textContent = qData.q;
+      $('explanation-box').classList.add('hidden');
+      $('next-btn').classList.add('hidden');
+
+      const optionsList = $('options-list');
+      optionsList.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      qData.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener('click', () => handleAnswer(idx));
+        optionsList.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function startTimer() {
+      const fill = $('timer-fill');
+      fill.style.width = '100%';
+      fill.classList.remove('danger');
+      let lastSecond = 15;
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft = Math.max(0, state.timeLeft - 0.1);
+        fill.style.width = `${(state.timeLeft / 15) * 100}%`;
+
+        const currentSec = Math.ceil(state.timeLeft);
+        if (currentSec <= 5 && currentSec < lastSecond && currentSec > 0) {
+          fill.classList.add('danger');
+          sfx.tick();
+        }
+        lastSecond = currentSec;
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          handleAnswer(-1);
+        }
+      }, 100);
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      state.totalResponseTime += (15 - state.timeLeft);
+      const qData = state.quiz.questions[state.currentIndex];
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(b => (b.disabled = true));
+
+      const isCorrect = selectedIndex === qData.answerIndex;
+
+      if (isCorrect) {
+        sfx.correct();
+        buttons[selectedIndex].classList.add('correct');
+        state.correctCount++;
+        state.streak++;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+
+        const speedBonus = Math.round(state.timeLeft * 5);
+        const multiplier = 1 + (state.streak - 1) * 0.25;
+        state.score += Math.round((100 + speedBonus) * multiplier);
+      } else {
+        sfx.wrong();
+        state.streak = 0;
+        if (selectedIndex >= 0 && buttons[selectedIndex]) buttons[selectedIndex].classList.add('wrong');
+        if (buttons[qData.answerIndex]) buttons[qData.answerIndex].classList.add('correct');
+      }
+
+      $('streak-display').textContent = `🔥 ${state.streak}x`;
+      $('score-display').textContent = `${state.score} PTS`;
+
+      const expBox = $('explanation-box');
+      expBox.innerHTML = `<strong>${isCorrect ? '✅ Spot on!' : selectedIndex === -1 ? '⏰ Time up!' : '❌ Not quite!'}</strong> ${qData.explanation}`;
+      expBox.classList.remove('hidden');
+
+      const nextBtn = $('next-btn');
+      nextBtn.textContent = state.currentIndex + 1 < state.quiz.questions.length ? 'NEXT QUESTION ➔' : '🏆 SEE FINAL SCORE';
+      nextBtn.classList.remove('hidden');
+    }
+
+    $('next-btn').addEventListener('click', () => {
+      state.currentIndex++;
+      if (state.currentIndex < state.quiz.questions.length) renderQuestion();
+      else showResults();
+    });
+
+    /* =========================================
+       6. RESULTS & VIRAL CHALLENGE SHARE
+       ========================================= */
+    function showResults() {
+      sfx.win();
+      $('quiz-screen').classList.add('hidden');
+      $('result-screen').classList.remove('hidden');
+      $('results-ad-slot').classList.remove('hidden');
+
+      const total = state.quiz.questions.length;
+      const avgSpeed = (state.totalResponseTime / total).toFixed(1);
+
+      let rank = "ROOKIE LEARNER";
+      if (state.correctCount === 5 && state.score >= 700) rank = "⚡ GODLIKE GENIUS";
+      else if (state.correctCount >= 4) rank = "🔥 S-TIER SCHOLAR";
+      else if (state.correctCount >= 3) rank = "🎯 SHARP CONTENDER";
+
+      $('rank-pill').textContent = rank;
+      $('result-topic').textContent = state.quiz.title;
+      $('final-score').textContent = state.score;
+      $('stat-accuracy').textContent = `${state.correctCount}/${total}`;
+      $('stat-streak').textContent = `${state.bestStreak}x`;
+      $('stat-speed').textContent = `${avgSpeed}s`;
+    }
+
+    $('share-btn').addEventListener('click', async () => {
+      const topicParam = encodeURIComponent(
+        state.mode === 'topic' && $('topic-input').value.trim()
+          ? $('topic-input').value.trim()
+          : state.quiz.title
+      );
+      const diffParam = encodeURIComponent(state.difficulty);
+      const shareUrl = `${window.location.origin}${window.location.pathname}?topic=${topicParam}&diff=${diffParam}&beat=${state.score}`;
+
+      const challengeMsg =
+        `⚡ I scored ${state.score} PTS (${state.correctCount}/5) on "${state.quiz.title}" [${state.difficulty}] in StudySnap!\n\n` +
+        `Think you're faster? Beat my score here 👇\n${shareUrl}`;
+
+      try {
+        await navigator.clipboard.writeText(challengeMsg);
+        const btn = $('share-btn');
+        btn.textContent = '✅ CHALLENGE COPIED! PASTE IN WHATSAPP';
+        setTimeout(() => { btn.textContent = '📲 CHALLENGE A FRIEND (COPY LINK)'; }, 3000);
+      } catch {
+        prompt('Copy and send this challenge:', challengeMsg);
+      }
+    });
+
+    $('play-again-btn').addEventListener('click', () => {
+      $('result-screen').classList.add('hidden');
+      $('results-ad-slot').classList.add('hidden');
+      $('top-ad-slot').classList.remove('hidden');
+      $('home-screen').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
