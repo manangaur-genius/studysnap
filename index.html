@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>StudySnap ⚡ AI Arcade Quiz</title>
+  <title>StudySnap ⚡ AI Arcade Quiz & Voice Tutor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090a0f;
-      --surface: #131622;
-      --surface-light: #1c2033;
-      --border: #2a304a;
+      --bg: #07090e;
+      --surface: #111522;
+      --surface-light: #1a2034;
+      --border: #28314d;
       --primary: #00f5d4;
       --primary-glow: rgba(0, 245, 212, 0.25);
       --secondary: #8b5cf6;
@@ -28,24 +28,24 @@
       font-family: 'Inter', sans-serif;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 85%, rgba(0, 245, 212, 0.1), transparent 35%);
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 88%, rgba(0, 245, 212, 0.12), transparent 38%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
 
     .container {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .ad-slot {
@@ -64,22 +64,56 @@
       letter-spacing: 0.5px;
     }
 
+    /* Top Navigation Bar */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 4px 0;
+      min-height: 44px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .back-btn:hover {
+      border-color: var(--primary);
+      background: rgba(0, 245, 212, 0.1);
     }
 
     .brand {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: linear-gradient(90deg, var(--primary), #a78bfa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .icon-btn {
@@ -90,20 +124,21 @@
       height: 40px;
       border-radius: 12px;
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       display: grid;
       place-items: center;
       transition: 0.2s;
     }
     .icon-btn:hover { border-color: var(--primary); }
 
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-      animation: fadeIn 0.3s ease;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.28s ease;
     }
 
     @keyframes fadeIn {
@@ -113,12 +148,52 @@
 
     .hidden { display: none !important; }
 
+    /* Upgraded Home Hero & Player Stats */
+    .player-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .p-stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .p-stat-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-banner {
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .hero-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
     .challenge-banner {
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(0, 245, 212, 0.15));
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(0, 245, 212, 0.16));
       border: 1px solid var(--secondary);
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -132,13 +207,13 @@
       padding: 4px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .tab {
       padding: 10px;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       border-radius: 9px;
       cursor: pointer;
@@ -156,12 +231,54 @@
 
     label {
       display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       color: var(--muted);
       margin-bottom: 6px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
+    }
+
+    /* Input + Voice Mic Wrapper */
+    .input-with-mic {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .input-with-mic input[type="text"] {
+      margin-bottom: 0;
+      padding-right: 48px;
+    }
+
+    .mic-btn {
+      position: absolute;
+      right: 6px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-light);
+      color: var(--primary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .mic-btn:hover { border-color: var(--primary); }
+    .mic-btn.listening {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+      animation: pulseMic 1s infinite;
+    }
+
+    @keyframes pulseMic {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
     }
 
     input[type="text"], textarea, select {
@@ -172,7 +289,7 @@
       padding: 13px 14px;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
       transition: 0.2s;
       margin-bottom: 14px;
@@ -183,13 +300,37 @@
       box-shadow: 0 0 0 3px var(--primary-glow);
     }
 
-    textarea { min-height: 110px; resize: vertical; }
+    textarea { min-height: 105px; resize: vertical; }
+
+    /* Trending Topic Pills */
+    .trending-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .trend-pill {
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #ddd6fe;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .trend-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
 
     .diff-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .diff-btn {
@@ -212,13 +353,13 @@
 
     .btn-primary {
       width: 100%;
-      padding: 16px;
+      padding: 15px;
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), #00bbf9);
       color: #05080f;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 8px 24px var(--primary-glow);
@@ -229,8 +370,9 @@
     .btn-primary:active:not(:disabled) { transform: scale(0.98); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .offline-section {
-      margin-top: 20px;
+    /* Offline & Cached Sections */
+    .sub-section {
+      margin-top: 18px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
@@ -257,11 +399,11 @@
       white-space: nowrap;
     }
 
-    .offline-chips {
+    .chip-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 6px;
     }
 
     .chip {
@@ -270,13 +412,15 @@
       color: var(--text);
       padding: 7px 12px;
       border-radius: 99px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.2s;
     }
     .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.cached-chip { border-color: rgba(0, 245, 212, 0.35); color: #a5f3fc; }
 
+    /* Gameplay HUD */
     .hud {
       display: flex;
       justify-content: space-between;
@@ -289,7 +433,7 @@
       background: var(--surface-light);
       padding: 6px 12px;
       border-radius: 99px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       border: 1px solid var(--border);
     }
@@ -303,7 +447,7 @@
       background: var(--bg);
       border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .timer-fill {
@@ -312,14 +456,42 @@
       background: linear-gradient(90deg, var(--primary), var(--secondary));
       transition: width 0.1s linear, background 0.3s;
     }
-
     .timer-fill.danger { background: var(--danger); }
 
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .question-text {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       line-height: 1.45;
-      margin-bottom: 18px;
       font-weight: 700;
+      flex: 1;
+    }
+
+    .speak-btn {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+    .speak-btn:hover { border-color: var(--primary); }
+    .speak-btn.speaking {
+      background: rgba(0, 245, 212, 0.15);
+      border-color: var(--primary);
     }
 
     .options-list {
@@ -334,9 +506,9 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: 12px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 500;
       cursor: pointer;
       transition: 0.15s;
@@ -376,15 +548,51 @@
     }
     .option-btn.wrong .option-letter { background: var(--danger); color: #fff; }
 
+    /* Explanation & AI Tutor Box */
     .explanation-box {
       margin-top: 16px;
       padding: 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: rgba(139, 92, 246, 0.12);
       border-left: 4px solid var(--secondary);
       font-size: 0.88rem;
-      line-height: 1.45;
+      line-height: 1.5;
       color: #e2e8f0;
+    }
+
+    .tutor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ai-tutor-btn {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(0, 245, 212, 0.2));
+      border: 1px solid var(--secondary);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .ai-tutor-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .ai-tutor-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .ai-deep-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(0, 245, 212, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #ccfbf1;
     }
 
     .next-btn {
@@ -394,13 +602,14 @@
       border: 1px solid var(--primary);
     }
 
+    /* Results Screen */
     .result-card {
       text-align: center;
       background: linear-gradient(180deg, var(--surface-light), var(--surface));
       border: 1px solid var(--primary);
       border-radius: 18px;
       padding: 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .rank-pill {
@@ -444,7 +653,7 @@
 
     .btn-secondary {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border-radius: 12px;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -453,8 +662,32 @@
       cursor: pointer;
     }
 
-    .status-msg {
+    /* Post-Game Audio Review List */
+    .review-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       font-size: 0.84rem;
+    }
+    .review-q {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .review-ans { color: #6ee7b7; font-weight: 600; margin-bottom: 4px; }
+    .review-exp { color: var(--muted); font-size: 0.8rem; }
+
+    .status-msg {
+      font-size: 0.83rem;
       color: var(--accent);
       margin-bottom: 12px;
       text-align: center;
@@ -462,14 +695,14 @@
 
     .spinner {
       display: inline-block;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border: 3px solid rgba(5, 8, 15, 0.3);
       border-top-color: #05080f;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
       vertical-align: middle;
-      margin-right: 8px;
+      margin-right: 6px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
@@ -483,13 +716,42 @@
       <span>SPONSORED AD SLOT (320x50 / 728x90)</span>
     </div>
 
+    <!-- HEADER WITH TOP-LEFT BACK BUTTON (VISIBLE ON ALL PAGES EXCEPT HOME) -->
     <header>
-      <div class="brand">⚡ StudySnap</div>
-      <button id="sound-toggle" class="icon-btn" title="Toggle Sound">🔊</button>
+      <div class="nav-left">
+        <button id="back-home-btn" class="back-btn hidden" title="Return to Home">← Home</button>
+        <div class="brand">⚡ StudySnap</div>
+      </div>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="icon-btn" title="Toggle Sound & Voice">🔊</button>
+      </div>
     </header>
 
-    <!-- SCREEN 1: HOME / SETUP -->
+    <!-- ==========================================
+         SCREEN 1: UPGRADED HOME HUB
+         ========================================== -->
     <main id="home-screen" class="card">
+      <!-- Player Progress Bar -->
+      <div class="player-bar">
+        <div>
+          <div class="p-stat-val" id="hub-xp">0</div>
+          <div class="p-stat-lbl">Total XP</div>
+        </div>
+        <div>
+          <div class="p-stat-val" id="hub-games">0</div>
+          <div class="p-stat-lbl">Quizzes Played</div>
+        </div>
+        <div>
+          <div class="p-stat-val" id="hub-streak">0x</div>
+          <div class="p-stat-lbl">Record Streak</div>
+        </div>
+      </div>
+
+      <div class="hero-banner">
+        <div class="hero-title">Turn Any Topic Into a 60s Arcade Battle</div>
+        <div class="hero-sub">Speak or type any NCERT chapter, race the clock, and learn with AI Voice Tutor.</div>
+      </div>
+
       <div id="challenge-banner" class="challenge-banner hidden">
         <span>🔥</span>
         <span id="challenge-text">Friend challenged you! Beat their score!</span>
@@ -501,8 +763,18 @@
       </div>
 
       <div id="topic-input-group">
-        <label for="topic-input">Any CBSE Chapter or Topic</label>
-        <input type="text" id="topic-input" placeholder="e.g., Class 10 Electricity, French Revolution, Photosynthesis..." />
+        <label for="topic-input">Speak or Type Any Chapter / Topic</label>
+        <div class="input-with-mic">
+          <input type="text" id="topic-input" placeholder="e.g., Class 10 Electricity, Photosynthesis..." />
+          <button type="button" id="voice-input-btn" class="mic-btn" title="Speak Topic Name">🎙️</button>
+        </div>
+
+        <div class="trending-row">
+          <button type="button" class="trend-pill" data-topic="Class 10 Electricity">⚡ Class 10 Electricity</button>
+          <button type="button" class="trend-pill" data-topic="Photosynthesis in Higher Plants">🌿 Photosynthesis</button>
+          <button type="button" class="trend-pill" data-topic="The French Revolution">🇫🇷 French Revolution</button>
+          <button type="button" class="trend-pill" data-topic="Periodic Classification of Elements">🧪 Periodic Table</button>
+        </div>
       </div>
 
       <div id="notes-input-group" class="hidden">
@@ -521,9 +793,15 @@
 
       <button id="start-btn" class="btn-primary">⚡ GENERATE 5-Q ARCADE QUIZ</button>
 
+      <!-- RECENT CACHED QUIZZES (INSTANT REPLAY • 0 API CALLS) -->
+      <div id="recent-cache-section" class="sub-section hidden">
+        <label>⚡ Your Saved Quizzes (Instant Replay • 0 API Calls)</label>
+        <div id="recent-cache-chips" class="chip-wrap"></div>
+      </div>
+
       <!-- OFFLINE CBSE BACKUP BANK (0 API CALLS) -->
-      <div class="offline-section">
-        <label>📚 CBSE Offline Backup Bank (Instant • 0 API Calls)</label>
+      <div class="sub-section">
+        <label>📚 CBSE Offline Backup Bank (Classes 6–12 • 0 API Calls)</label>
         <div class="cbse-row">
           <select id="cbse-class-select">
             <option value="class6">Class 6 • Science: Components of Food</option>
@@ -537,14 +815,16 @@
           <button id="play-cbse-btn" class="btn-mini">PLAY ▶</button>
         </div>
 
-        <div class="offline-chips">
+        <div class="chip-wrap">
           <button class="chip" data-offline="space">🚀 Space & Cosmos</button>
           <button class="chip" data-offline="gk">🌍 World GK</button>
         </div>
       </div>
     </main>
 
-    <!-- SCREEN 2: ACTIVE GAMEPLAY (ZERO ADS) -->
+    <!-- ==========================================
+         SCREEN 2: ACTIVE GAMEPLAY + AI & VOICE TUTOR
+         ========================================== -->
     <section id="quiz-screen" class="card hidden">
       <div class="hud">
         <span class="badge" id="q-counter">Q 1 / 5</span>
@@ -556,14 +836,36 @@
         <div id="timer-fill" class="timer-fill"></div>
       </div>
 
-      <div id="question-text" class="question-text">Loading question...</div>
+      <div class="question-header">
+        <div id="question-text" class="question-text">Loading question...</div>
+        <button type="button" id="speak-q-btn" class="speak-btn" title="Read Question Aloud">🔊 Listen</button>
+      </div>
+
       <div id="options-list" class="options-list"></div>
-      <div id="explanation-box" class="explanation-box hidden"></div>
+
+      <!-- Explanation + Voice Hearing + AI Deep Explain -->
+      <div id="explanation-box" class="explanation-box hidden">
+        <div id="explanation-text"></div>
+
+        <div class="tutor-actions">
+          <button type="button" id="speak-exp-btn" class="speak-btn">🔊 Hear Explanation</button>
+          <button type="button" id="ai-explain-btn" class="ai-tutor-btn">🤖 Explain Deeper (AI)</button>
+        </div>
+
+        <div id="ai-deep-box" class="ai-deep-box hidden">
+          <div id="ai-deep-text"></div>
+          <div style="margin-top: 8px;">
+            <button type="button" id="speak-deep-btn" class="speak-btn">🔊 Hear AI Tutor</button>
+          </div>
+        </div>
+      </div>
 
       <button id="next-btn" class="btn-primary next-btn hidden">NEXT QUESTION ➔</button>
     </section>
 
-    <!-- SCREEN 3: VIRAL RESULTS CARD -->
+    <!-- ==========================================
+         SCREEN 3: VIRAL RESULTS + AUDIO REVIEW
+         ========================================== -->
     <section id="result-screen" class="card hidden">
       <div class="result-card">
         <div id="rank-pill" class="rank-pill">S-TIER SCHOLAR</div>
@@ -589,6 +891,11 @@
 
       <button id="share-btn" class="btn-primary btn-share">📲 CHALLENGE A FRIEND (COPY LINK)</button>
       <button id="play-again-btn" class="btn-secondary">↻ PLAY ANOTHER TOPIC</button>
+
+      <div class="sub-section">
+        <label>🎧 Tap Any Question to Hear & Review</label>
+        <div id="review-list" class="review-list"></div>
+      </div>
     </section>
 
     <!-- BOTTOM AD BANNER (RESULTS SCREEN ONLY) -->
@@ -600,7 +907,7 @@
 
   <script>
     /* =========================================
-       1. SYNTHESIZED ARCADE AUDIO (WEB AUDIO API)
+       1. SYNTHESIZED SOUND FX + VOICE SPEECH
        ========================================= */
     class SoundFX {
       constructor() { this.enabled = true; this.ctx = null; }
@@ -637,6 +944,45 @@
       }
     }
     const sfx = new SoundFX();
+
+    // Text-to-Speech Helper (Free Browser SpeechSynthesis)
+    function stopSpeaking() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
+    }
+
+    function speakText(text, btnEl = null) {
+      if (!sfx.enabled) {
+        showError('Unmute sound (top right) to hear voice explanations!');
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        alert('Voice playback is not supported in this browser.');
+        return;
+      }
+
+      const wasSpeaking = btnEl && btnEl.classList.contains('speaking');
+      stopSpeaking();
+      if (wasSpeaking) return; // Toggle off if clicked again
+
+      const cleanText = text.replace(/[*#_`]/g, '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 1.02;
+      utterance.pitch = 1.0;
+
+      // Prefer an English Indian or clear English voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => v.lang.includes('en-IN')) || voices.find(v => v.lang.startsWith('en'));
+      if (preferred) utterance.voice = preferred;
+
+      if (btnEl) btnEl.classList.add('speaking');
+      utterance.onend = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+      utterance.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+
+      window.speechSynthesis.speak(utterance);
+    }
 
     /* =========================================
        2. CBSE CLASSES 6-12 + GENERAL OFFLINE BANK
@@ -735,12 +1081,16 @@
     };
 
     /* =========================================
-       3. LOCALSTORAGE CACHE & 15s COOLDOWN
+       3. LOCALSTORAGE CACHE, STATS & COOLDOWN
        ========================================= */
-    const CACHE_KEY = 'studysnap_quiz_cache_v1';
+    const CACHE_KEY = 'studysnap_quiz_cache_v2';
+    const EXPLAIN_CACHE_KEY = 'studysnap_explain_cache_v1';
+    const STATS_KEY = 'studysnap_player_stats_v1';
     const MAX_CACHE_ITEMS = 25;
     let cooldownTimer = null;
     let cooldownSeconds = 0;
+
+    const $ = (id) => document.getElementById(id);
 
     function getCacheKey(mode, content, diff) {
       return `${mode}|${diff}|${content.toLowerCase().trim().slice(0, 120)}`;
@@ -757,15 +1107,55 @@
       try {
         const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
         const keys = Object.keys(cache);
-        if (keys.length >= MAX_CACHE_ITEMS) {
-          delete cache[keys[0]]; // Evict oldest
-        }
+        if (keys.length >= MAX_CACHE_ITEMS) delete cache[keys[0]];
         cache[key] = quizObj;
         localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
-      } catch { /* Ignore storage quota errors */ }
+        renderRecentCacheChips();
+      } catch {}
     }
 
-    function startCooldown(seconds = 15) {
+    function renderRecentCacheChips() {
+      try {
+        const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+        const entries = Object.values(cache).reverse().slice(0, 4);
+        const section = $('recent-cache-section');
+        const container = $('recent-cache-chips');
+
+        if (entries.length === 0) {
+          section.classList.add('hidden');
+          return;
+        }
+        section.classList.remove('hidden');
+        container.innerHTML = '';
+        entries.forEach(quiz => {
+          const btn = document.createElement('button');
+          btn.className = 'chip cached-chip';
+          btn.textContent = `⚡ ${quiz.title}`;
+          btn.addEventListener('click', () => {
+            sfx.init();
+            startQuiz(quiz);
+          });
+          container.appendChild(btn);
+        });
+      } catch {}
+    }
+
+    function updatePlayerStats(earnedScore = 0, roundBestStreak = 0, incrementGame = false) {
+      try {
+        const stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{"xp":0,"games":0,"streak":0}');
+        if (incrementGame) {
+          stats.xp += earnedScore;
+          stats.games += 1;
+          stats.streak = Math.max(stats.streak, roundBestStreak);
+          localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+        }
+        $('hub-xp').textContent = stats.xp;
+        $('hub-games').textContent = stats.games;
+        $('hub-streak').textContent = `${stats.streak}x`;
+      } catch {}
+    }
+
+    function startCooldown(seconds = 12) {
       cooldownSeconds = seconds;
       const btn = $('start-btn');
       btn.disabled = true;
@@ -783,7 +1173,7 @@
     }
 
     /* =========================================
-       4. GAME STATE & DOM EVENTS
+       4. NAVIGATION & SCREEN MANAGER
        ========================================= */
     let state = {
       mode: 'topic',
@@ -797,12 +1187,44 @@
       totalResponseTime: 0,
       timerInterval: null,
       timeLeft: 15.0,
-      answered: false
+      answered: false,
+      lastSelectedIndex: -1,
+      currentDeepExplanation: ''
     };
 
-    const $ = (id) => document.getElementById(id);
+    function switchScreen(screenName) {
+      clearInterval(state.timerInterval);
+      stopSpeaking();
 
+      $('home-screen').classList.toggle('hidden', screenName !== 'home');
+      $('quiz-screen').classList.toggle('hidden', screenName !== 'quiz');
+      $('result-screen').classList.toggle('hidden', screenName !== 'result');
+
+      // Show Top-Left Back Button on EVERY screen EXCEPT Home
+      $('back-home-btn').classList.toggle('hidden', screenName === 'home');
+
+      // Ad slots strictly on Home and Results only
+      $('top-ad-slot').classList.toggle('hidden', screenName !== 'home');
+      $('results-ad-slot').classList.toggle('hidden', screenName !== 'result');
+    }
+
+    $('back-home-btn').addEventListener('click', () => {
+      sfx.tick();
+      switchScreen('home');
+    });
+
+    $('play-again-btn').addEventListener('click', () => {
+      sfx.tick();
+      switchScreen('home');
+    });
+
+    /* =========================================
+       5. HOME HUB EVENTS & VOICE INPUT
+       ========================================= */
     window.addEventListener('DOMContentLoaded', () => {
+      updatePlayerStats();
+      renderRecentCacheChips();
+
       const params = new URLSearchParams(window.location.search);
       const sharedTopic = params.get('topic');
       const sharedDiff = params.get('diff');
@@ -825,8 +1247,49 @@
 
     $('sound-toggle').addEventListener('click', () => {
       sfx.enabled = !sfx.enabled;
+      if (!sfx.enabled) stopSpeaking();
       $('sound-toggle').textContent = sfx.enabled ? '🔊' : '🔇';
       if (sfx.enabled) sfx.tick();
+    });
+
+    // Voice Microphone Input for Topic Search
+    $('voice-input-btn').addEventListener('click', () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showError('Voice typing is not supported in this browser. Try Chrome or Edge!');
+        return;
+      }
+      sfx.init();
+      const rec = new SpeechRec();
+      rec.lang = 'en-IN';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      const micBtn = $('voice-input-btn');
+      micBtn.classList.add('listening');
+      $('topic-input').placeholder = 'Listening... Speak your chapter or topic now!';
+
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        $('topic-input').value = spoken;
+        sfx.tick();
+      };
+      rec.onerror = () => {
+        showError('Could not hear clearly. Tap the mic and try again.');
+      };
+      rec.onend = () => {
+        micBtn.classList.remove('listening');
+        $('topic-input').placeholder = 'e.g., Class 10 Electricity, Photosynthesis...';
+      };
+      rec.start();
+    });
+
+    // Trending Quick-Start Pills
+    document.querySelectorAll('.trend-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        $('topic-input').value = pill.dataset.topic;
+        $('start-btn').click();
+      });
     });
 
     document.querySelectorAll('.tab').forEach(tab => {
@@ -848,33 +1311,29 @@
       });
     });
 
-    // Play Selected CBSE Class Offline Backup
     $('play-cbse-btn').addEventListener('click', () => {
       sfx.init();
-      const selectedClass = $('cbse-class-select').value;
-      startQuiz(CBSE_OFFLINE_BANK[selectedClass]);
+      startQuiz(CBSE_OFFLINE_BANK[$('cbse-class-select').value]);
     });
 
-    // Play General Offline Chips
-    document.querySelectorAll('.chip').forEach(chip => {
+    document.querySelectorAll('.chip[data-offline]').forEach(chip => {
       chip.addEventListener('click', () => {
         sfx.init();
         startQuiz(CBSE_OFFLINE_BANK[chip.dataset.offline]);
       });
     });
 
-    // Generate AI Quiz (Checks Cache First -> Calls Netlify Function -> Starts Cooldown)
+    // Generate AI Quiz
     $('start-btn').addEventListener('click', async () => {
       if (cooldownSeconds > 0) return;
       sfx.init();
       const content = state.mode === 'topic' ? $('topic-input').value.trim() : $('notes-input').value.trim();
 
       if (!content) {
-        showError(state.mode === 'topic' ? 'Enter a topic or chapter name first!' : 'Paste some study notes first!');
+        showError(state.mode === 'topic' ? 'Speak or enter a topic first!' : 'Paste some study notes first!');
         return;
       }
 
-      // 1. Check Local Cache First (0 API Calls!)
       const cacheKey = getCacheKey(state.mode, content, state.difficulty);
       const cached = getCachedQuiz(cacheKey);
       if (cached) {
@@ -882,7 +1341,6 @@
         return;
       }
 
-      // 2. Call Serverless Function
       setLoading(true);
       $('error-msg').classList.add('hidden');
 
@@ -890,14 +1348,14 @@
         const res = await fetch('/api/generate-quiz', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ mode: state.mode, content, difficulty: state.difficulty })
+          body: JSON.stringify({ action: 'quiz', mode: state.mode, content, difficulty: state.difficulty })
         });
 
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Server busy');
 
         saveCachedQuiz(cacheKey, data);
-        startCooldown(15);
+        startCooldown(12);
         startQuiz(data);
       } catch (err) {
         setLoading(false);
@@ -920,7 +1378,7 @@
     }
 
     /* =========================================
-       5. GAMEPLAY LOOP & SCORING ENGINE
+       6. GAMEPLAY LOOP, VOICE & AI DEEP TUTOR
        ========================================= */
     function startQuiz(quizObj) {
       state.quiz = quizObj;
@@ -931,18 +1389,16 @@
       state.correctCount = 0;
       state.totalResponseTime = 0;
 
-      $('home-screen').classList.add('hidden');
-      $('result-screen').classList.add('hidden');
-      $('top-ad-slot').classList.add('hidden');
-      $('results-ad-slot').classList.add('hidden');
-      $('quiz-screen').classList.remove('hidden');
-
+      switchScreen('quiz');
       renderQuestion();
     }
 
     function renderQuestion() {
       clearInterval(state.timerInterval);
+      stopSpeaking();
       state.answered = false;
+      state.lastSelectedIndex = -1;
+      state.currentDeepExplanation = '';
       state.timeLeft = 15.0;
 
       const qData = state.quiz.questions[state.currentIndex];
@@ -950,7 +1406,11 @@
       $('streak-display').textContent = `🔥 ${state.streak}x`;
       $('score-display').textContent = `${state.score} PTS`;
       $('question-text').textContent = qData.q;
+
       $('explanation-box').classList.add('hidden');
+      $('ai-deep-box').classList.add('hidden');
+      $('ai-explain-btn').disabled = false;
+      $('ai-explain-btn').innerHTML = '🤖 Explain Deeper (AI)';
       $('next-btn').classList.add('hidden');
 
       const optionsList = $('options-list');
@@ -967,6 +1427,13 @@
 
       startTimer();
     }
+
+    // Read Question Aloud
+    $('speak-q-btn').addEventListener('click', () => {
+      const qData = state.quiz.questions[state.currentIndex];
+      const fullRead = `${qData.q}. Options: A, ${qData.options[0]}. B, ${qData.options[1]}. C, ${qData.options[2]}. D, ${qData.options[3]}.`;
+      speakText(fullRead, $('speak-q-btn'));
+    });
 
     function startTimer() {
       const fill = $('timer-fill');
@@ -995,7 +1462,9 @@
     function handleAnswer(selectedIndex) {
       if (state.answered) return;
       state.answered = true;
+      state.lastSelectedIndex = selectedIndex;
       clearInterval(state.timerInterval);
+      stopSpeaking();
 
       state.totalResponseTime += (15 - state.timeLeft);
       const qData = state.quiz.questions[state.currentIndex];
@@ -1024,14 +1493,88 @@
       $('streak-display').textContent = `🔥 ${state.streak}x`;
       $('score-display').textContent = `${state.score} PTS`;
 
-      const expBox = $('explanation-box');
-      expBox.innerHTML = `<strong>${isCorrect ? '✅ Spot on!' : selectedIndex === -1 ? '⏰ Time up!' : '❌ Not quite!'}</strong> ${qData.explanation}`;
-      expBox.classList.remove('hidden');
+      const statusLabel = isCorrect ? '✅ Spot on!' : selectedIndex === -1 ? '⏰ Time up!' : '❌ Not quite!';
+      $('explanation-text').innerHTML = `<strong>${statusLabel}</strong> ${qData.explanation}`;
+      $('explanation-box').classList.remove('hidden');
 
       const nextBtn = $('next-btn');
       nextBtn.textContent = state.currentIndex + 1 < state.quiz.questions.length ? 'NEXT QUESTION ➔' : '🏆 SEE FINAL SCORE';
       nextBtn.classList.remove('hidden');
     }
+
+    // Hear Standard Explanation
+    $('speak-exp-btn').addEventListener('click', () => {
+      const qData = state.quiz.questions[state.currentIndex];
+      const correctOpt = qData.options[qData.answerIndex];
+      speakText(`The correct answer is ${correctOpt}. ${qData.explanation}`, $('speak-exp-btn'));
+    });
+
+    // AI Deep Tutor Explanation Button
+    $('ai-explain-btn').addEventListener('click', async () => {
+      const qData = state.quiz.questions[state.currentIndex];
+      const userOpt = state.lastSelectedIndex >= 0 ? qData.options[state.lastSelectedIndex] : 'No answer';
+      const correctOpt = qData.options[qData.answerIndex];
+      const expCacheKey = `${qData.q}|${userOpt}`;
+
+      // Check local explanation cache first (0 API calls)
+      try {
+        const expCache = JSON.parse(localStorage.getItem(EXPLAIN_CACHE_KEY) || '{}');
+        if (expCache[expCacheKey]) {
+          displayDeepExplanation(expCache[expCacheKey]);
+          return;
+        }
+      } catch {}
+
+      const btn = $('ai-explain-btn');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ AI Tutor Thinking...';
+
+      try {
+        const res = await fetch('/api/generate-quiz', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'explain',
+            topic: state.quiz.title,
+            question: qData.q,
+            options: qData.options,
+            userAnswer: userOpt,
+            correctAnswer: correctOpt
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Busy');
+
+        try {
+          const expCache = JSON.parse(localStorage.getItem(EXPLAIN_CACHE_KEY) || '{}');
+          expCache[expCacheKey] = data.explanation;
+          localStorage.setItem(EXPLAIN_CACHE_KEY, JSON.stringify(expCache));
+        } catch {}
+
+        displayDeepExplanation(data.explanation);
+        btn.innerHTML = '✨ Explained Below';
+      } catch {
+        displayDeepExplanation(`Key takeaway: "${correctOpt}" is right because ${qData.explanation}`);
+        btn.innerHTML = '🤖 Offline Summary Shown';
+      }
+    });
+
+    function displayDeepExplanation(text) {
+      state.currentDeepExplanation = text;
+      $('ai-deep-text').textContent = `🤖 AI Tutor: ${text}`;
+      $('ai-deep-box').classList.remove('hidden');
+      // Automatically read it aloud if sound is enabled!
+      if (sfx.enabled) {
+        speakText(text, $('speak-deep-btn'));
+      }
+    }
+
+    $('speak-deep-btn').addEventListener('click', () => {
+      if (state.currentDeepExplanation) {
+        speakText(state.currentDeepExplanation, $('speak-deep-btn'));
+      }
+    });
 
     $('next-btn').addEventListener('click', () => {
       state.currentIndex++;
@@ -1040,16 +1583,16 @@
     });
 
     /* =========================================
-       6. RESULTS & VIRAL CHALLENGE SHARE
+       7. RESULTS, STATS SAVE & AUDIO REVIEW
        ========================================= */
     function showResults() {
       sfx.win();
-      $('quiz-screen').classList.add('hidden');
-      $('result-screen').classList.remove('hidden');
-      $('results-ad-slot').classList.remove('hidden');
+      switchScreen('result');
 
       const total = state.quiz.questions.length;
       const avgSpeed = (state.totalResponseTime / total).toFixed(1);
+
+      updatePlayerStats(state.score, state.bestStreak, true);
 
       let rank = "ROOKIE LEARNER";
       if (state.correctCount === 5 && state.score >= 700) rank = "⚡ GODLIKE GENIUS";
@@ -1062,6 +1605,28 @@
       $('stat-accuracy').textContent = `${state.correctCount}/${total}`;
       $('stat-streak').textContent = `${state.bestStreak}x`;
       $('stat-speed').textContent = `${avgSpeed}s`;
+
+      // Build Audio Review List
+      const reviewList = $('review-list');
+      reviewList.innerHTML = '';
+      state.quiz.questions.forEach((item, idx) => {
+        const correctOpt = item.options[item.answerIndex];
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div class="review-q">
+            <span>${idx + 1}. ${item.q}</span>
+            <button type="button" class="speak-btn">🔊</button>
+          </div>
+          <div class="review-ans">✓ ${correctOpt}</div>
+          <div class="review-exp">${item.explanation}</div>
+        `;
+        const btn = div.querySelector('.speak-btn');
+        btn.addEventListener('click', () => {
+          speakText(`Question ${idx + 1}: ${item.q}. Correct answer: ${correctOpt}. ${item.explanation}`, btn);
+        });
+        reviewList.appendChild(div);
+      });
     }
 
     $('share-btn').addEventListener('click', async () => {
@@ -1085,13 +1650,6 @@
       } catch {
         prompt('Copy and send this challenge:', challengeMsg);
       }
-    });
-
-    $('play-again-btn').addEventListener('click', () => {
-      $('result-screen').classList.add('hidden');
-      $('results-ad-slot').classList.add('hidden');
-      $('top-ad-slot').classList.remove('hidden');
-      $('home-screen').classList.remove('hidden');
     });
   </script>
 </body>
