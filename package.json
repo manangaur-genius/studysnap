@@ -1,0 +1,7 @@
+{
+  "name": "studysnap",
+  "version": "3.0.0",
+  "dependencies": {
+    "@netlify/blobs": "*"
+  }
+}
