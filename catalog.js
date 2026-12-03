@@ -1,88 +1,276 @@
-window.STUDYSNAP_CATALOG = {
+const STUDYSNAP_CATALOG = {
   "Class 1": {
-    "Math-Magic (NCERT)": [
+    "Maths — Joyful Mathematics (New NCERT)": [
+      "Finding the Furry Cat!", "What is Long? What is Round?", "Mango Treat", "Making 10",
+      "How Many?", "Vegetable Farm", "Lina's Family", "Fun with Numbers", "Utsav",
+      "How do I Spend My Day?", "How Many Times?", "How Much Can We Spend?", "So Many Toys"
+    ],
+    "Maths — Math-Magic (NCERT)": [
       "Shapes and Space", "Numbers from One to Nine", "Addition", "Subtraction",
       "Numbers from Ten to Twenty", "Time", "Measurement", "Numbers from Twenty-one to Fifty",
       "Data Handling", "Patterns", "Numbers", "Money", "How Many"
     ],
-    "Marigold English (NCERT)": [
-      "A Happy Child & Three Little Pigs", "After a Bath & The Bubble, the Straw and the Shoe",
-      "One Little Kitten & Lalu and Peelu", "Once I Saw a Little Bird & Mittu and the Yellow Mango",
-      "Merry-Go-Round & Circle", "If I Were an Apple & Our Tree", "A Kite & Sundari",
-      "A Little Turtle & The Tiger and the Mosquito", "Clouds & Anandi's Rainbow", "Flying-Man & The Tailor and his Friend"
+    "English — Mridang (New NCERT)": [
+      "Two Little Hands", "Greetings", "Picture Time", "The Cap-seller and the Monkeys",
+      "A Farm", "Fun with Pictures", "The Food We Eat", "The Four Seasons", "Anandi's Rainbow"
+    ],
+    "English — Marigold (NCERT)": [
+      "A Happy Child", "Three Little Pigs", "After a Bath", "The Bubble, the Straw and the Shoe",
+      "One Little Kitten", "Lalu and Peelu", "Once I Saw a Little Bird", "Mittu and the Yellow Mango",
+      "Merry-Go-Round", "Circle", "If I Were an Apple", "Our Tree", "A Kite", "Sundari",
+      "A Little Turtle", "The Tiger and the Mosquito", "Clouds", "Anandi's Rainbow", "Flying-Man", "The Tailor and his Friend"
+    ],
+    "English — Raindrops (NCERT)": [
+      "Clap, Clap, Clap", "One, Two", "The Little Bird", "Bubbles", "Chhotu",
+      "Animals and Birds", "Fruits and Vegetables", "Who Am I?", "Hide and Seek",
+      "Fun with Numbers", "Shapes", "Cats", "Colours", "Actions We Do", "Left and Right",
+      "The Lion and the Mouse", "Morning and Evening", "May I Come In?", "Action Song"
+    ],
+    "Hindi — Sarangi (New NCERT)": [
+      "Meena Ka Parivar", "Dada-Dadi", "Reena Ka Din", "Rani Bhi", "Mithai", "Teen Saathi",
+      "Wah Mere Ghode", "Khatre Mein Saamp", "Aaloo Ki Sadak", "Jhoole-Jhoole", "Bhutta",
+      "Phooli Roti", "Mela", "Barkha Aur Megha", "Holi Ki Toli", "Janmadin Par Ped", "Hawa",
+      "Kitni Pyari Hai Yeh Duniya", "Chand Ka Baccha"
+    ],
+    "Hindi — Rimjhim (NCERT)": [
+      "Jhoola", "Aam Ki Kahani", "Aam Ki Tokri", "Patte Hi Patte", "Pakodi",
+      "Chhuk-Chhuk Gaadi", "Rasoi Ghar", "Chuho! Myau So Rahi Hai", "Bandar Aur Gilahri",
+      "Pagdi", "Patang", "Gend-Balla", "Bandar Gaya Khet Mein Bhaag", "Ek Budhiya",
+      "Main Bhi", "Lalu Aur Peelu", "Chakai Ke Chakdum", "Chhoti Ka Kamaal", "Char Chane", "Bhagdad", "Holi"
     ]
   },
   "Class 2": {
-    "Math-Magic (NCERT)": [
+    "Maths — Joyful Mathematics (New NCERT)": [
+      "A Day at the Beach", "Shapes Around Us", "Fun with Numbers", "Shadow Story (Togalu)",
+      "Playing with Lines", "Decoration for Festival", "Rani's Gift", "Grouping and Sharing",
+      "Which Season is it?", "Fun at the Fair", "Data Handling"
+    ],
+    "Maths — Math-Magic (NCERT)": [
       "What is Long, What is Round?", "Counting in Groups", "How Much Can You Carry?",
       "Counting in Tens", "Patterns", "Footprints", "Jugs and Mugs", "Tens and Ones",
-      "My Funday", "Add our Points", "Lines and Lines", "Give and Take", "The Longest Step", "Birds Come, Birds Go"
+      "My Funday", "Add our Points", "Lines and Lines", "Give and Take", "The Longest Step",
+      "Birds Come, Birds Go", "How Many Ponytails?"
     ],
-    "Marigold English (NCERT)": [
-      "First Day at School & Haldi's Adventure", "I am Lucky! & I Want", "A Smile & The Wind and the Sun",
-      "Rain & Storm in the Garden", "Zoo Manners & Funny Bunny", "Mr. Nobody & Curlylocks and the Three Bears",
-      "On My Blackboard I Can Draw & Make it Shorter", "I am the Music Man & The Mumbai Musicians",
-      "Granny Granny Please Comb my Hair & The Magic Porridge Pot", "Strange Talk & The Grasshopper and the Ant"
+    "English — Mridang (New NCERT)": [
+      "My Bicycle", "Picture Reading", "It is Fun", "Seeing without Seeing", "Come Back Soon",
+      "Between Home and School", "This is My Town", "A Show of Clouds", "My Name", "The Crow",
+      "The Smart Monkey", "Little Drops of Water", "We are all Indians"
+    ],
+    "English — Marigold (NCERT)": [
+      "First Day at School", "Haldi's Adventure", "I am Lucky!", "I Want",
+      "A Smile", "The Wind and the Sun", "Rain", "Storm in the Garden",
+      "Zoo Manners", "Funny Bunny", "Mr. Nobody", "Curlylocks and the Three Bears",
+      "On My Blackboard I Can Draw", "Make it Shorter", "I am the Music Man", "The Mumbai Musicians",
+      "Granny Granny Please Comb my Hair", "The Magic Porridge Pot", "Strange Talk", "The Grasshopper and the Ant"
+    ],
+    "English — Raindrops (NCERT)": [
+      "Action Song", "Our Day", "My Family", "What's Going On?", "Mohan, The Potter",
+      "Rain in Summer", "My Village", "The Work People Do", "Work", "Our National Symbols",
+      "The Festivals of India", "The Monkey and The Elephant", "Going to the Fair", "Colours", "Sikkim"
+    ],
+    "Hindi — Sarangi (New NCERT)": [
+      "Neema Ki Dadi", "Ghar", "Mala Ki Chandi Ki Payal", "Maa", "Thapa Thap Thapaak Thap",
+      "Cheenta", "Titu Aur Chinki", "Teen Dost", "Duniya Rang-Birangi", "Kaun", "Baingani Jojo",
+      "Toasia Ka Sapna", "Talab", "Beej", "Kisan", "Mooli", "Barsaat Aur Mendhak",
+      "Sher Aur Chuhe Ki Dosti", "Out", "Chhupan-Chhupai", "Haathi Cycle Chala Raha Tha",
+      "Char Dishayein", "Chanda Mama", "Gire Taal Mein Chanda Mama", "Sabse Bada Chhata", "Baadal"
+    ],
+    "Hindi — Rimjhim (NCERT)": [
+      "Oont Chala", "Bhalu Ne Kheli Football", "Myau, Myau!!", "Adhik Balwan Kaun?",
+      "Dost Ki Madad", "Bahut Hua", "Meri Kitab", "Titli Aur Kali", "Bulbul",
+      "Meethi Sarangi", "Tesu Raja Beech Bazaar", "Bas Ke Neeche Bagh", "Sooraj Jaldi Aana Ji",
+      "Natkhat Chuha", "Ekki-Dokki"
     ]
   },
   "Class 3": {
-    "Looking Around EVS (NCERT)": [
+    "EVS — The World Around Us (New NCERT)": [
+      "Family and Friends", "Going to the Mela", "Celebrating Festivals", "Getting to Know Plants",
+      "Plants and Animals Live Together", "Living in Harmony", "Water—A Precious Gift",
+      "Food We Eat", "Staying Healthy and Happy", "This World of Things", "Making Things", "Taking Charge of Waste"
+    ],
+    "EVS — Looking Around (NCERT)": [
       "Poonam's Day Out", "The Plant Fairy", "Water O' Water!", "Our First School",
       "Chhotu's House", "Foods We Eat", "Saying Without Speaking", "Flying High",
       "It's Raining", "What is Cooking", "From Here to There", "Work We Do",
       "Sharing Our Feelings", "The Story of Food", "Making Pots", "Games We Play",
-      "Here Comes a Letter", "A House Like This", "Our Friends - Animals", "Drop by Drop"
+      "Here Comes a Letter", "A House Like This", "Our Friends - Animals", "Drop by Drop",
+      "Families can be Different", "Left-Right", "A Beautiful Cloth", "Web of Life"
     ],
-    "Math-Magic (NCERT)": [
+    "Maths — Maths Mela (New NCERT)": [
+      "What's in a Name?", "Toy Joy", "Double Century", "Vacation with My Nani Maa",
+      "Fun with Shapes", "House of Hundreds - I", "Raksha Bandhan", "Fair Share",
+      "House of Hundreds - II", "Fun at Class Party!", "Filling and Lifting",
+      "Give and Take", "Time Goes On", "The Surajkund Fair"
+    ],
+    "Maths — Math-Magic (NCERT)": [
       "Where to Look From", "Fun with Numbers", "Give and Take", "Long and Short",
       "Shapes and Designs", "Fun with Give and Take", "Time Goes On", "Who is Heavier?",
       "How Many Times?", "Play with Patterns", "Jugs and Mugs", "Can We Share?", "Smart Charts!", "Rupees and Paise"
+    ],
+    "English — Santoor (New NCERT)": [
+      "Colours", "Badal and Moti", "Best Friends", "Out in the Garden", "Talking Toys",
+      "Paper Boats", "The Big Laddoo", "Thank God", "Madhu's Wish", "Night",
+      "Chanda Mama Counts the Stars", "Chandrayaan"
+    ],
+    "English — Marigold (NCERT)": [
+      "Good Morning", "The Magic Garden", "Bird Talk", "Nina and the Baby Sparrows",
+      "Little by Little", "The Enormous Turnip", "Sea Song", "A Little Fish Story",
+      "The Balloon Man", "The Yellow Butterfly", "Trains", "The Story of the Road",
+      "Puppy and I", "Little Tiger, Big Tiger", "What's in the Mailbox?", "My Silly Sister",
+      "Don't Tell", "He is My Brother", "How Creatures Move", "The Ship of the Desert"
+    ],
+    "Hindi — Veena (New NCERT)": [
+      "Seekho", "Cheenti", "Kitne Pair?", "Bayaa Hamari Chidiya Rani", "Aam Ka Ped",
+      "Veerbala Kanaklata Barua", "Mitra Ko Patra", "Chatur Geedhad", "Prakriti Parv Phooldei",
+      "Rassa-Kassi", "Ek Jadui Pitara", "Apna-Apna Kaam", "Pedon Ki Amma Thimmakka",
+      "Kisan Ki Hoshiyari", "Bharat", "Chandrayaan"
+    ],
+    "Hindi — Rimjhim (NCERT)": [
+      "Kakku", "Shekhibaaz Makkhi", "Chaand Wali Amma", "Mann Karta Hai", "Bahadur Bitto",
+      "Humse Sab Kehte", "Tiptipwa", "Bandar Baant", "Akal Badi Ya Bhains", "Kyunjimal Aur Kaise Kaisliya",
+      "Meera Behen Aur Bagh", "Jab Mujhe Saamp Ne Kaata", "Mirch Ka Maza", "Sabse Accha Ped"
     ]
   },
   "Class 4": {
-    "Looking Around EVS (NCERT)": [
+    "EVS — Looking Around (NCERT)": [
       "Going to School", "Ear to Ear", "A Day with Nandu", "The Story of Amrita",
       "Anita and the Honeybees", "Omana's Journey", "From the Window", "Reaching Grandmother's House",
       "Changing Families", "Hu Tu Tu, Hu Tu Tu", "The Valley of Flowers", "Changing Times",
       "A River's Tale", "Basva's Farm", "From Market to Home", "A Busy Month",
-      "Nandita in Mumbai", "Too Much Water, Too Little Water", "Abdul in the Garden", "Eating Together"
+      "Nandita in Mumbai", "Too Much Water, Too Little Water", "Abdul in the Garden", "Eating Together",
+      "Food and Fun", "The World in my Home", "Pochampalli", "Home and Abroad", "Spicy Riddles", "Defence Officer: Wahida", "Chuskit Goes to School"
     ],
-    "Math-Magic (NCERT)": [
+    "Maths — Math-Magic (NCERT)": [
       "Building with Bricks", "Long and Short", "A Trip to Bhopal", "Tick-Tick-Tick",
       "The Way The World Looks", "The Junk Seller", "Jugs and Mugs", "Carts and Wheels",
       "Halves and Quarters", "Play with Patterns", "Tables and Shares", "How Heavy? How Light?", "Fields and Fences", "Smart Charts"
+    ],
+    "English — Marigold (NCERT)": [
+      "Wake Up!", "Neha's Alarm Clock", "Noses", "The Little Fir Tree",
+      "Run!", "Nasruddin's Aim", "Why?", "Alice in Wonderland",
+      "Don't be Afraid of the Dark", "Helen Keller", "Hiawatha", "The Scholar's Mother Tongue",
+      "A Watering Rhyme", "The Giving Tree", "The Donkey", "Books", "Going to Buy a Book", "The Naughty Boy", "Pinocchio"
+    ],
+    "Hindi — Rimjhim (NCERT)": [
+      "Mann Ke Bhole-Bhale Baadal", "Jaisa Sawal Waisa Jawab", "Kirmich Ki Gend", "Papa Jab Bacche The",
+      "Dost Ki Poshak", "Naav Banao Naav Banao", "Daan Ka Hisab", "Kaun?", "Swatantrata Ki Ore",
+      "Thapp Roti Thapp Daal", "Padhakku Ki Soojh", "Sunita Ki Pahiya Kursi", "Hudhud", "Muft Hi Muft"
     ]
   },
   "Class 5": {
-    "Looking Around EVS (NCERT)": [
+    "EVS — Looking Around (NCERT)": [
       "Super Senses", "A Snake Charmer's Story", "From Tasting to Digesting", "Mangoes Round the Year",
       "Seeds and Seeds", "Every Drop Counts", "Experiments with Water", "A Treat for Mosquitoes",
       "Up You Go!", "Walls Tell Stories", "Sunita in Space", "What if it Finishes...?",
       "A Shelter so High!", "When the Earth Shook!", "Blow Hot, Blow Cold", "Who will do this Work?",
-      "Across the Wall", "No Place for Us?", "A Seed Tells a Farmer's Story", "Whose Forests?"
+      "Across the Wall", "No Place for Us?", "A Seed Tells a Farmer's Story", "Whose Forests?",
+      "Like Father, Like Daughter", "On the Move Again"
     ],
-    "Math-Magic (NCERT)": [
+    "Maths — Math-Magic (NCERT)": [
       "The Fish Tale", "Shapes and Angles", "How Many Squares?", "Parts and Wholes",
       "Does it Look the Same?", "Be My Multiple, I'll be Your Factor", "Can You See the Pattern?",
-      "Mapping Your Way", "Boxes and Sketches", "Tenths and Hundredths", "Area and its Boundary", "Smart Charts", "Ways to Multiply and Divide", "How Big? How Heavy?"
+      "Mapping Your Way", "Boxes and Sketches", "Tenths and Hundredths", "Area and its Boundary",
+      "Smart Charts", "Ways to Multiply and Divide", "How Big? How Heavy?"
+    ],
+    "English — Marigold (NCERT)": [
+      "Ice-cream Man", "Wonderful Waste!", "Teamwork", "Flying Together",
+      "My Shadow", "Robinson Crusoe Discovers a Footprint", "Crying", "My Elder Brother",
+      "The Lazy Frog", "Rip Van Winkle", "Class Discussion", "The Talkative Barber",
+      "Topsy-turvy Land", "Gulliver's Travels", "Nobody's Friend", "The Little Bully",
+      "Sing a Song of People", "Around the World", "Malu Bhalu", "Who Will be Ningthou?"
+    ],
+    "Hindi — Rimjhim (NCERT)": [
+      "Rakh Ki Rassi", "Faslon Ke Tyohar", "Khilonewala", "Nanha Fankar", "Jahan Chah Wahan Rah",
+      "Chitthi Ka Safar", "Daakiye Ki Kahani, Kunwar Singh Ki Zubani", "Ve Din Bhi Kya Din The",
+      "Ek Maa Ki Bebasi", "Ek Din Ki Badshahat", "Chawal Ki Rotiyan", "Guru Aur Chela",
+      "Swami Ki Dadi", "Bagh Aaya Us Raat", "Bishan Ki Dileri", "Paani Re Paani", "Chhoti Si Hamari Nadi", "Chunauti Himalay Ki"
     ]
   },
   "Class 6": {
+    "Science — Curiosity (New NCERT)": [
+      "The Wonderful World of Science", "Diversity in the Living World", "Mindful Eating: A Path to a Healthy Body",
+      "Exploring Magnets", "Measurement of Length and Motion", "Materials Around Us",
+      "Temperature and its Measurement", "A Journey through States of Water",
+      "Methods of Separation in Everyday Life", "Living Creatures: Exploring their Characteristics",
+      "Nature's Treasures", "Beyond Earth"
+    ],
     "Science (NCERT)": [
       "Components of Food", "Sorting Materials into Groups", "Separation of Substances",
       "Getting to Know Plants", "Body Movements", "The Living Organisms and Their Surroundings",
       "Motion and Measurement of Distances", "Light, Shadows and Reflections",
       "Electricity and Circuits", "Fun with Magnets", "Air Around Us"
     ],
+    "Maths — Ganita Prakash (New NCERT)": [
+      "Patterns in Mathematics", "Lines and Angles", "Number Play", "Data Handling and Presentation",
+      "Prime Time", "Perimeter and Area", "Fractions", "Playing with Constructions",
+      "Symmetry", "The Other Side of Zero"
+    ],
     "Mathematics (NCERT)": [
       "Knowing Our Numbers", "Whole Numbers", "Playing with Numbers", "Basic Geometrical Ideas",
       "Understanding Elementary Shapes", "Integers", "Fractions", "Decimals",
       "Data Handling", "Mensuration", "Algebra", "Ratio and Proportion"
     ],
-    "Social Science (NCERT)": [
+    "Social Science — Exploring Society (New NCERT)": [
+      "Locating Places on the Earth", "Oceans and Continents", "Landforms and Life",
+      "Timeline and Sources of History", "India, That Is Bharat", "The Beginnings of Indian Civilisation",
+      "India's Cultural Roots", "Unity in Diversity", "Family and Community",
+      "Grassroots Democracy Part 1: Governance", "Grassroots Democracy Part 2: Rural Local Government",
+      "Grassroots Democracy Part 3: Urban Local Government", "The Value of Work", "Economic Activities Around Us"
+    ],
+    "History — Our Pasts I (NCERT)": [
       "What, Where, How and When?", "From Hunting-Gathering to Growing Food", "In the Earliest Cities",
+      "What Books and Burials Tell Us", "Kingdoms, Kings and an Early Republic", "New Questions and Ideas",
+      "From a Kingdom to an Empire", "Villages, Towns and Trade", "New Empires and Kingdoms", "Buildings, Paintings and Books"
+    ],
+    "Geography — The Earth: Our Habitat (NCERT)": [
       "The Earth in the Solar System", "Globe: Latitudes and Longitudes", "Motions of the Earth",
-      "Understanding Diversity", "Diversity and Discrimination", "What is Government?", "Panchayati Raj"
+      "Maps", "Major Domains of the Earth", "Our Country - India"
+    ],
+    "Civics — Social & Political Life I (NCERT)": [
+      "Understanding Diversity", "Diversity and Discrimination", "What is Government?",
+      "Panchayati Raj", "Rural Administration", "Urban Administration", "Rural Livelihoods", "Urban Livelihoods"
+    ],
+    "English — Poorvi (New NCERT)": [
+      "A Bottle of Dew", "The Raven and the Fox", "Rama to the Rescue", "The Unlikely Best Friends",
+      "A Friend's Prayer", "The Chair", "Neem Baba", "What a Bird Thought", "Spices that Heal Us",
+      "Change of Heart", "The Winner", "Yoga—A Way of Life", "Hamara Bharat—Incredible India!",
+      "The Kites", "Ila Sachani: Embroidering Dreams with her Feet", "National War Memorial"
+    ],
+    "English — Honeysuckle (NCERT)": [
+      "Who Did Patrick's Homework?", "How the Dog Found Himself a New Master!", "Taro's Reward",
+      "An Indian-American Woman in Space: Kalpana Chawla", "A Different Kind of School",
+      "Who I Am", "Fair Play", "The Banyan Tree"
+    ],
+    "English — A Pact with the Sun (NCERT)": [
+      "A Tale of Two Birds", "The Friendly Mongoose", "The Shepherd's Treasure",
+      "Tansen", "The Monkey and the Crocodile", "The Wonder Called Sleep", "A Pact with the Sun"
+    ],
+    "Hindi — Malhar (New NCERT)": [
+      "Matribhumi", "Gol", "Pehli Boond", "Haar Ki Jeet", "Rahim Ke Dohe", "Meri Maa",
+      "Jalate Chalo", "Satriya Aur Bihu Nritya", "Maiya Main Nahi Makhan Khayo", "Pariksha",
+      "Chetak Ki Veerta", "Hind Mahasagar Mein Chhota-Sa Hindustan", "Ped Ki Baat"
+    ],
+    "Hindi — Vasant Bhag 1 (NCERT)": [
+      "Wah Chidiya Jo", "Bachpan", "Nadaan Dost", "Chaand Se Thodi Si Gappe", "Saathi Haath Badhana",
+      "Aise-Aise", "Ticket Album", "Jhansi Ki Rani", "Jo Dekhkar Bhi Nahi Dekhte", "Sansar Pustak Hai",
+      "Main Sabse Chhoti Houn", "Lokgeet", "Naukar", "Van Ke Marg Mein"
+    ],
+    "Hindi — Bal Ram Katha (NCERT)": [
+      "Awadhpuri Mein Ram", "Jungle Aur Janakpur", "Do Vardaan", "Ram Ka Van Gaman",
+      "Chitrakoot Mein Bharat", "Dandak Van Mein Das Varsh", "Sone Ka Hiran", "Seeta Ki Khoj",
+      "Ram Aur Sugriv", "Lanka Mein Hanuman", "Lanka Vijay", "Ram Ka Rajyabhishek"
+    ],
+    "Sanskrit — Deepakam (New NCERT)": [
+      "Vayam Varnamalam Pathamah", "Esha Kah? Esha Ka? Etat Kim?", "Aham Cha Tvam Cha",
+      "Aham Pratah Uttishthami", "Shurah Vayam Dhirah Vayam", "Sah Eva Mahan Nripah",
+      "Atithidevo Bhava", "Buddhih Sarvarthasadhika", "Yo Janati Sah Panditah", "Tvam Apanam Gaccha",
+      "Prithivyam Trini Ratnani", "Aalasya Hi Manushyanam", "Sankhyagananam Nanu Sarala",
+      "Madhavasya Priyam Angam", "Vrikshah Satpurushah Iva"
+    ],
+    "Sanskrit — Ruchira Bhag 1 (NCERT)": [
+      "Shabdaparichayah 1", "Shabdaparichayah 2", "Shabdaparichayah 3", "Vidyalayah",
+      "Vrikshah", "Samudratatah", "Bakasya Pratikarah", "Sukti-Stabakah", "Kridaspardha",
+      "Krishikah Karmavirah", "Dashamah Tvam Asi", "Vimana-Yanam Rachayama", "Ahaha Aa Cha"
     ]
   },
   "Class 7": {
@@ -95,12 +283,47 @@ window.STUDYSNAP_CATALOG = {
     "Mathematics (NCERT)": [
       "Integers", "Fractions and Decimals", "Data Handling", "Simple Equations",
       "Lines and Angles", "The Triangle and its Properties", "Comparing Quantities",
-      "Rational Numbers", "Perimeter and Area", "Algebraic Expressions", "Exponents and Powers", "Symmetry"
+      "Rational Numbers", "Perimeter and Area", "Algebraic Expressions", "Exponents and Powers",
+      "Symmetry", "Visualising Solid Shapes"
     ],
-    "Social Science (NCERT)": [
+    "History — Our Pasts II (NCERT)": [
       "Tracing Changes Through a Thousand Years", "New Kings and Kingdoms", "The Delhi Sultans",
-      "The Mughal Empire", "Environment", "Inside Our Earth", "Our Changing Earth",
-      "Air", "Water", "On Equality", "Role of the Government in Health", "How the State Government Works"
+      "The Mughal Empire", "Tribes, Nomads and Settled Communities", "Devotional Paths to the Divine",
+      "The Making of Regional Cultures", "Eighteenth-Century Political Formations"
+    ],
+    "Geography — Our Environment (NCERT)": [
+      "Environment", "Inside Our Earth", "Our Changing Earth", "Air",
+      "Water", "Human Environment Interactions: The Tropical and Subtropical Region", "Life in the Deserts"
+    ],
+    "Civics — Social & Political Life II (NCERT)": [
+      "On Equality", "Role of the Government in Health", "How the State Government Works",
+      "Growing up as Boys and Girls", "Women Change the World", "Understanding Media",
+      "Markets Around Us", "A Shirt in the Market"
+    ],
+    "English — Honeycomb (NCERT)": [
+      "Three Questions", "A Gift of Chappals", "Gopal and the Hilsa Fish", "The Ashes That Made Trees Bloom",
+      "Quality", "Expert Detectives", "The Invention of Vita-Wonk", "A Homage to our Brave Soldiers"
+    ],
+    "English — An Alien Hand (NCERT)": [
+      "The Tiny Teacher", "Bringing up Kari", "Golu Grows a Nose", "Chandni",
+      "The Bear Story", "A Tiger in the House", "An Alien Hand"
+    ],
+    "Hindi — Vasant Bhag 2 (NCERT)": [
+      "Hum Panchhi Unmukt Gagan Ke", "Himalaya Ki Betiyan", "Kathputli", "Mithaiwala",
+      "Papa Kho Gaye", "Shaam Ek Kisan", "Apoorva Anubhav", "Rahim Ke Dohe",
+      "Ek Tinka", "Khanpaan Ki Badalti Tasveer", "Neelkanth", "Bhor Aur Barkha",
+      "Veer Kunwar Singh", "Sangharsh Ke Karan Main Tunukmizaj Ho Gaya: Dhanraj", "Aashram Ka Anumanit Vyay"
+    ],
+    "Hindi — Bal Mahabharat Katha (NCERT)": [
+      "Mahabharat Katha", "Devavrat", "Bhishma Pratigya", "Amba Aur Bhishma", "Vidur",
+      "Kunti", "Bhim", "Karna", "Dronacharya", "Lakshagriha", "Pandavon Ki Raksha",
+      "Draupadi Swayamvar", "Indraprastha", "Jarasandh", "Shakuni Ka Pravesh", "Chausar Ka Khel",
+      "Yaksha Prashna", "Agyatvas", "Virat Ka Bhram", "Shanti Doot Shri Krishna", "Geeta Updesh", "Yudhishthir Ka Rajyabhishek"
+    ],
+    "Sanskrit — Ruchira Bhag 2 (NCERT)": [
+      "Subhashitani", "Durbuddhih Vinashyati", "Svavalambanam", "Pandita Ramabai",
+      "Sadacharah", "Sankalpah Siddhidayakah", "Trivarnah Dhvajah", "Ahamapi Vidyalayam Gamishyami",
+      "Vishvabandhutvam", "Samavayo Hi Durjayah", "Vidyadhanam", "Amritam Sanskritam", "Lalanagitam"
     ]
   },
   "Class 8": {
@@ -116,11 +339,44 @@ window.STUDYSNAP_CATALOG = {
       "Comparing Quantities", "Algebraic Expressions and Identities", "Mensuration",
       "Exponents and Powers", "Direct and Inverse Proportions", "Factorisation", "Introduction to Graphs"
     ],
-    "Social Science (NCERT)": [
+    "History — Our Pasts III (NCERT)": [
       "How, When and Where", "From Trade to Territory", "Ruling the Countryside",
-      "When People Rebel 1857", "The Making of the National Movement", "Resources",
-      "Land, Soil, Water, Natural Vegetation", "Agriculture", "Industries", "Human Resources",
-      "The Indian Constitution", "Understanding Secularism", "Parliament and the Making of Laws", "Judiciary"
+      "Tribals, Dikus and the Vision of a Golden Age", "When People Rebel 1857 and After",
+      "Civilising the Native, Educating the Nation", "Women, Caste and Reform",
+      "The Making of the National Movement: 1870s–1947"
+    ],
+    "Geography — Resources & Development (NCERT)": [
+      "Resources", "Land, Soil, Water, Natural Vegetation and Wildlife Resources",
+      "Agriculture", "Industries", "Human Resources"
+    ],
+    "Civics — Social & Political Life III (NCERT)": [
+      "The Indian Constitution", "Understanding Secularism", "Parliament and the Making of Laws",
+      "Judiciary", "Understanding Marginalisation", "Confronting Marginalisation",
+      "Public Facilities", "Law and Social Justice"
+    ],
+    "English — Honeydew (NCERT)": [
+      "The Best Christmas Present in the World", "The Tsunami", "Glimpses of the Past",
+      "Bepin Choudhury's Lapse of Memory", "The Summit Within", "This is Jody's Fawn",
+      "A Visit to Cambridge", "A Short Monsoon Diary"
+    ],
+    "English — It So Happened (NCERT)": [
+      "How the Camel Got His Hump", "Children at Work", "The Selfish Giant",
+      "The Treasure Within", "Princess September", "The Fight", "Jalebis", "Ancient Education System of India"
+    ],
+    "Hindi — Vasant Bhag 3 (NCERT)": [
+      "Lakh Ki Chudiyan", "Bus Ki Yatra", "Deewanon Ki Hasti", "Bhagwan Ke Dakiye",
+      "Kya Nirash Hua Jaye", "Yah Sabse Kathin Samay Nahi", "Kabir Ki Sakhiyan",
+      "Sudama Charit", "Jahan Pahiya Hai", "Akbari Lota", "Surdas Ke Pad", "Paani Ki Kahani", "Baaz Aur Saamp"
+    ],
+    "Hindi — Bharat Ki Khoj (NCERT)": [
+      "Ahmednagar Ka Kila", "Talash", "Sindhu Ghati Sabhyata", "Yugon Ka Daur",
+      "Nayi Samasyayein", "Antim Daur - Ek", "Antim Daur - Do", "Tanaav", "Do Prishthbhoomiyan"
+    ],
+    "Sanskrit — Ruchira Bhag 3 (NCERT)": [
+      "Subhashitani", "Bilasya Vani Na Kadapi Me Shruta", "DigiBharatam", "Sadaiva Purato Nidhehi Charanam",
+      "Kantakenaiva Kantakam", "Griham Shunyam Sutam Vina", "Bharatajanata'ham",
+      "Samsaragarasya Nayakah", "Saptabhaginyah", "Nitinavaneetam", "Savitribai Phule",
+      "Kah Rakshati Kah Rakshitah", "Kshitau Rajate Bharat-Svarnabhumih", "Aryabhatah"
     ]
   },
   "Class 9": {
@@ -134,15 +390,53 @@ window.STUDYSNAP_CATALOG = {
       "Introduction to Euclid's Geometry", "Lines and Angles", "Triangles", "Quadrilaterals",
       "Circles", "Heron's Formula", "Surface Areas and Volumes", "Statistics"
     ],
-    "Social Science (NCERT)": [
+    "History — India & Contemporary World I (NCERT)": [
       "The French Revolution", "Socialism in Europe and the Russian Revolution", "Nazism and the Rise of Hitler",
-      "India - Size and Location", "Physical Features of India", "Drainage", "Climate",
-      "What is Democracy? Why Democracy?", "Constitutional Design", "Electoral Politics",
-      "Working of Institutions", "The Story of Village Palampur", "People as Resource", "Poverty as a Challenge"
+      "Forest Society and Colonialism", "Pastoralists in the Modern World"
     ],
-    "English Beehive (NCERT)": [
+    "Geography — Contemporary India I (NCERT)": [
+      "India - Size and Location", "Physical Features of India", "Drainage",
+      "Climate", "Natural Vegetation and Wildlife", "Population"
+    ],
+    "Political Science — Democratic Politics I (NCERT)": [
+      "What is Democracy? Why Democracy?", "Constitutional Design", "Electoral Politics",
+      "Working of Institutions", "Democratic Rights"
+    ],
+    "Economics (NCERT)": [
+      "The Story of Village Palampur", "People as Resource", "Poverty as a Challenge", "Food Security in India"
+    ],
+    "English — Beehive (NCERT)": [
       "The Fun They Had", "The Sound of Music", "The Little Girl", "A Truly Beautiful Mind",
       "The Snake and the Mirror", "My Childhood", "Reach for the Top", "Kathmandu", "If I Were You"
+    ],
+    "English — Moments (NCERT)": [
+      "The Lost Child", "The Adventures of Toto", "Iswaran the Storyteller", "In the Kingdom of Fools",
+      "The Happy Prince", "Weathering the Storm in Ersama", "The Last Leaf", "A House Is Not a Home", "The Beggar"
+    ],
+    "Hindi Course A — Kshitij Bhag 1 (NCERT)": [
+      "Do Bailon Ki Katha", "Lhasa Ki Ore", "Upbhoktavad Ki Sanskriti", "Saawle Sapnon Ki Yaad",
+      "Premchand Ke Phate Joote", "Mere Bachpan Ke Din", "Sakhiyan Evam Sabad", "Vaakh", "Savaiye",
+      "Kaidi Aur Kokila", "Gram Shree", "Megh Aaye", "Bacche Kaam Par Ja Rhe Hain"
+    ],
+    "Hindi Course A — Kritika Bhag 1 (NCERT)": [
+      "Is Jal Pralay Mein", "Mere Sang Ki Auratein", "Reedh Ki Haddi"
+    ],
+    "Hindi Course B — Sparsh Bhag 1 (NCERT)": [
+      "Dukh Ka Adhikar", "Everest: Meri Shikhar Yatra", "Tum Kab Jaoge Atithi",
+      "Vaigyanik Chetna Ke Wahak: C.V. Raman", "Shukratare Ke Samaan",
+      "Raidas Ke Pad", "Rahim Ke Dohe", "Geet-Ageet", "Agnipath", "Naye Ilake Mein & Khushboo Rachte Hain Haath"
+    ],
+    "Hindi Course B — Sanchayan Bhag 1 (NCERT)": [
+      "Gillu", "Smriti", "Kallu Kumhar Ki Unakoti", "Mera Chhota Sa Niji Pustakalaya"
+    ],
+    "Sanskrit — Shemushi Bhag 1 (NCERT)": [
+      "Bharativasantigitih", "Svarnakakah", "Godohanam", "Suktimauktikam", "Bhranto Balah",
+      "Lauhatula", "Siktasetuh", "Jatayoh Shauryam", "Paryavaranam", "Vangmanahpranasvarupam"
+    ],
+    "Information Technology / AI (CBSE)": [
+      "Communication Skills", "Self-Management Skills", "ICT Skills", "Entrepreneurial Skills",
+      "Green Skills", "Introduction to IT-ITeS Industry", "Data Entry and Keyboarding",
+      "Digital Documentation", "Electronic Spreadsheet", "Digital Presentation"
     ]
   },
   "Class 10": {
@@ -158,27 +452,66 @@ window.STUDYSNAP_CATALOG = {
       "Some Applications of Trigonometry", "Circles", "Areas Related to Circles",
       "Surface Areas and Volumes", "Statistics", "Probability"
     ],
-    "Social Science (NCERT)": [
+    "History — India & Contemporary World II (NCERT)": [
       "The Rise of Nationalism in Europe", "Nationalism in India", "The Making of a Global World",
-      "Print Culture and the Modern World", "Resources and Development", "Forest and Wildlife Resources",
-      "Water Resources", "Agriculture", "Minerals and Energy Resources", "Manufacturing Industries",
-      "Power-sharing", "Federalism", "Gender, Religion and Caste", "Political Parties",
-      "Development", "Sectors of the Indian Economy", "Money and Credit", "Globalisation and the Indian Economy"
+      "The Age of Industrialisation", "Print Culture and the Modern World"
     ],
-    "English First Flight (NCERT)": [
+    "Geography — Contemporary India II (NCERT)": [
+      "Resources and Development", "Forest and Wildlife Resources", "Water Resources",
+      "Agriculture", "Minerals and Energy Resources", "Manufacturing Industries", "Lifelines of National Economy"
+    ],
+    "Political Science — Democratic Politics II (NCERT)": [
+      "Power-sharing", "Federalism", "Gender, Religion and Caste", "Political Parties", "Outcomes of Democracy"
+    ],
+    "Economics — Understanding Economic Dev. (NCERT)": [
+      "Development", "Sectors of the Indian Economy", "Money and Credit",
+      "Globalisation and the Indian Economy", "Consumer Rights"
+    ],
+    "English — First Flight (NCERT)": [
       "A Letter to God", "Nelson Mandela: Long Walk to Freedom", "Two Stories about Flying",
       "From the Diary of Anne Frank", "Glimpses of India", "Mijbil the Otter",
       "Madam Rides the Bus", "The Sermon at Benares", "The Proposal"
+    ],
+    "English — Footprints Without Feet (NCERT)": [
+      "A Triumph of Surgery", "The Thief's Story", "The Midnight Visitor", "A Question of Trust",
+      "Footprints Without Feet", "The Making of a Scientist", "The Necklace", "Bholi", "The Book That Saved the Earth"
+    ],
+    "Hindi Course A — Kshitij Bhag 2 (NCERT)": [
+      "Surdas Ke Pad", "Ram-Lakshman-Parashuram Samvad", "Aatmakathya", "Utsah Aur At Nahi Rahi Hai",
+      "Yah Danturit Muskan Aur Fasal", "Sangatkar", "Netaji Ka Chashma", "Balgobin Bhagat",
+      "Lakhnavi Andaaz", "Ek Kahani Yah Bhi", "Naubatkhane Mein Ibadat", "Sanskriti"
+    ],
+    "Hindi Course A — Kritika Bhag 2 (NCERT)": [
+      "Mata Ka Aanchal", "Sana-Sana Hath Jodi", "Main Kyon Likhta Hoon"
+    ],
+    "Hindi Course B — Sparsh Bhag 2 (NCERT)": [
+      "Kabir Ki Sakhi", "Meera Ke Pad", "Manushyata", "Parvat Pradesh Mein Pawas",
+      "Top", "Kar Chale Hum Fida", "Aatmatran", "Bade Bhai Sahab", "Diary Ka Ek Panna",
+      "Tantara-Vamiro Katha", "Teesri Kasam Ke Shilpkar Shailendra", "Ab Kahan Doosre Ke Dukh Se Dukhi Hone Wale",
+      "Patjhar Mein Tooti Pattiyan", "Kartoos"
+    ],
+    "Hindi Course B — Sanchayan Bhag 2 (NCERT)": [
+      "Harihar Kaka", "Sapnon Ke Se Din", "Topi Shukla"
+    ],
+    "Sanskrit — Shemushi Bhag 2 (NCERT)": [
+      "Shuchiparyavaranam", "Buddhirbalavati Sada", "Shishulalanam", "Janani Tulyavatsala",
+      "Subhashitani", "Sauhardam Prakriteh Shobha", "Vichitrah Sakshi", "Suktayah", "Anyoktayah"
+    ],
+    "Artificial Intelligence / IT (CBSE)": [
+      "Introduction to AI & Project Cycle", "Data Science & Computer Vision", "Natural Language Processing (NLP)",
+      "Evaluation & Confusion Matrix", "Digital Documentation Advanced", "Electronic Spreadsheet Advanced", "Database Management System (RDBMS)"
     ]
   },
   "Class 11": {
-    "Physics (NCERT)": [
-      "Units and Measurements", "Motion in a Straight Line", "Motion in a Plane", "Laws of Motion",
-      "Work, Energy and Power", "System of Particles and Rotational Motion", "Gravitation",
+    "Physics — Part 1 (NCERT)": [
+      "Units and Measurements", "Motion in a Straight Line", "Motion in a Plane",
+      "Laws of Motion", "Work, Energy and Power", "System of Particles and Rotational Motion", "Gravitation"
+    ],
+    "Physics — Part 2 (NCERT)": [
       "Mechanical Properties of Solids", "Mechanical Properties of Fluids", "Thermal Properties of Matter",
       "Thermodynamics", "Kinetic Theory", "Oscillations", "Waves"
     ],
-    "Chemistry (NCERT)": [
+    "Chemistry — Part 1 & 2 (NCERT)": [
       "Some Basic Concepts of Chemistry", "Structure of Atom", "Classification of Elements and Periodicity",
       "Chemical Bonding and Molecular Structure", "Thermodynamics", "Equilibrium",
       "Redox Reactions", "Organic Chemistry: Basic Principles and Techniques", "Hydrocarbons"
@@ -197,21 +530,126 @@ window.STUDYSNAP_CATALOG = {
       "Straight Lines", "Conic Sections", "Introduction to Three Dimensional Geometry",
       "Limits and Derivatives", "Statistics", "Probability"
     ],
-    "Commerce & Humanities (NCERT)": [
-      "Introduction to Accounting", "Theory Base of Accounting", "Recording of Transactions",
-      "Trial Balance and Rectification of Errors", "Financial Statements",
-      "Nature and Purpose of Business", "Forms of Business Organisations", "Emerging Modes of Business",
-      "Writing and City Life", "An Empire Across Three Continents", "Constitution: Why and How?"
+    "Applied Mathematics (CBSE)": [
+      "Numbers, Quantification and Numerical Applications", "Algebra: Sets, Relations & Sequences",
+      "Mathematical Reasoning", "Calculus: Limits & Differentiation", "Probability",
+      "Descriptive Statistics", "Basics of Financial Mathematics", "Coordinate Geometry"
+    ],
+    "Biotechnology (NCERT)": [
+      "Biotechnology: An Overview", "Molecules of Life", "Gene and Genome",
+      "Cells and Organisms", "Genetic Engineering & Recombinant DNA", "Applications of Biotechnology"
+    ],
+    "Computer Science with Python (NCERT)": [
+      "Computer System", "Encoding Schemes and Number System", "Emerging Trends",
+      "Introduction to Problem Solving", "Getting Started with Python", "Flow of Control",
+      "Functions", "Strings", "Lists", "Tuples and Dictionaries", "Societal Impact"
+    ],
+    "Informatics Practices (NCERT)": [
+      "Computer System", "Emerging Trends", "Brief Overview of Python", "Working with Lists and Dictionaries",
+      "Understanding Data", "Introduction to NumPy", "Database Concepts", "Introduction to Structured Query Language (SQL)"
+    ],
+    "English Core — Hornbill (NCERT)": [
+      "The Portrait of a Lady", "We're Not Afraid to Die... if We Can All Be Together",
+      "Discovering Tut: the Saga Continues", "The Ailing Planet", "The Adventure", "Silk Road",
+      "A Photograph", "The Laburnum Top", "The Voice of the Rain", "Childhood", "Father to Son"
+    ],
+    "English Core — Snapshots (NCERT)": [
+      "The Summer of the Beautiful White Horse", "The Address", "Mother's Day", "Birth", "The Tale of Melon City"
+    ],
+    "English Elective — Woven Words (NCERT)": [
+      "The Lament", "A Pair of Mustachios", "The Rocking-horse Winner", "The Adventure of the Three Garridebs",
+      "Pappachi's Moth", "The Third and Final Continent", "The Peacock", "Let Me Not to the Marriage of True Minds",
+      "Coming", "Telephone Conversation", "The World is too Much With Us", "My Watch", "My Three Passions", "Patterns of Creativity"
+    ],
+    "Hindi Core — Aroh & Vitan Bhag 1 (NCERT)": [
+      "Namak Ka Daroga", "Miyan Nasiruddin", "Apu Ke Saath Dhai Saal", "Vidai Sambhashan",
+      "Galta Loha", "Rajni", "Jamun Ka Ped", "Bharat Mata", "Kabir Ke Pad", "Meera Ke Pad",
+      "Ghar Ki Yaad", "Champa Kale-Kale Akshar Nahi Chinhati", "Ghazal", "He Bhookh! Mat Machal",
+      "Sabse Khatarnak", "Aao Milkar Bachayen", "Bharatiya Gayikaon Mein Bejod: Lata Mangeshkar", "Rajasthan Ki Rajat Boondein", "Alo-Aandhari"
+    ],
+    "Hindi Elective — Antra & Antral Bhag 1 (NCERT)": [
+      "Idgah", "Dopahar Ka Bhojan", "Torch Bechne Wale", "Goonge", "Jyotiba Phule",
+      "Khanabadosh", "Uske Hisse Ki Dhoop", "Ande Ke Chhilke", "Husain Ki Kahani Apni Zabani", "Aawara Masiha"
+    ],
+    "Sanskrit — Bhaswati Bhag 1 (NCERT)": [
+      "Kushalaprashnah", "Vanshapatrapatitam", "Saudarnandanam", "Ritumati", "Vatsasya Yuddhotsahah",
+      "Chhatrapatih Shivajih", "Gopalabandhuh", "Karyam Va Sadhayeyam Deham Va Patayeyam"
+    ],
+    "Accountancy — Financial Accounting 1 & 2 (NCERT)": [
+      "Introduction to Accounting", "Theory Base of Accounting", "Recording of Transactions - I",
+      "Recording of Transactions - II", "Bank Reconciliation Statement", "Trial Balance and Rectification of Errors",
+      "Depreciation, Provisions and Reserves", "Financial Statements - I", "Financial Statements - II"
+    ],
+    "Business Studies (NCERT)": [
+      "Business, Trade and Commerce", "Forms of Business Organisation", "Private, Public and Global Enterprises",
+      "Business Services", "Emerging Modes of Business", "Social Responsibilities of Business",
+      "Formation of a Company", "Sources of Business Finance", "MSME and Business Entrepreneurship",
+      "Internal Trade", "International Business"
+    ],
+    "Economics — Statistics & Microeconomics (NCERT)": [
+      "Introduction to Statistics", "Collection of Data", "Organisation of Data", "Presentation of Data",
+      "Measures of Central Tendency", "Correlation", "Index Numbers",
+      "Introduction to Microeconomics", "Consumer's Equilibrium and Demand", "Producer Behaviour and Supply", "Forms of Market and Price Determination"
+    ],
+    "History — Themes in World History (NCERT)": [
+      "Writing and City Life", "An Empire Across Three Continents", "Nomadic Empires",
+      "The Three Orders", "Changing Cultural Traditions", "Displacing Indigenous Peoples", "Paths to Modernisation"
+    ],
+    "Geography — Fundamentals of Physical Geo. (NCERT)": [
+      "Geography as a Discipline", "The Origin and Evolution of the Earth", "Interior of the Earth",
+      "Distribution of Oceans and Continents", "Geomorphic Processes", "Landforms and their Evolution",
+      "Composition and Structure of Atmosphere", "Solar Radiation, Heat Balance and Temperature",
+      "Atmospheric Circulation and Weather Systems", "Water in the Atmosphere", "Movements of Ocean Water", "Biodiversity and Conservation"
+    ],
+    "Geography — India: Physical Environment (NCERT)": [
+      "India - Location", "Structure and Physiography", "Drainage System",
+      "Climate", "Natural Vegetation", "Natural Hazards and Disasters"
+    ],
+    "Political Science — Indian Constitution at Work (NCERT)": [
+      "Constitution: Why and How?", "Rights in the Indian Constitution", "Election and Representation",
+      "Executive", "Legislature", "Judiciary", "Federalism", "Local Governments", "Constitution as a Living Document"
+    ],
+    "Political Science — Political Theory (NCERT)": [
+      "Political Theory: An Introduction", "Freedom", "Equality", "Social Justice",
+      "Rights", "Citizenship", "Nationalism", "Secularism"
+    ],
+    "Psychology (NCERT)": [
+      "What is Psychology?", "Methods of Enquiry in Psychology", "Human Development",
+      "Sensory, Attentional and Perceptual Processes", "Learning", "Human Memory", "Thinking", "Motivation and Emotion"
+    ],
+    "Sociology — Introducing & Understanding (NCERT)": [
+      "Sociology and Society", "Terms, Concepts and their Use in Sociology", "Understanding Social Institutions",
+      "Culture and Socialisation", "Social Change and Social Order", "Introducing Western Sociologists", "Indian Sociologists"
+    ],
+    "Fine Arts — Indian Art Part 1 (NCERT)": [
+      "Prehistoric Rock Paintings", "Arts of the Indus Valley", "Arts of the Mauryan Period",
+      "Post-Mauryan Trends in Indian Art", "Later Mural Traditions", "Temple Architecture and Sculpture", "Indian Bronze Sculptures", "Indo-Islamic Architecture"
+    ],
+    "Home Science — Human Ecology Part 1 & 2 (NCERT)": [
+      "Introduction to Home Science", "Understanding the Self", "Food, Nutrition, Health and Fitness",
+      "Management of Resources", "Fabrics Around Us", "Media and Communication Technology", "Survival, Growth and Development"
+    ],
+    "Physical Education (NCERT / CBSE)": [
+      "Changing Trends & Career in Physical Education", "Olympism Value Education", "Yoga",
+      "Physical Education & Sports for CWSN", "Physical Fitness, Wellness & Lifestyle",
+      "Test, Measurement & Evaluation", "Fundamentals of Anatomy & Physiology", "Kinesiology & Biomechanics", "Psychology & Sports", "Training & Doping in Sports"
+    ],
+    "Legal Studies (CBSE)": [
+      "Theory and Nature of Political Institutions", "Nature and Sources of Law",
+      "Historical Evolution of the Indian Legal System", "Judiciary: Constitutional, Civil and Criminal Courts", "Family Justice System"
     ]
   },
   "Class 12": {
-    "Physics (NCERT)": [
+    "Physics — Part 1 (NCERT)": [
       "Electric Charges and Fields", "Electrostatic Potential and Capacitance", "Current Electricity",
       "Moving Charges and Magnetism", "Magnetism and Matter", "Electromagnetic Induction",
-      "Alternating Current", "Electromagnetic Waves", "Ray Optics and Optical Instruments",
-      "Wave Optics", "Dual Nature of Radiation and Matter", "Atoms", "Nuclei", "Semiconductor Electronics"
+      "Alternating Current", "Electromagnetic Waves"
     ],
-    "Chemistry (NCERT)": [
+    "Physics — Part 2 (NCERT)": [
+      "Ray Optics and Optical Instruments", "Wave Optics", "Dual Nature of Radiation and Matter",
+      "Atoms", "Nuclei", "Semiconductor Electronics: Materials, Devices and Simple Circuits"
+    ],
+    "Chemistry — Part 1 & 2 (NCERT)": [
       "Solutions", "Electrochemistry", "Chemical Kinetics", "The d- and f-Block Elements",
       "Coordination Compounds", "Haloalkanes and Haloarenes", "Alcohols, Phenols and Ethers",
       "Aldehydes, Ketones and Carboxylic Acids", "Amines", "Biomolecules"
@@ -222,47 +660,184 @@ window.STUDYSNAP_CATALOG = {
       "Human Health and Disease", "Microbes in Human Welfare", "Biotechnology: Principles and Processes",
       "Biotechnology and its Applications", "Organisms and Populations", "Ecosystem", "Biodiversity and Conservation"
     ],
-    "Mathematics (NCERT)": [
+    "Mathematics — Part 1 (NCERT)": [
       "Relations and Functions", "Inverse Trigonometric Functions", "Matrices", "Determinants",
-      "Continuity and Differentiability", "Application of Derivatives", "Integrals", "Application of Integrals",
-      "Differential Equations", "Vector Algebra", "Three Dimensional Geometry", "Linear Programming", "Probability"
+      "Continuity and Differentiability", "Application of Derivatives"
     ],
-    "Commerce & Humanities (NCERT)": [
-      "Accounting for Partnership Firms", "Reconstitution of a Partnership Firm", "Accounting for Share Capital",
-      "Financial Statement Analysis", "Nature and Significance of Management", "Principles of Management",
-      "Marketing Management", "National Income and Related Aggregates", "Money and Banking",
-      "Bricks, Beads and Bones", "Kings, Farmers and Towns", "Mahatma Gandhi and the Nationalist Movement",
-      "Challenges of Nation Building", "Contemporary South Asia"
+    "Mathematics — Part 2 (NCERT)": [
+      "Integrals", "Application of Integrals", "Differential Equations",
+      "Vector Algebra", "Three Dimensional Geometry", "Linear Programming", "Probability"
+    ],
+    "Applied Mathematics (CBSE)": [
+      "Numbers, Quantification and Numerical Applications", "Algebra: Matrices & Determinants",
+      "Calculus: Differentiation, Integration & Differential Equations", "Probability Distributions",
+      "Inferential Statistics", "Index Numbers and Time-based Data", "Financial Mathematics", "Linear Programming"
+    ],
+    "Biotechnology (NCERT)": [
+      "Recombinant DNA Technology", "Protein Structure and Engineering", "Genomics, Proteomics and Bioinformatics",
+      "Microbial Cell Culture and its Applications", "Plant Cell Culture and Applications", "Animal Cell Culture and Applications"
+    ],
+    "Computer Science with Python (NCERT)": [
+      "Exception Handling in Python", "File Handling in Python", "Stack", "Queue",
+      "Sorting", "Searching", "Understanding Data", "Database Concepts",
+      "Structured Query Language (SQL)", "Computer Networks", "Data Communication", "Security Aspects"
+    ],
+    "Informatics Practices (NCERT)": [
+      "Querying and SQL Functions", "Data Handling using Pandas - I", "Data Handling using Pandas - II",
+      "Plotting Data using Matplotlib", "Internet and Web", "Societal Impacts", "Project Based Learning"
+    ],
+    "English Core — Flamingo (NCERT)": [
+      "The Last Lesson", "Lost Spring", "Deep Water", "The Rattrap", "Indigo", "Poets and Pancakes",
+      "The Interview", "Going Places", "My Mother at Sixty-Six", "Keeping Quiet",
+      "A Thing of Beauty", "A Roadside Stand", "Aunt Jennifer's Tigers"
+    ],
+    "English Core — Vistas (NCERT)": [
+      "The Third Level", "The Tiger King", "Journey to the End of the Earth",
+      "The Enemy", "On the Face of It", "Memories of Childhood"
+    ],
+    "English Elective — Kaleidoscope (NCERT)": [
+      "I Sell My Dreams", "Eveline", "A Wedding in Brownsville", "Tomorrow",
+      "A Lecture Upon the Shadow", "Poems by Milton", "Poems by Blake", "Kubla Khan",
+      "Trees", "The Wild Swans at Coole", "Freedom", "The Mark on the Wall", "Film-making", "Why the Novel Matters", "The Argumentative Indian"
+    ],
+    "Hindi Core — Aroh & Vitan Bhag 2 (NCERT)": [
+      "Atmaparichay & Ek Geet", "Patang", "Kavita Ke Bahane & Baat Seedhi Thi Par",
+      "Camere Mein Band Apahij", "Usha", "Badal Raag", "Kavitavali & Lakshman Murchha",
+      "Rubaiyan", "Chhota Mera Khet & Bagulon Ke Pankh", "Bhaktin", "Bazaar Darshan",
+      "Kale Megha Paani De", "Pahalwan Ki Dholak", "Shirish Ke Phool", "Shram Vibhajan Aur Jati Pratha",
+      "Silver Wedding", "Joojh", "Ateet Mein Dabe Paon"
+    ],
+    "Hindi Elective — Antra & Antral Bhag 2 (NCERT)": [
+      "Devsena Ka Geet & Karnelia Ka Geet", "Geet Gaane Do Mujhe & Saroj Smriti",
+      "Yeh Deep Akela & Maine Dekha Ek Boond", "Banaras & Disha", "Satya & Ek Kam",
+      "Premghan Ki Chhaya Smriti", "Sumirini Ke Man Ke", "Kachcha Chittha", "Samvadiya",
+      "Gandhi, Nehru Aur Yasser Arafat", "Sher, Pehchan, Chaar Haath, Sajha", "Jahan Koi Wapsi Nahi",
+      "Doosra Devdas", "Kutaj", "Surdas Ki Jhopdi", "Aarohan", "Biskohar Ki Mati", "Apna Malwa: Khau-Ujad Sabhyata Mein"
+    ],
+    "Sanskrit — Bhaswati Bhag 2 (NCERT)": [
+      "Anushasanam", "Matri Ajna Gariyasi", "Prajatantram", "Karmagauravam",
+      "Shukanasopadeshah", "Suktisudha", "Vikramasya Audaryam", "Bhukampavibhishika"
+    ],
+    "Accountancy — Partnership & Company (NCERT)": [
+      "Accounting for Partnership: Basic Concepts", "Reconstitution of a Partnership Firm: Admission",
+      "Retirement and Death of a Partner", "Dissolution of Partnership Firm", "Accounting for Share Capital",
+      "Issue and Redemption of Debentures", "Financial Statements of a Company",
+      "Analysis of Financial Statements", "Accounting Ratios", "Cash Flow Statement"
+    ],
+    "Business Studies — Part 1 & 2 (NCERT)": [
+      "Nature and Significance of Management", "Principles of Management", "Business Environment",
+      "Planning", "Organising", "Staffing", "Directing", "Controlling",
+      "Financial Management", "Financial Markets", "Marketing Management", "Consumer Protection"
+    ],
+    "Economics — Introductory Macroeconomics (NCERT)": [
+      "Introduction to Macroeconomics", "National Income Accounting", "Money and Banking",
+      "Determination of Income and Employment", "Government Budget and the Economy", "Open Economy Macroeconomics"
+    ],
+    "Economics — Indian Economic Development (NCERT)": [
+      "Indian Economy on the Eve of Independence", "Indian Economy 1950–1990",
+      "Liberalisation, Privatisation and Globalisation", "Human Capital Formation in India",
+      "Rural Development", "Employment: Growth, Informalisation and Other Issues",
+      "Environment and Sustainable Development", "Comparative Development Experiences of India and its Neighbours"
+    ],
+    "History — Themes in Indian History 1–3 (NCERT)": [
+      "Bricks, Beads and Bones", "Kings, Farmers and Towns", "Kinship, Caste and Class",
+      "Thinkers, Beliefs and Buildings", "Through the Eyes of Travellers", "Bhakti-Sufi Traditions",
+      "An Imperial Capital: Vijayanagara", "Peasants, Zamindars and the State", "Colonialism and the Countryside",
+      "Rebels and the Raj 1857", "Mahatma Gandhi and the Nationalist Movement", "Framing the Constitution"
+    ],
+    "Geography — Fundamentals of Human Geo. (NCERT)": [
+      "Human Geography Nature and Scope", "The World Population Distribution, Density and Growth",
+      "Human Development", "Primary Activities", "Secondary Activities",
+      "Tertiary and Quaternary Activities", "Transport and Communication", "International Trade"
+    ],
+    "Geography — India: People and Economy (NCERT)": [
+      "Population: Distribution, Density, Growth and Composition", "Human Settlements",
+      "Land Resources and Agriculture", "Water Resources", "Mineral and Energy Resources",
+      "Planning and Sustainable Development in Indian Context", "Transport and Communication",
+      "International Trade", "Geographical Perspective on Selected Issues and Problems"
+    ],
+    "Political Science — Contemporary World Politics (NCERT)": [
+      "The End of Bipolarity", "Contemporary Centres of Power", "Contemporary South Asia",
+      "International Organisations", "Security in the Contemporary World", "Environment and Natural Resources", "Globalisation"
+    ],
+    "Political Science — Politics in India Since Ind. (NCERT)": [
+      "Challenges of Nation Building", "Era of One-Party Dominance", "Politics of Planned Development",
+      "India's External Relations", "Challenges to and Restoration of the Congress System",
+      "The Crisis of Democratic Order", "Regional Aspirations", "Recent Developments in Indian Politics"
+    ],
+    "Psychology (NCERT)": [
+      "Variations in Psychological Attributes", "Self and Personality", "Meeting Life Challenges",
+      "Psychological Disorders", "Therapeutic Approaches", "Attitude and Social Cognition", "Social Influence and Group Processes"
+    ],
+    "Sociology — Indian Society & Change (NCERT)": [
+      "The Demographic Structure of Indian Society", "Social Institutions: Continuity and Change",
+      "Patterns of Social Inequality and Exclusion", "The Challenges of Cultural Diversity",
+      "Structural Change", "Cultural Change", "Change and Development in Rural Society",
+      "Change and Development in Industrial Society", "Social Movements"
+    ],
+    "Fine Arts — Indian Art Part 2 (NCERT)": [
+      "The Rajasthani and Pahari Schools of Miniature Painting", "The Mughal and Deccan Schools of Miniature Painting",
+      "The Bengal School of Painting", "The Modern Trends in Indian Art", "Living Art Traditions of India"
+    ],
+    "Home Science — Human Ecology Part 1 & 2 (NCERT)": [
+      "Work, Livelihood and Career", "Clinical Nutrition and Dietetics", "Public Nutrition and Health",
+      "Food Processing and Technology", "Food Quality and Food Safety", "Early Childhood Care and Education",
+      "Management of Support Services, Institutions and Programmes", "Design for Fabric and Apparel",
+      "Fashion Design and Merchandising", "Hospitality Management", "Consumer Education and Protection", "Development Communication and Journalism"
+    ],
+    "Physical Education (NCERT / CBSE)": [
+      "Management of Sporting Events", "Children & Women in Sports", "Yoga as Preventive Measure for Lifestyle Disease",
+      "Physical Education & Sports for CWSN", "Sports & Nutrition", "Test & Measurement in Sports",
+      "Physiology & Injuries in Sports", "Biomechanics & Sports", "Psychology & Sports", "Training in Sports"
+    ],
+    "Legal Studies (CBSE)": [
+      "Judiciary", "Arbitration, Tribunal Adjudication and Alternate Dispute Resolution",
+      "Law of Contracts", "Law of Torts", "Law of Property", "Intellectual Property Law",
+      "Law and Sustainable Development", "Forms of Legal Entities", "Criminal Laws in India",
+      "Human Rights in India", "International Law", "Legal Profession in India"
+    ],
+    "Entrepreneurship (CBSE)": [
+      "Entrepreneurial Opportunity", "Entrepreneurial Planning", "Enterprise Marketing",
+      "Enterprise Growth Strategies", "Business Arithmetic", "Resource Mobilization"
     ]
   },
   "College / Competitive": {
     "Computer Science & Engineering": [
-      "Data Structures: Arrays & Linked Lists", "Stacks, Queues & Trees", "Sorting & Searching Algorithms",
-      "Object-Oriented Programming (OOP)", "Database Management Systems (SQL & Normalization)",
-      "Operating Systems: Processes & Deadlocks", "Computer Networks: OSI & TCP/IP", "Artificial Intelligence & Machine Learning Basics"
+      "Data Structures: Arrays & Linked Lists", "Stacks, Queues & Trees", "Graphs & Dynamic Programming",
+      "Sorting & Searching Algorithms", "Object-Oriented Programming (OOP)",
+      "Database Management Systems (SQL & Normalization)", "Operating Systems: Processes & Deadlocks",
+      "Computer Networks: OSI & TCP/IP", "Compiler Design & Automata", "Artificial Intelligence & Machine Learning"
     ],
     "Medical / MBBS & NEET": [
       "General Histology: Epithelial & Connective Tissues", "Human Osteology & Appendicular Skeleton",
-      "Cardiovascular Physiology & ECG", "Neuroanatomy & Cranial Nerves", "General Pharmacology & Autonomic Drugs",
-      "Biochemistry: Enzymes & Metabolic Pathways", "General Pathology: Cell Injury & Inflammation"
+      "Cardiovascular Physiology & ECG", "Neuroanatomy & Cranial Nerves",
+      "General Pharmacology & Autonomic Drugs", "Biochemistry: Enzymes & Metabolic Pathways",
+      "General Pathology: Cell Injury & Inflammation", "Microbiology: Bacteriology & Immunology"
     ],
     "JEE / Engineering Entrance": [
       "Rotational Dynamics & Moment of Inertia", "Electrostatics & Gauss Law Problems",
+      "Electrodynamics & AC Circuits", "Optics & Modern Physics",
       "Organic Reaction Mechanisms & Named Reactions", "Chemical Thermodynamics & Equilibrium",
-      "Differential & Integral Calculus", "Vectors, 3D Geometry & Matrices"
+      "Coordination Chemistry & Chemical Bonding", "Differential & Integral Calculus", "Vectors, 3D Geometry & Matrices"
     ],
-    "Commerce, BBA & Finance": [
-      "Corporate Financial Accounting", "Microeconomics & Market Structures", "Macroeconomics & Monetary Policy",
-      "Principles of Marketing & Consumer Behavior", "Financial Management & Capital Budgeting", "Business Law & Corporate Governance"
+    "Commerce, BBA, CA & Finance": [
+      "Corporate Financial Accounting", "Cost & Management Accounting", "Microeconomics & Market Structures",
+      "Macroeconomics & Monetary Policy", "Principles of Marketing & Consumer Behavior",
+      "Financial Management & Capital Budgeting", "Business & Corporate Law", "Auditing & Taxation Basics"
     ],
-    "General Studies & Aptitude": [
+    "Law / CLAT & Legal Studies": [
+      "Constitutional Law of India", "Law of Torts", "Law of Contracts",
+      "Criminal Law (BNS / IPC Fundamentals)", "Legal Reasoning & Landmark Judgments", "International Law & Human Rights"
+    ],
+    "UPSC / General Studies & Aptitude": [
       "Indian Polity & Fundamental Rights", "Modern Indian History & Freedom Struggle",
-      "Indian & World Physical Geography", "Quantitative Aptitude & Logical Reasoning", "Current Science & Space Technology"
+      "Art & Culture of India", "Indian & World Physical Geography", "Indian Economy & Union Budget",
+      "Environment, Ecology & Biodiversity", "Quantitative Aptitude & Logical Reasoning", "Current Science & Space Technology"
     ]
   }
 };
 
-window.STUDYSNAP_INSTANT_DECKS = {
+const STUDYSNAP_INSTANT_DECKS = {
   tourney_science: {
     id: "science_showdown",
     title: "Weekly Science Showdown",
@@ -388,3 +963,12 @@ window.STUDYSNAP_INSTANT_DECKS = {
     ]
   }
 };
+
+if (typeof window !== "undefined") {
+  window.STUDYSNAP_CATALOG = STUDYSNAP_CATALOG;
+  window.STUDYSNAP_INSTANT_DECKS = STUDYSNAP_INSTANT_DECKS;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { STUDYSNAP_CATALOG, STUDYSNAP_INSTANT_DECKS };
+}
