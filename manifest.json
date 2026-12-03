@@ -1,15 +1,15 @@
 {
-  "name": "StudySnap — AI Quiz & Voice Tutor",
+  "name": "StudySnap — Learn, Quiz & Conquer",
   "short_name": "StudySnap",
-  "description": "Fast-paced NCERT & CBSE arcade quizzes, Ghost Races, and Snap AI Tutor.",
+  "description": "Class 1 to College NCERT Learning River, Smart Notes, Tournaments & Snap AI Tutor.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0d13",
   "theme_color": "#00f5d4",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b0d13'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='280'%3E⚡%3C/text%3E%3C/svg%3E",
-      "sizes": "192x192 512x512",
+      "src": "/favicon.svg",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
