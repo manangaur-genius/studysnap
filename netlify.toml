@@ -6,3 +6,6 @@
   from = "/api/generate-quiz"
   to = "/.netlify/functions/generate-quiz"
   status = 200
+
+[functions."auto-expand"]
+  schedule = "20 7 * * *"
