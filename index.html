@@ -22,23 +22,73 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Inter', sans-serif; background-color: var(--bg);
-      background-image: radial-gradient(circle at 20% 0%, rgba(139,92,246,0.14), transparent 40%), radial-gradient(circle at 85% 95%, var(--primary-glow), transparent 45%);
+      background-image: radial-gradient(circle at 20% 0%, rgba(139,92,246,0.16), transparent 42%), radial-gradient(circle at 85% 95%, var(--primary-glow), transparent 45%);
       color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
     }
     h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
     .hidden { display: none !important; }
+
+    /* FULL-SCREEN PARTICLE & SHOCKWAVE BLAST CANVAS */
+    #fx-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    /* SPRING TRANSITIONS & SCREEN SHAKE */
+    @keyframes screenSpring {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideOption {
+      0% { opacity: 0; transform: translateX(-14px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-0.5deg); }
+      40% { transform: translateX(7px) rotate(0.5deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake-hit { animation: screenShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+
+    /* LIVING CSS FIRE FLAMES */
+    @keyframes flameDance {
+      0%, 100% { transform: scaleY(1) scaleX(1) rotate(-2deg); opacity: 0.92; }
+      33% { transform: scaleY(1.18) scaleX(0.92) rotate(2.5deg); opacity: 1; }
+      66% { transform: scaleY(0.94) scaleX(1.06) rotate(-1.5deg); opacity: 0.86; }
+    }
+    @keyframes floatBolt {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.05); }
+    }
+    .flame-wrap { position: relative; width: 66px; height: 66px; flex-shrink: 0; display: grid; place-items: center; }
+    .flame-aura {
+      position: absolute; inset: -7px; border-radius: 22px;
+      background: radial-gradient(circle at 50% 82%, #ff4d00, #f59e0b 46%, transparent 74%);
+      filter: blur(7px); animation: flameDance 1.05s ease-in-out infinite; z-index: 0;
+    }
+    .mascot-orb {
+      position: relative; z-index: 1; width: 62px; height: 62px; border-radius: 18px;
+      background: linear-gradient(135deg, #0b0d13, #1e2438); border: 2px solid var(--primary);
+      display: grid; place-items: center; font-size: 2rem; cursor: pointer;
+      animation: floatBolt 2.4s ease-in-out infinite; box-shadow: 0 0 22px var(--primary-glow);
+    }
+    .streak-badge.on-fire {
+      background: linear-gradient(135deg, rgba(255,77,0,0.32), rgba(245,158,11,0.32));
+      border-color: #ff6b00; color: #fde047;
+      box-shadow: 0 0 18px rgba(255, 94, 0, 0.6);
+      animation: flameDance 0.85s infinite;
+    }
 
     /* SIDEBAR */
     .sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); z-index: 90; }
     .sidebar {
       position: fixed; top: 0; left: 0; bottom: 0; width: 280px; background: var(--sidebar);
       border-right: 1px solid var(--border); padding: 16px; z-index: 100; display: flex; flex-direction: column; gap: 9px;
-      transform: translateX(-100%); transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+      transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .sidebar.open { transform: translateX(0); }
     .sidebar-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .new-snap-btn { width: 100%; padding: 10px 14px; border-radius: 99px; background: var(--surface-hover); border: 1px solid var(--border); color: var(--primary); font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-    .new-snap-btn:hover { border-color: var(--primary); }
+    .new-snap-btn { width: 100%; padding: 10px 14px; border-radius: 99px; background: var(--surface-hover); border: 1px solid var(--border); color: var(--primary); font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+    .new-snap-btn:hover { border-color: var(--primary); transform: translateX(3px); }
     .sidebar-section-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-top: 6px; }
     .history-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
     .history-item { padding: 9px 12px; border-radius: 10px; background: transparent; border: 1px solid transparent; color: var(--text); text-align: left; font-size: 0.83rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -48,35 +98,31 @@
     /* HEADER */
     .topbar { width: 100%; max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .nav-left { display: flex; align-items: center; gap: 10px; }
-    .back-btn { background: var(--surface-hover); border: 1px solid var(--primary); color: var(--primary); padding: 7px 14px; border-radius: 99px; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .back-btn { background: var(--surface-hover); border: 1px solid var(--primary); color: var(--primary); padding: 7px 14px; border-radius: 99px; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s; }
+    .back-btn:hover { transform: scale(1.04); }
     .brand { font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 6px; background: linear-gradient(90deg, #a78bfa, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
     .nav-right { display: flex; align-items: center; gap: 6px; }
-    .icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 0.95rem; display: grid; place-items: center; }
-    .icon-btn:hover { border-color: var(--primary); }
-    .avatar-btn { background: linear-gradient(135deg, var(--secondary), var(--primary)); color: #05080f; font-weight: 700; font-size: 0.82rem; border: none; padding: 0 12px; height: 36px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 0.95rem; display: grid; place-items: center; transition: 0.2s; }
+    .icon-btn:hover { border-color: var(--primary); transform: scale(1.06); }
+    .avatar-btn { background: linear-gradient(135deg, var(--secondary), var(--primary)); color: #05080f; font-weight: 700; font-size: 0.82rem; border: none; padding: 0 12px; height: 36px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s; }
+    .avatar-btn:hover { transform: scale(1.04); }
 
     .main-wrap { width: 100%; max-width: 700px; margin: 0 auto; padding: 4px 16px 28px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
     .ad-slot { width: 100%; min-height: 44px; background: rgba(255,255,255,0.015); border: 1px dashed var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px; }
     .ad-label { font-size: 10px; color: #475569; letter-spacing: 0.5px; text-transform: uppercase; }
 
-    /* DUOLINGO STREAK & CHEER HERO WIDGET */
+    /* STREAK & CHEER HERO WIDGET */
     .streak-widget {
       background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(0,245,212,0.14));
       border: 1px solid var(--primary); border-radius: 22px; padding: 16px 18px;
       display: flex; align-items: center; gap: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
     }
-    .mascot-orb {
-      width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #0b0d13, #1e2438);
-      border: 2px solid var(--primary); display: grid; place-items: center; font-size: 2rem; flex-shrink: 0;
-      animation: floatBolt 2.4s ease-in-out infinite; box-shadow: 0 0 22px var(--primary-glow);
-    }
-    @keyframes floatBolt { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.04); } }
     .widget-body { flex: 1; min-width: 0; }
     .widget-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
     .streak-flame { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; color: #fbbf24; }
     .cheer-text { font-size: 0.84rem; color: var(--text); line-height: 1.35; margin-bottom: 8px; }
     .daily-bar-track { width: 100%; height: 9px; background: rgba(0,0,0,0.45); border-radius: 99px; overflow: hidden; margin-bottom: 5px; }
-    .daily-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--primary)); transition: width 0.5s ease; }
+    .daily-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff6b00, var(--accent), var(--primary)); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
     .widget-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); gap: 8px; flex-wrap: wrap; }
     .notify-pill { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--primary); padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
     .notify-pill.active { background: rgba(16,185,129,0.2); border-color: var(--success); color: #6ee7b7; }
@@ -86,15 +132,18 @@
     .pride-row { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; }
     .pride-track { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--bg); }
 
-    /* PROMPT BOX */
-    .gemini-home { display: flex; flex-direction: column; gap: 14px; animation: fadeIn 0.28s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    /* MAIN HUB WITH 4-TAB SWITCHER (QUIZ | RIVER | NOTES | SNAP AI) */
+    .gemini-home { display: flex; flex-direction: column; gap: 14px; animation: screenSpring 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
     .challenge-banner { background: linear-gradient(90deg, rgba(139,92,246,0.25), rgba(0,245,212,0.16)); border: 1px solid var(--secondary); border-radius: 16px; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .engine-switcher { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-bottom: 12px; gap: 4px; }
-    .engine-tab { padding: 9px 6px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-family: 'Space Grotesk', sans-serif; font-size: 0.84rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; transition: 0.2s; }
-    .engine-tab.active[data-engine="quiz"] { background: var(--primary-glow); color: var(--primary); }
-    .engine-tab.active[data-engine="notes"] { background: rgba(245,158,11,0.2); color: #fcd34d; }
-    .engine-tab.active[data-engine="snap"] { background: rgba(139,92,246,0.24); color: #ddd6fe; }
+
+    .engine-switcher { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-bottom: 12px; gap: 4px; }
+    @media (max-width: 440px) { .engine-switcher { grid-template-columns: repeat(2, 1fr); } }
+    .engine-tab { padding: 9px 6px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .engine-tab:hover { color: var(--text); }
+    .engine-tab.active[data-engine="quiz"] { background: var(--primary-glow); color: var(--primary); transform: scale(1.02); }
+    .engine-tab.active[data-engine="river"] { background: rgba(56,189,248,0.22); color: #38bdf8; transform: scale(1.02); }
+    .engine-tab.active[data-engine="notes"] { background: rgba(245,158,11,0.22); color: #fcd34d; transform: scale(1.02); }
+    .engine-tab.active[data-engine="snap"] { background: rgba(139,92,246,0.26); color: #ddd6fe; transform: scale(1.02); }
 
     .gemini-prompt-box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); transition: 0.2s; position: relative; }
     .gemini-prompt-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow), 0 18px 40px rgba(0,0,0,0.5); }
@@ -105,70 +154,67 @@
     .prompt-textarea { width: 100%; background: transparent; border: none; color: var(--text); font-family: inherit; font-size: 0.98rem; line-height: 1.45; resize: none; outline: none; min-height: 48px; max-height: 160px; }
     .prompt-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); }
     .tool-group-left { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; position: relative; }
-    .circle-tool-btn { width: 35px; height: 35px; border-radius: 50%; background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); font-size: 1rem; cursor: pointer; display: grid; place-items: center; }
+    .circle-tool-btn { width: 35px; height: 35px; border-radius: 50%; background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); font-size: 1rem; cursor: pointer; display: grid; place-items: center; transition: 0.2s; }
     .circle-tool-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .circle-tool-btn.listening { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1s infinite; }
-    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .circle-tool-btn.listening { background: var(--danger); border-color: var(--danger); color: #fff; animation: floatBolt 0.8s infinite; }
     .plus-menu { position: absolute; bottom: 44px; left: 0; background: var(--sidebar); border: 1px solid var(--border); border-radius: 16px; padding: 6px; width: 235px; box-shadow: 0 12px 30px rgba(0,0,0,0.6); z-index: 30; display: flex; flex-direction: column; gap: 4px; }
     .plus-menu-item { background: transparent; border: none; color: var(--text); padding: 10px 12px; border-radius: 10px; text-align: left; font-size: 0.84rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px; }
     .plus-menu-item:hover { background: var(--surface-hover); color: var(--primary); }
     .pill-select { background: var(--surface-hover); border: 1px solid var(--border); color: var(--primary); padding: 7px 10px; border-radius: 99px; font-size: 0.77rem; font-weight: 600; outline: none; cursor: pointer; max-width: 155px; }
-    .send-btn { background: linear-gradient(135deg, var(--primary), #00bbf9); color: #05080f; border: none; padding: 9px 18px; border-radius: 99px; font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 16px var(--primary-glow); }
+    .send-btn { background: linear-gradient(135deg, var(--primary), #00bbf9); color: #05080f; border: none; padding: 9px 18px; border-radius: 99px; font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 16px var(--primary-glow); transition: transform 0.18s; }
+    .send-btn:hover:not(:disabled) { transform: scale(1.04); }
     .send-btn.notes-mode-btn { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #05080f; }
     .send-btn.snap-mode-btn { background: linear-gradient(135deg, #a78bfa, #6366f1); color: #fff; }
     .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* HUB TILES */
-    .quick-hub-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    @media (max-width: 500px) { .quick-hub-bar { grid-template-columns: repeat(2, 1fr); } }
+    /* INLINE LEARNING RIVER (RIGHT BESIDE QUIZ & SNAP AI!) */
+    .inline-river-panel { animation: screenSpring 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .river-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    @media (max-width: 480px) { .river-controls { grid-template-columns: 1fr; } }
+    .river-select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 0.84rem; outline: none; }
+    .river-progress-banner { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; }
+    .river-path {
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 18px 10px 26px;
+      max-height: 410px; overflow-y: auto;
+      background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.16), transparent 60%), linear-gradient(180deg, rgba(14,165,233,0.08), rgba(139,92,246,0.08));
+      border-radius: 18px; border: 1px solid rgba(56,189,248,0.28);
+    }
+    .river-node-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 220px; }
+    .river-node-wrap.left { transform: translateX(-50px); }
+    .river-node-wrap.right { transform: translateX(50px); }
+    @media (max-width: 440px) { .river-node-wrap.left { transform: translateX(-30px); } .river-node-wrap.right { transform: translateX(30px); } }
+    .river-node-btn {
+      width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--border); background: var(--surface-hover);
+      color: var(--text); font-size: 1.35rem; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+      box-shadow: 0 7px 0 #090b10, 0 12px 20px rgba(0,0,0,0.5); transition: transform 0.15s;
+    }
+    .river-node-btn:hover { transform: scale(1.07); border-color: var(--primary); }
+    .river-node-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #090b10; }
+    .river-node-btn.done { background: linear-gradient(135deg, #10b981, #059669); border-color: #6ee7b7; color: #05080f; }
+    .river-node-btn.current { background: linear-gradient(135deg, var(--primary), #38bdf8); border-color: #fff; color: #05080f; animation: floatBolt 2s infinite; }
+    .river-label { margin-top: 7px; background: rgba(11,13,19,0.92); border: 1px solid var(--border); padding: 5px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; text-align: center; max-width: 195px; }
+
+    /* QUICK HUB TILES */
+    .quick-hub-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .hub-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 12px 8px; color: var(--text); text-align: center; cursor: pointer; transition: 0.2s; }
     .hub-tile:hover { border-color: var(--primary); background: var(--surface-hover); transform: translateY(-2px); }
-    .hub-tile.river-tile { border-color: rgba(0,245,212,0.5); background: linear-gradient(180deg, rgba(0,245,212,0.12), var(--surface)); }
     .hub-tile-icon { font-size: 1.25rem; margin-bottom: 3px; }
     .hub-tile-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; }
     .hub-tile-sub { font-size: 0.69rem; color: var(--muted); }
 
-    /* CARDS & RIVER */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.45); animation: fadeIn 0.25s ease; }
+    /* CARDS, NOTES & SNAP CHAT */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.45); animation: screenSpring 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
     .panel-label { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
 
-    .river-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    @media (max-width: 480px) { .river-controls { grid-template-columns: 1fr; } }
-    .river-select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px 12px; border-radius: 12px; font-size: 0.85rem; outline: none; }
-    .river-progress-banner { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
-    .river-path {
-      position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 18px 10px 28px;
-      background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.14), transparent 60%), linear-gradient(180deg, rgba(14,165,233,0.08), rgba(139,92,246,0.08));
-      border-radius: 20px; border: 1px solid rgba(56,189,248,0.25);
-    }
-    .river-path::before {
-      content: ""; position: absolute; top: 32px; bottom: 32px; left: 50%; width: 10px; transform: translateX(-50%);
-      background: linear-gradient(180deg, #00f5d4, #38bdf8, #8b5cf6); opacity: 0.35; border-radius: 99px; z-index: 0;
-    }
-    .river-node-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 220px; }
-    .river-node-wrap.left { transform: translateX(-52px); }
-    .river-node-wrap.right { transform: translateX(52px); }
-    @media (max-width: 440px) { .river-node-wrap.left { transform: translateX(-32px); } .river-node-wrap.right { transform: translateX(32px); } }
-    .river-node-btn {
-      width: 66px; height: 66px; border-radius: 50%; border: 3px solid var(--border); background: var(--surface-hover);
-      color: var(--text); font-size: 1.4rem; font-weight: 700; cursor: pointer; display: grid; place-items: center;
-      box-shadow: 0 8px 0 #090b10, 0 12px 22px rgba(0,0,0,0.5); transition: transform 0.15s;
-    }
-    .river-node-btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #090b10; }
-    .river-node-btn.done { background: linear-gradient(135deg, #10b981, #059669); border-color: #6ee7b7; color: #05080f; }
-    .river-node-btn.current { background: linear-gradient(135deg, var(--primary), #38bdf8); border-color: #fff; color: #05080f; animation: floatBolt 2s infinite; }
-    .river-label { margin-top: 8px; background: rgba(11,13,19,0.92); border: 1px solid var(--border); padding: 5px 10px; border-radius: 10px; font-size: 0.76rem; font-weight: 600; text-align: center; max-width: 195px; }
-
-    /* NOTES & SNAP CHAT */
     .notes-section { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .notes-section h4 { color: var(--primary); font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; margin-bottom: 8px; }
     .notes-list { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 0.9rem; line-height: 1.5; }
     .cram-box { background: linear-gradient(180deg, rgba(245,158,11,0.14), var(--bg)); border: 1px solid var(--accent); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
 
     .snap-chat-thread { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
-    .snap-user-bubble { align-self: flex-end; background: var(--surface-hover); border: 1px solid var(--border); border-radius: 18px 18px 4px 18px; padding: 12px 15px; max-width: 88%; font-size: 0.93rem; line-height: 1.45; }
+    .snap-user-bubble { align-self: flex-end; background: var(--surface-hover); border: 1px solid var(--border); border-radius: 18px 18px 4px 18px; padding: 12px 15px; max-width: 88%; font-size: 0.93rem; line-height: 1.45; animation: screenSpring 0.25s ease; }
     .snap-user-bubble img { max-width: 180px; border-radius: 10px; display: block; margin-bottom: 8px; }
-    .snap-ai-bubble { background: linear-gradient(180deg, rgba(139,92,246,0.12), var(--bg)); border: 1px solid rgba(139,92,246,0.45); border-radius: 18px 18px 18px 4px; padding: 16px; font-size: 0.93rem; line-height: 1.6; }
+    .snap-ai-bubble { background: linear-gradient(180deg, rgba(139,92,246,0.12), var(--bg)); border: 1px solid rgba(139,92,246,0.45); border-radius: 18px 18px 18px 4px; padding: 16px; font-size: 0.93rem; line-height: 1.6; animation: screenSpring 0.3s ease; }
     .snap-badge-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: #c4b5fd; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem; }
     .snap-answer-body { white-space: pre-line; color: var(--text); margin-bottom: 12px; }
     .snap-takeaway { background: rgba(0,245,212,0.08); border-left: 3px solid var(--primary); padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; color: #ccfbf1; margin-bottom: 12px; }
@@ -177,17 +223,17 @@
 
     /* GAMEPLAY HUD */
     .hud { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-family: 'Space Grotesk', sans-serif; }
-    .badge { background: var(--bg); padding: 6px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--border); }
+    .badge { background: var(--bg); padding: 6px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--border); transition: 0.25s; }
     .streak-badge { color: var(--accent); border-color: rgba(245,158,11,0.4); }
     .score-badge { color: var(--primary); }
     .hearts-badge { color: #fb7185; border-color: rgba(251,113,133,0.4); letter-spacing: 1px; }
     .pause-btn { background: rgba(245,158,11,0.14); border: 1px solid var(--accent); color: var(--accent); padding: 6px 11px; border-radius: 99px; font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .pause-btn.paused { background: var(--accent); color: #05080f; }
-    .boss-banner { background: linear-gradient(90deg, rgba(239,68,68,0.22), rgba(245,158,11,0.22)); border: 1px solid var(--accent); color: #fde68a; border-radius: 10px; padding: 6px 12px; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; text-align: center; margin-bottom: 8px; }
+    .boss-banner { background: linear-gradient(90deg, rgba(239,68,68,0.28), rgba(245,158,11,0.28)); border: 1px solid #ff6b00; color: #fde68a; border-radius: 10px; padding: 6px 12px; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; text-align: center; margin-bottom: 8px; animation: flameDance 1.2s infinite; }
     .ghost-bar { background: rgba(139,92,246,0.16); border: 1px solid rgba(139,92,246,0.5); border-radius: 10px; padding: 7px 12px; font-size: 0.78rem; color: #ddd6fe; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     .timer-track { width: 100%; height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
     .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.1s linear, background 0.3s; }
-    .timer-fill.danger { background: var(--danger); }
+    .timer-fill.danger { background: linear-gradient(90deg, #ff4d00, var(--danger)); }
     .timer-fill.paused-bar { background: var(--accent); }
     .pause-notice { font-size: 0.74rem; color: var(--accent); text-align: right; margin-bottom: 10px; }
 
@@ -198,22 +244,32 @@
     .speak-btn.speaking { background: var(--primary-glow); border-color: var(--primary); }
 
     .options-list { display: flex; flex-direction: column; gap: 10px; }
-    .option-btn { width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 13px 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 12px; }
-    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-hover); }
+    .option-btn {
+      width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 13px 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; gap: 12px; transition: transform 0.16s, border-color 0.2s, background 0.2s;
+      animation: slideOption 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .option-btn:nth-child(1) { animation-delay: 0.03s; }
+    .option-btn:nth-child(2) { animation-delay: 0.07s; }
+    .option-btn:nth-child(3) { animation-delay: 0.11s; }
+    .option-btn:nth-child(4) { animation-delay: 0.15s; }
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-hover); transform: translateX(4px); }
     .option-letter { width: 26px; height: 26px; border-radius: 7px; background: var(--surface-hover); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
-    .option-btn.correct { border-color: var(--success); background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .option-btn.correct { border-color: var(--success); background: rgba(16,185,129,0.18); color: #6ee7b7; box-shadow: 0 0 18px rgba(16,185,129,0.25); transform: scale(1.01); }
     .option-btn.correct .option-letter { background: var(--success); color: #05080f; }
-    .option-btn.wrong { border-color: var(--danger); background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(239,68,68,0.18); color: #fca5a5; }
     .option-btn.wrong .option-letter { background: var(--danger); color: #fff; }
 
-    .explanation-box { margin-top: 16px; padding: 14px; border-radius: 14px; background: rgba(139,92,246,0.12); border-left: 4px solid var(--secondary); font-size: 0.88rem; line-height: 1.5; }
+    .explanation-box { margin-top: 16px; padding: 14px; border-radius: 14px; background: rgba(139,92,246,0.12); border-left: 4px solid var(--secondary); font-size: 0.88rem; line-height: 1.5; animation: screenSpring 0.28s ease; }
     .tutor-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .ai-tutor-btn { background: linear-gradient(135deg, rgba(139,92,246,0.35), rgba(0,245,212,0.2)); border: 1px solid var(--secondary); color: #fff; padding: 7px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .quiz-from-snap-btn { background: linear-gradient(135deg, var(--primary), #00bbf9); border: none; color: #05080f; padding: 8px 13px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .video-link-btn { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.5); color: #fca5a5; padding: 7px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
     .ai-deep-box { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(0,245,212,0.08); border: 1px solid rgba(0,245,212,0.3); font-size: 0.85rem; line-height: 1.5; color: #ccfbf1; }
 
-    .btn-primary { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--primary), #00bbf9); color: #05080f; font-family: 'Space Grotesk', sans-serif; font-size: 0.96rem; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .btn-primary { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--primary), #00bbf9); color: #05080f; font-family: 'Space Grotesk', sans-serif; font-size: 0.96rem; font-weight: 700; cursor: pointer; margin-top: 12px; transition: transform 0.16s; }
+    .btn-primary:hover { transform: scale(1.02); }
     .btn-secondary { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 
     /* RESULTS, TOURNAMENTS, FLASHCARDS */
@@ -242,9 +298,10 @@
     .flashcard-back { transform: rotateY(180deg); border-color: var(--secondary); background: linear-gradient(180deg, rgba(139,92,246,0.14), var(--bg)); }
 
     /* MODALS */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(5px); z-index: 120; display: grid; place-items: center; padding: 16px; }
-    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; }
-    .modal-input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 0.88rem; font-family: inherit; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(6px); z-index: 120; display: grid; place-items: center; padding: 16px; }
+    .modal-box { background: var(--surface); border: 1px solid var(--primary); border-radius: 22px; padding: 22px; width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; animation: screenSpring 0.32s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 24px 60px rgba(0,0,0,0.7); }
+    .modal-input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px 13px; border-radius: 12px; margin-bottom: 10px; font-size: 0.9rem; font-family: inherit; outline: none; }
+    .modal-input:focus { border-color: var(--primary); }
     .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
     .shop-item { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
     .shop-item.equipped { border-color: var(--primary); background: var(--surface-hover); }
@@ -260,6 +317,7 @@
   </style>
 </head>
 <body>
+  <canvas id="fx-canvas"></canvas>
 
   <!-- LEFT SIDEBAR -->
   <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
@@ -304,10 +362,13 @@
       <span class="ad-label">StudySnap • Learning Arcade</span>
     </div>
 
-    <!-- SCREEN 1: HOME HUB -->
+    <!-- SCREEN 1: HOME HUB (QUIZ | RIVER | NOTES | SNAP AI) -->
     <section id="home-screen" class="gemini-home">
       <div class="streak-widget">
-        <div class="mascot-orb">⚡</div>
+        <div class="flame-wrap">
+          <div class="flame-aura"></div>
+          <div class="mascot-orb" id="mascot-orb" title="Tap for a spark!">⚡</div>
+        </div>
         <div class="widget-body">
           <div class="widget-top">
             <span class="streak-flame" id="widget-streak">🔥 1 Day Streak</span>
@@ -317,7 +378,7 @@
           <div class="daily-bar-track"><div class="daily-bar-fill" id="daily-xp-fill"></div></div>
           <div class="widget-foot">
             <span id="daily-xp-label">0 / 500 Daily XP Goal</span>
-            <span id="widget-class-pill" style="color:var(--primary);cursor:pointer;font-weight:700;">✏️ Set Name & Class</span>
+            <span id="widget-class-pill" style="color:var(--primary);cursor:pointer;font-weight:700;">✏️ Change Class / Name</span>
           </div>
         </div>
       </div>
@@ -338,44 +399,65 @@
       <div id="error-msg" class="status-msg hidden"></div>
 
       <div id="gemini-prompt-box" class="gemini-prompt-box">
+        <!-- 4-TAB SWITCHER WITH LEARNING RIVER RIGHT BESIDE QUIZ & SNAP AI -->
         <div class="engine-switcher">
           <button type="button" class="engine-tab active" data-engine="quiz">⚡ Quiz</button>
-          <button type="button" class="engine-tab" data-engine="notes">📝 Smart Notes</button>
+          <button type="button" class="engine-tab" data-engine="river">🌊 River</button>
+          <button type="button" class="engine-tab" data-engine="notes">📝 Notes</button>
           <button type="button" class="engine-tab" data-engine="snap">✨ Snap AI</button>
         </div>
 
-        <div id="attachment-bar" class="attachment-bar hidden"></div>
+        <!-- COMPOSER BODY (QUIZ / NOTES / SNAP AI) -->
+        <div id="prompt-composer-body">
+          <div id="attachment-bar" class="attachment-bar hidden"></div>
+          <textarea id="main-prompt-input" class="prompt-textarea" rows="2" placeholder="Type any NCERT chapter, college topic, or tap + to snap a textbook photo..."></textarea>
 
-        <textarea id="main-prompt-input" class="prompt-textarea" rows="2" placeholder="Type any NCERT chapter, college topic, or tap + to snap a textbook photo..."></textarea>
-
-        <div class="prompt-toolbar">
-          <div class="tool-group-left">
-            <button type="button" id="plus-attach-btn" class="circle-tool-btn" title="Attach Photo or Notes">＋</button>
-            <div id="plus-menu" class="plus-menu hidden">
-              <button type="button" id="trigger-photo-btn" class="plus-menu-item">📷 Snap / Upload Chapter Photo</button>
-              <button type="button" id="trigger-notes-btn" class="plus-menu-item">📄 Paste Textbook Paragraphs</button>
+          <div class="prompt-toolbar">
+            <div class="tool-group-left">
+              <button type="button" id="plus-attach-btn" class="circle-tool-btn" title="Attach Photo or Notes">＋</button>
+              <div id="plus-menu" class="plus-menu hidden">
+                <button type="button" id="trigger-photo-btn" class="plus-menu-item">📷 Snap / Upload Chapter Photo</button>
+                <button type="button" id="trigger-notes-btn" class="plus-menu-item">📄 Paste Textbook Paragraphs</button>
+              </div>
+              <input type="file" id="photo-file-input" accept="image/*" capture="environment" class="hidden" />
+              <button type="button" id="voice-input-btn" class="circle-tool-btn" title="Speak Topic or Question">🎙️</button>
+              <select id="class-select" class="pill-select" title="Class / Level"></select>
+              <select id="format-select" class="pill-select" title="Quiz Format">
+                <option value="sprint" selected>⚡ 5-Q Sprint</option>
+                <option value="survival">❤️❤️❤️ Survival (10-Q)</option>
+              </select>
+              <select id="difficulty-select" class="pill-select" title="Difficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Board Exam Hard">Hard 🔥</option>
+              </select>
             </div>
-            <input type="file" id="photo-file-input" accept="image/*" capture="environment" class="hidden" />
-            <button type="button" id="voice-input-btn" class="circle-tool-btn" title="Speak Topic or Question">🎙️</button>
-            <select id="class-select" class="pill-select" title="Class / Level"></select>
-            <select id="format-select" class="pill-select" title="Quiz Format">
-              <option value="sprint" selected>⚡ 5-Q Sprint</option>
-              <option value="survival">❤️❤️❤️ Survival (10-Q)</option>
-            </select>
-            <select id="difficulty-select" class="pill-select" title="Difficulty">
-              <option value="Easy">Easy</option>
-              <option value="Medium" selected>Medium</option>
-              <option value="Board Exam Hard">Hard 🔥</option>
-            </select>
+            <button type="button" id="start-btn" class="send-btn"><span id="start-btn-label">Snap Quiz</span><span>➤</span></button>
           </div>
-          <button type="button" id="start-btn" class="send-btn"><span id="start-btn-label">Snap Quiz</span><span>➤</span></button>
+        </div>
+
+        <!-- INLINE LEARNING RIVER PANEL (SHOWN WHEN RIVER TAB IS SELECTED) -->
+        <div id="inline-river-panel" class="inline-river-panel hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span style="font-size:0.83rem;color:var(--muted);">Tap any lesson milestone along your book path:</span>
+            <button type="button" id="open-add-book-btn" class="ai-tutor-btn">＋ Add School Book</button>
+          </div>
+          <div class="river-controls">
+            <select id="river-class-select" class="river-select"></select>
+            <select id="river-book-select" class="river-select"></select>
+          </div>
+          <div class="river-progress-banner">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:6px;">
+              <span id="river-book-title">Book Progress</span>
+              <span id="river-progress-pct" style="color:var(--primary);">0%</span>
+            </div>
+            <div class="daily-bar-track"><div class="daily-bar-fill" id="river-progress-fill"></div></div>
+          </div>
+          <div class="river-path" id="river-path-container"></div>
         </div>
       </div>
 
       <div class="quick-hub-bar">
-        <button type="button" id="tile-river-btn" class="hub-tile river-tile">
-          <div class="hub-tile-icon">🌊</div><div class="hub-tile-title">Learning River</div><div class="hub-tile-sub">Every Book Path</div>
-        </button>
         <button type="button" id="tile-tourney-btn" class="hub-tile">
           <div class="hub-tile-icon">🏆</div><div class="hub-tile-title">Tournaments</div><div class="hub-tile-sub">Win Rewards</div>
         </button>
@@ -388,30 +470,7 @@
       </div>
     </section>
 
-    <!-- SCREEN 2: DUOLINGO LEARNING RIVER -->
-    <section id="river-screen" class="card hidden">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-        <div>
-          <h2 style="font-size:1.25rem;">🌊 NCERT & Course Learning River</h2>
-          <div style="font-size:0.82rem;color:var(--muted);">Choose your Class & Book to travel chapter-by-chapter.</div>
-        </div>
-        <button type="button" id="open-add-book-btn" class="ai-tutor-btn">＋ Add School Book</button>
-      </div>
-      <div class="river-controls">
-        <select id="river-class-select" class="river-select"></select>
-        <select id="river-book-select" class="river-select"></select>
-      </div>
-      <div class="river-progress-banner">
-        <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:6px;">
-          <span id="river-book-title">Book Progress</span>
-          <span id="river-progress-pct" style="color:var(--primary);">0%</span>
-        </div>
-        <div class="daily-bar-track"><div class="daily-bar-fill" id="river-progress-fill"></div></div>
-      </div>
-      <div class="river-path" id="river-path-container"></div>
-    </section>
-
-    <!-- SCREEN 3: SMART NOTES + 2-MIN EXAM CRAM -->
+    <!-- SCREEN 2: SMART NOTES + 2-MIN EXAM CRAM -->
     <section id="notes-screen" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px;">
         <div>
@@ -434,7 +493,7 @@
       <div class="notes-section"><h4>📐 Formulas, Laws & Key Terms</h4><ul class="notes-list" id="notes-formulas-list"></ul></div>
     </section>
 
-    <!-- SCREEN 4: ASK SNAP AI + ORAL VIVA -->
+    <!-- SCREEN 3: ASK SNAP AI + ORAL VIVA -->
     <section id="snap-screen" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
         <h3 style="font-size:1.05rem;">✨ Snap AI Study Tutor</h3>
@@ -453,7 +512,7 @@
       <span class="ad-label">StudySnap Tutor</span>
     </div>
 
-    <!-- SCREEN 5: LIVE TOURNAMENTS -->
+    <!-- SCREEN 4: LIVE TOURNAMENTS -->
     <section id="tournament-screen" class="card hidden">
       <h2 style="font-size:1.3rem;margin-bottom:4px;">🏆 Live Tournaments & Rewards</h2>
       <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Score 4/5 or higher to claim bonus XP, the Champion Title, and the Diamond Aurora theme!</p>
@@ -483,7 +542,7 @@
       <div id="tourney-leaderboard-list"></div>
     </section>
 
-    <!-- SCREEN 6: QUIZ GAMEPLAY -->
+    <!-- SCREEN 5: QUIZ GAMEPLAY -->
     <section id="quiz-screen" class="card hidden">
       <div class="hud">
         <span class="badge" id="q-counter">Q 1 / 5</span>
@@ -516,7 +575,7 @@
       <button id="next-btn" class="btn-primary hidden">NEXT QUESTION ➔</button>
     </section>
 
-    <!-- SCREEN 7: RESULTS -->
+    <!-- SCREEN 6: RESULTS -->
     <section id="result-screen" class="card hidden">
       <div class="result-card">
         <div id="rank-pill" class="rank-pill">S-TIER SCHOLAR</div>
@@ -541,7 +600,7 @@
       </div>
     </section>
 
-    <!-- SCREEN 8: FLASHCARDS -->
+    <!-- SCREEN 7: FLASHCARDS -->
     <section id="flashcard-screen" class="card hidden">
       <div class="hud">
         <span class="badge" id="fc-counter">Card 1 / 5</span>
@@ -572,6 +631,22 @@
     </div>
   </main>
 
+  <!-- ONE-TIME WELCOME CLASS SURVEY MODAL -->
+  <div id="welcome-survey-modal" class="modal-overlay hidden">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:2.6rem;margin-bottom:6px;">⚡🔥</div>
+      <h2 style="font-size:1.4rem;margin-bottom:6px;">Welcome to StudySnap!</h2>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:16px;">Quick 5-second setup so your Learning River, Smart Notes, and Quizzes match your exact syllabus. You can change this anytime!</p>
+      <div style="text-align:left;">
+        <label style="font-size:0.76rem;font-weight:700;color:var(--primary);display:block;margin-bottom:5px;">Select Your Class / Stream</label>
+        <select id="survey-class-select" class="modal-input"></select>
+        <label style="font-size:0.76rem;font-weight:700;color:var(--muted);display:block;margin-bottom:5px;">Your Nickname (Optional)</label>
+        <input type="text" id="survey-name-input" class="modal-input" placeholder="e.g., Aarav, Diya, or leave blank" />
+      </div>
+      <button type="button" id="save-survey-btn" class="btn-primary" style="margin-top:4px;">Launch My Learning Path 🚀</button>
+    </div>
+  </div>
+
   <!-- MODAL: RIVER CHAPTER ACTION -->
   <div id="chapter-modal" class="modal-overlay hidden">
     <div class="modal-box">
@@ -597,7 +672,7 @@
       <select id="add-book-class" class="modal-input"></select>
       <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Book & Subject Name</label>
       <input type="text" id="add-book-name" class="modal-input" placeholder="e.g., Science — Lakhmir Singh" />
-      <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Chapters (optional — leave blank to auto-fill chapters)</label>
+      <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Chapters (optional — leave blank to auto-fill)</label>
       <textarea id="add-book-chapters" class="modal-input" rows="3" placeholder="Chapter 1, Chapter 2, Chapter 3..."></textarea>
       <button type="button" id="submit-add-book-btn" class="btn-primary" style="margin-top:2px;">Add Book to Learning River ✨</button>
     </div>
@@ -622,13 +697,13 @@
   <div id="profile-modal" class="modal-overlay hidden">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3>🌍 Live Global Leaderboard</h3>
+        <h3>🌍 Profile & Global Leaderboard</h3>
         <button id="close-modal-btn" class="icon-btn" style="width:32px;height:32px;">✕</button>
       </div>
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:14px;">
         <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Your Public Name</label>
         <input type="text" id="profile-name-input" class="modal-input" placeholder="Enter your name" />
-        <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Your Class / Stream (for Class Battle)</label>
+        <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Your Class / Stream (Change Anytime)</label>
         <select id="profile-class-select" class="modal-input"></select>
         <button id="save-profile-btn" class="btn-primary" style="margin-top:2px;padding:11px;">Save & Sync Profile 🌍</button>
       </div>
@@ -649,7 +724,77 @@
     const getYouTubeSearchUrl = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
-    /* SOUND FX & VOICE */
+    /* CANVAS PARTICLE & SHOCKWAVE BLAST ENGINE */
+    const fxCanvas = $('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [], shockwaves = [];
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    function spawnBlast(x, y, colors = ['#00f5d4', '#8b5cf6', '#fbbf24', '#ff4d00'], count = 34) {
+      shockwaves.push({ x, y, r: 8, maxR: 135, alpha: 0.9, color: colors[0] });
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const speed = 2.5 + Math.random() * 7.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 3 + Math.random() * 4.5,
+          alpha: 1,
+          decay: 0.018 + Math.random() * 0.016,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    function spawnVictoryFireworks() {
+      const w = window.innerWidth, h = window.innerHeight;
+      spawnBlast(w * 0.25, h * 0.32, ['#00f5d4', '#38bdf8', '#ffffff'], 42);
+      setTimeout(() => spawnBlast(w * 0.75, h * 0.28, ['#fbbf24', '#ff4d00', '#f59e0b'], 45), 180);
+      setTimeout(() => spawnBlast(w * 0.5, h * 0.22, ['#8b5cf6', '#00f5d4', '#10b981'], 55), 360);
+    }
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const s = shockwaves[i];
+        s.r += 6.5; s.alpha -= 0.04;
+        if (s.alpha <= 0) { shockwaves.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.beginPath();
+        fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        fxCtx.strokeStyle = s.color;
+        fxCtx.globalAlpha = s.alpha;
+        fxCtx.lineWidth = 3;
+        fxCtx.stroke();
+        fxCtx.restore();
+      }
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.vx *= 0.97;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+        fxCtx.save();
+        fxCtx.globalAlpha = p.alpha;
+        fxCtx.fillStyle = p.color;
+        fxCtx.shadowBlur = 10;
+        fxCtx.shadowColor = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+      requestAnimationFrame(animateFx);
+    }
+    animateFx();
+
+    /* SYNTHESIZED ARCADE BLAST, WHOOSH & VOICE ENGINE */
     class SoundFX {
       constructor() { this.enabled = true; this.ctx = null; }
       init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); }
@@ -663,10 +808,39 @@
         o.connect(g); g.connect(this.ctx.destination);
         o.start(this.ctx.currentTime + del); o.stop(this.ctx.currentTime + del + d);
       }
+      whoosh() {
+        if (!this.enabled) return;
+        this.init();
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(220, this.ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(640, this.ctx.currentTime + 0.14);
+        g.gain.setValueAtTime(0.08, this.ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.15);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(); o.stop(this.ctx.currentTime + 0.16);
+      }
+      blast() {
+        if (!this.enabled) return;
+        this.init();
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(160, this.ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(38, this.ctx.currentTime + 0.24);
+        g.gain.setValueAtTime(0.22, this.ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.25);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(); o.stop(this.ctx.currentTime + 0.26);
+      }
       tick() { this.tone(880,'sine',0.05,0.05); }
-      correct() { this.tone(523.25,'triangle',0.12,0.2,0); this.tone(659.25,'triangle',0.12,0.2,0.08); this.tone(783.99,'triangle',0.22,0.25,0.16); }
-      wrong() { this.tone(200,'sawtooth',0.18,0.18,0); this.tone(145,'sawtooth',0.28,0.2,0.14); }
-      win() { [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone(f,'triangle',0.25,0.2,i*0.1)); }
+      correct(streak = 1) {
+        const boost = Math.min(streak * 35, 180);
+        this.tone(523.25 + boost,'triangle',0.12,0.2,0);
+        this.tone(659.25 + boost,'triangle',0.12,0.2,0.07);
+        this.tone(783.99 + boost,'triangle',0.22,0.25,0.14);
+      }
+      wrong() { this.blast(); this.tone(190,'sawtooth',0.18,0.18,0); this.tone(135,'sawtooth',0.28,0.2,0.12); }
+      win() { this.blast(); [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone(f,'triangle',0.26,0.22,i*0.09)); }
     }
     const sfx = new SoundFX();
 
@@ -714,7 +888,7 @@
     }
     function getProfile() {
       const vid = getVisitorId(), num = parseInt(vid.slice(2,6), 36) % 9000 + 1000;
-      const def = { visitorId:vid, name:`Visitor #${num}`, isDefaultName:true, targetClass:'Class 10', xp:0, games:0, streak:0, dayStreak:1, lastActiveDate:'', dailyXp:0, dailyXpDate:todayStr(), unlockedThemes:['cyan'], equippedTheme:'cyan', unlockedTitles:['rookie'], equippedTitle:'rookie', notifyEnabled:false, lastNotifiedDate:'' };
+      const def = { visitorId:vid, name:`Visitor #${num}`, isDefaultName:true, targetClass:'Class 10', surveyCompleted:false, xp:0, games:0, streak:0, dayStreak:1, lastActiveDate:'', dailyXp:0, dailyXpDate:todayStr(), unlockedThemes:['cyan'], equippedTheme:'cyan', unlockedTitles:['rookie'], equippedTitle:'rookie', notifyEnabled:false, lastNotifiedDate:'' };
       try { return { ...def, ...(JSON.parse(localStorage.getItem(PROFILE_KEY)) || {}) }; } catch { return def; }
     }
     function saveProfile(p, addedXp = 0) {
@@ -746,7 +920,7 @@
       $('widget-streak').textContent = `🔥 ${p.dayStreak} Day Streak`;
       $('daily-xp-fill').style.width = `${Math.min(100, Math.round((dXp/500)*100))}%`;
       $('daily-xp-label').textContent = `${dXp} / 500 Daily XP Goal`;
-      $('widget-class-pill').textContent = p.isDefaultName ? `✏️ Set Name (${p.targetClass})` : `🎓 ${p.name} • ${p.targetClass}`;
+      $('widget-class-pill').textContent = p.isDefaultName ? `✏️ ${p.targetClass} (Change)` : `🎓 ${p.name} • ${p.targetClass} ✏️`;
 
       $('widget-cheer').textContent = dXp >= 500
         ? `⚡ Unstoppable, ${p.name}! You crushed today's 500 XP goal!`
@@ -765,6 +939,12 @@
       renderShop(p);
       updateMistakeVaultUI();
     }
+
+    $('mascot-orb').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      sfx.blast();
+      spawnBlast(r.left + r.width / 2, r.top + r.height / 2, ['#ff4d00', '#fbbf24', '#00f5d4'], 36);
+    });
 
     async function triggerSingleDailyPing(welcome = false) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
@@ -787,7 +967,7 @@
       else showError('Notification permission was declined. You can enable it anytime in browser settings.');
     });
 
-    /* CATALOG, CUSTOM SCHOOL BOOKS & LEARNING RIVER */
+    /* CATALOG, CUSTOM SCHOOL BOOKS & INLINE LEARNING RIVER */
     function mergeExtraBooks(extraBooks) {
       if (!Array.isArray(extraBooks) || !window.STUDYSNAP_CATALOG) return;
       let changed = false;
@@ -799,19 +979,21 @@
           changed = true;
         }
       });
-      if (changed && !$('river-screen').classList.contains('hidden')) populateRiverBooks();
+      if (changed && state.engine === 'river') populateRiverBooks();
     }
 
     function populateClassDropdowns() {
       const classes = Object.keys(window.STUDYSNAP_CATALOG || {});
-      ['class-select', 'river-class-select', 'profile-class-select', 'add-book-class'].forEach(id => {
+      ['class-select', 'river-class-select', 'profile-class-select', 'add-book-class', 'survey-class-select'].forEach(id => {
         const sel = $(id); sel.innerHTML = '';
         classes.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); });
       });
       const p = getProfile();
-      $('class-select').value = p.targetClass;
-      $('river-class-select').value = p.targetClass;
-      $('add-book-class').value = p.targetClass;
+      const validClass = classes.includes(p.targetClass) ? p.targetClass : (classes[0] || 'Class 10');
+      $('class-select').value = validClass;
+      $('river-class-select').value = validClass;
+      $('add-book-class').value = validClass;
+      $('survey-class-select').value = validClass;
       populateRiverBooks();
     }
 
@@ -849,8 +1031,11 @@
         const w = document.createElement('div');
         w.className = `river-node-wrap ${pat[idx % pat.length]}`;
         w.innerHTML = `<button type="button" class="river-node-btn ${isDone?'done':isCur?'current':''}">${isDone?'★':isCur?'⚡':idx+1}</button><div class="river-label">${idx+1}. ${escapeHtml(ch)}</div>`;
-        w.querySelector('button').addEventListener('click', () => {
-          sfx.tick(); selectedRiverChapter = { cls, book, ch };
+        w.querySelector('button').addEventListener('click', (e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          sfx.whoosh();
+          spawnBlast(r.left + r.width / 2, r.top + r.height / 2, ['#00f5d4', '#38bdf8'], 18);
+          selectedRiverChapter = { cls, book, ch };
           $('chap-modal-title').textContent = ch; $('chap-modal-sub').textContent = `${cls} • ${book}`;
           $('chapter-modal').classList.remove('hidden');
         });
@@ -897,9 +1082,31 @@
           $('add-book-name').value = ''; $('add-book-chapters').value = '';
           $('add-book-modal').classList.add('hidden');
           sfx.win();
+          spawnVictoryFireworks();
         }
       } catch {}
       btn.disabled = false; btn.textContent = 'Add Book to Learning River ✨';
+    });
+
+    /* ONE-TIME WELCOME SURVEY */
+    $('save-survey-btn').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const p = getProfile();
+      const chosenClass = $('survey-class-select').value;
+      const chosenName = $('survey-name-input').value.trim();
+      p.targetClass = chosenClass;
+      p.surveyCompleted = true;
+      if (chosenName && !isBadSearch(chosenName)) {
+        p.name = chosenName.slice(0, 28);
+        p.isDefaultName = false;
+      }
+      saveProfile(p);
+      $('class-select').value = chosenClass;
+      $('river-class-select').value = chosenClass;
+      populateRiverBooks();
+      $('welcome-survey-modal').classList.add('hidden');
+      sfx.blast();
+      spawnBlast(r.left + r.width / 2, r.top + r.height / 2, ['#00f5d4', '#8b5cf6', '#fbbf24'], 45);
     });
 
     /* LEADERBOARD, CLASS BATTLE & TOURNAMENTS */
@@ -961,7 +1168,7 @@
 
     document.querySelectorAll('[data-tourney]').forEach(btn => btn.addEventListener('click', () => {
       const deck = window.STUDYSNAP_INSTANT_DECKS[btn.dataset.tourney]; if (!deck) return;
-      sfx.init(); state.activeTournament = deck; state.activeRiverNode = null; state.isMistakeVaultRound = false; state.ghostTimes = null;
+      sfx.whoosh(); state.activeTournament = deck; state.activeRiverNode = null; state.isMistakeVaultRound = false; state.ghostTimes = null;
       startQuiz(deck);
     }));
     $('tourney-board-select').addEventListener('change', (e) => loadTournamentStandings(e.target.value));
@@ -974,10 +1181,14 @@
           const unl = prof[unlockedKey].includes(item.id), eq = prof[equippedKey] === item.id, ok = !item.rewardOnly && prof.xp >= item.cost;
           const d = document.createElement('div'); d.className = `shop-item ${eq?'equipped':''}`;
           d.innerHTML = `<div><div style="font-weight:700;font-size:0.83rem;display:flex;align-items:center;gap:6px;">${item.primary?`<span style="width:12px;height:12px;border-radius:50%;background:${item.primary};display:inline-block;"></span>`:''}<span>${item.name||item.label}</span></div><div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">${unl?'Unlocked':item.rewardOnly?'Win a Tournament':`${item.cost} XP`}</div></div><button type="button" class="shop-btn ${eq?'equipped-btn':''}" ${!unl&&!ok?'disabled':''}>${eq?'✓ Equipped':unl?'Equip':item.rewardOnly?'🔒 Reward':`Unlock (${item.cost})`}</button>`;
-          d.querySelector('button').addEventListener('click', () => {
+          d.querySelector('button').addEventListener('click', (e) => {
             const p = getProfile();
-            if (p[unlockedKey].includes(item.id)) p[equippedKey] = item.id;
-            else if (!item.rewardOnly && p.xp >= item.cost) { p.xp -= item.cost; p[unlockedKey].push(item.id); p[equippedKey] = item.id; sfx.win(); }
+            if (p[unlockedKey].includes(item.id)) { p[equippedKey] = item.id; sfx.whoosh(); }
+            else if (!item.rewardOnly && p.xp >= item.cost) {
+              const r = e.currentTarget.getBoundingClientRect();
+              p.xp -= item.cost; p[unlockedKey].push(item.id); p[equippedKey] = item.id;
+              sfx.win(); spawnBlast(r.left + r.width/2, r.top + r.height/2, ['#fbbf24', '#00f5d4', '#8b5cf6'], 36);
+            }
             saveProfile(p);
           });
           g.appendChild(d);
@@ -995,7 +1206,7 @@
     $('open-mistakes-btn').addEventListener('click', () => {
       const m = getMistakes();
       if (!m.length) { showError('Your Mistake Vault is clear! Missed quiz questions will appear here for revision.'); return; }
-      sfx.init(); state.isMistakeVaultRound = true; state.activeTournament = null; state.activeRiverNode = null; state.ghostTimes = null;
+      sfx.whoosh(); state.isMistakeVaultRound = true; state.activeTournament = null; state.activeRiverNode = null; state.ghostTimes = null;
       startQuiz({ title:'🧠 Mistake Vault Revision', questions:m.slice(0,5) });
     });
 
@@ -1010,7 +1221,7 @@
         entries.forEach(q => {
           const b = document.createElement('button'); b.className = 'history-item';
           b.innerHTML = `<span>⚡ ${escapeHtml(q.title)}</span><span style="color:var(--primary);font-size:0.74rem;">Play</span>`;
-          b.addEventListener('click', () => { closeSidebar(); sfx.init(); state.isMistakeVaultRound = false; state.activeTournament = null; startQuiz(q); });
+          b.addEventListener('click', () => { closeSidebar(); sfx.whoosh(); state.isMistakeVaultRound = false; state.activeTournament = null; startQuiz(q); });
           box.appendChild(b);
         });
       } catch {}
@@ -1029,7 +1240,7 @@
 
     function switchScreen(name) {
       clearInterval(state.timerInterval); stopSpeaking();
-      ['home','river','notes','snap','tournament','quiz','result','flashcard'].forEach(s => $(`${s}-screen`).classList.toggle('hidden', s !== name));
+      ['home','notes','snap','tournament','quiz','result','flashcard'].forEach(s => $(`${s}-screen`).classList.toggle('hidden', s !== name));
       $('back-home-btn').classList.toggle('hidden', name === 'home');
       $('open-sidebar-btn').classList.toggle('hidden', name !== 'home');
       $('top-ad-slot').classList.toggle('hidden', name !== 'home');
@@ -1040,6 +1251,13 @@
     function setEngine(eng) {
       state.engine = eng;
       document.querySelectorAll('.engine-tab').forEach(t => t.classList.toggle('active', t.dataset.engine === eng));
+      const isRiver = eng === 'river';
+      $('prompt-composer-body').classList.toggle('hidden', isRiver);
+      $('inline-river-panel').classList.toggle('hidden', !isRiver);
+      if (isRiver) {
+        renderLearningRiver();
+        return;
+      }
       const sb = $('start-btn'); sb.classList.remove('notes-mode-btn','snap-mode-btn');
       if (eng === 'notes') sb.classList.add('notes-mode-btn');
       if (eng === 'snap') sb.classList.add('snap-mode-btn');
@@ -1048,39 +1266,40 @@
       $('start-btn-label').textContent = eng === 'snap' ? 'Ask Snap AI' : eng === 'notes' ? 'Make Notes' : 'Snap Quiz';
       $('main-prompt-input').placeholder = eng === 'snap' ? 'Ask Snap AI any homework doubt, or tap + to snap a photo...' : eng === 'notes' ? 'Type any chapter name or attach chapter photos to generate Smart Notes...' : 'Type any NCERT chapter, college topic, or tap + to snap a textbook photo...';
     }
-    document.querySelectorAll('.engine-tab').forEach(t => t.addEventListener('click', () => { sfx.tick(); setEngine(t.dataset.engine); }));
+    document.querySelectorAll('.engine-tab').forEach(t => t.addEventListener('click', () => { sfx.whoosh(); setEngine(t.dataset.engine); }));
 
-    const openSidebar = () => { $('history-sidebar').classList.add('open'); $('sidebar-backdrop').classList.remove('hidden'); };
+    const openSidebar = () => { sfx.whoosh(); $('history-sidebar').classList.add('open'); $('sidebar-backdrop').classList.remove('hidden'); };
     const closeSidebar = () => { $('history-sidebar').classList.remove('open'); $('sidebar-backdrop').classList.add('hidden'); };
     $('open-sidebar-btn').addEventListener('click', openSidebar);
     $('close-sidebar-btn').addEventListener('click', closeSidebar);
     $('sidebar-backdrop').addEventListener('click', closeSidebar);
-    $('back-home-btn').addEventListener('click', () => { sfx.tick(); switchScreen('home'); });
-    $('play-again-btn').addEventListener('click', () => { sfx.tick(); switchScreen('home'); });
-    $('header-brand').addEventListener('click', () => switchScreen('home'));
+    $('back-home-btn').addEventListener('click', () => { sfx.whoosh(); switchScreen('home'); });
+    $('play-again-btn').addEventListener('click', () => { sfx.whoosh(); switchScreen('home'); });
+    $('header-brand').addEventListener('click', () => { sfx.whoosh(); switchScreen('home'); });
 
-    $('tile-river-btn').addEventListener('click', () => { sfx.tick(); renderLearningRiver(); switchScreen('river'); });
-    $('sidebar-river-btn').addEventListener('click', () => { closeSidebar(); renderLearningRiver(); switchScreen('river'); });
-    $('tile-tourney-btn').addEventListener('click', () => { sfx.tick(); loadTournamentStandings($('tourney-board-select').value); switchScreen('tournament'); });
+    $('sidebar-river-btn').addEventListener('click', () => { closeSidebar(); switchScreen('home'); setEngine('river'); });
+    $('tile-tourney-btn').addEventListener('click', () => { sfx.whoosh(); loadTournamentStandings($('tourney-board-select').value); switchScreen('tournament'); });
     $('sidebar-tourney-btn').addEventListener('click', () => { closeSidebar(); loadTournamentStandings($('tourney-board-select').value); switchScreen('tournament'); });
-    $('sidebar-snap-btn').addEventListener('click', () => { closeSidebar(); setEngine('snap'); switchScreen('home'); });
-    $('sidebar-notes-btn').addEventListener('click', () => { closeSidebar(); setEngine('notes'); switchScreen('home'); });
-    $('open-shop-btn').addEventListener('click', () => $('shop-modal').classList.remove('hidden'));
+    $('sidebar-snap-btn').addEventListener('click', () => { closeSidebar(); switchScreen('home'); setEngine('snap'); });
+    $('sidebar-notes-btn').addEventListener('click', () => { closeSidebar(); switchScreen('home'); setEngine('notes'); });
+    $('open-shop-btn').addEventListener('click', () => { sfx.whoosh(); $('shop-modal').classList.remove('hidden'); });
     $('sidebar-shop-btn').addEventListener('click', () => { closeSidebar(); $('shop-modal').classList.remove('hidden'); });
     $('close-shop-btn').addEventListener('click', () => $('shop-modal').classList.add('hidden'));
 
-    const openLb = () => { $('profile-modal').classList.remove('hidden'); syncWithGlobalLeaderboard(); };
+    const openLb = () => { sfx.whoosh(); $('profile-modal').classList.remove('hidden'); syncWithGlobalLeaderboard(); };
     $('profile-btn').addEventListener('click', openLb);
     $('tile-lb-btn').addEventListener('click', openLb);
     $('widget-class-pill').addEventListener('click', openLb);
     $('sidebar-lb-btn').addEventListener('click', () => { closeSidebar(); openLb(); });
     $('close-modal-btn').addEventListener('click', () => $('profile-modal').classList.add('hidden'));
     $('refresh-lb-btn').addEventListener('click', () => { sfx.tick(); syncWithGlobalLeaderboard(); });
-    $('save-profile-btn').addEventListener('click', () => {
+    $('save-profile-btn').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
       const p = getProfile(), n = $('profile-name-input').value.trim();
-      if (n) { p.name = n; p.isDefaultName = false; }
+      if (n && !isBadSearch(n)) { p.name = n; p.isDefaultName = false; }
       p.targetClass = $('profile-class-select').value;
-      saveProfile(p); $('river-class-select').value = p.targetClass; populateRiverBooks(); sfx.tick();
+      saveProfile(p); $('river-class-select').value = p.targetClass; populateRiverBooks();
+      sfx.blast(); spawnBlast(r.left + r.width/2, r.top + r.height/2, ['#00f5d4', '#8b5cf6'], 26);
     });
     $('sound-toggle').addEventListener('click', () => { sfx.enabled = !sfx.enabled; if (!sfx.enabled) stopSpeaking(); $('sound-toggle').textContent = sfx.enabled ? '🔊' : '🔇'; });
 
@@ -1136,7 +1355,7 @@
 
     $('start-btn').addEventListener('click', launchPrimaryAction);
     async function launchPrimaryAction() {
-      sfx.init(); $('error-msg').classList.add('hidden');
+      sfx.whoosh(); $('error-msg').classList.add('hidden');
       const content = $('main-prompt-input').value.trim(), cls = $('class-select').value;
       if (state.inputMode !== 'photo' && !content) { showError('Type a chapter, speak a topic, or attach a textbook photo first!'); return; }
       if (isBadSearch(content)) { showError("🛡️ Let's keep StudySnap safe and focused on learning! Try a school subject or chapter."); return; }
@@ -1198,7 +1417,7 @@
       const fill = (id, arr) => { const el = $(id); el.innerHTML = ''; (arr||[]).forEach(x => { const li = document.createElement('li'); li.textContent = x; el.appendChild(li); }); };
       fill('notes-points-list', n.keyPoints); fill('notes-formulas-list', n.formulas); fill('notes-cram-list', n.examCram);
     }
-    $('toggle-cram-btn').addEventListener('click', () => { sfx.tick(); $('notes-cram-box').classList.toggle('hidden'); });
+    $('toggle-cram-btn').addEventListener('click', () => { sfx.whoosh(); $('notes-cram-box').classList.toggle('hidden'); });
     $('notes-speak-btn').addEventListener('click', () => { if (state.currentNotes) speakText(`${state.currentNotes.title}. ${state.currentNotes.overview}. ${(state.currentNotes.keyPoints||[]).join('. ')}`, $('notes-speak-btn')); });
     $('notes-to-quiz-btn').addEventListener('click', () => { if (!state.currentNotes) return; clearPhoto(); state.inputMode='topic'; renderAttachBar(); setEngine('quiz'); $('main-prompt-input').value = state.currentNotes.title; launchPrimaryAction(); });
 
@@ -1234,7 +1453,7 @@
     $('snap-followup-btn').addEventListener('click', () => { const i = $('snap-followup-input'), t = i.value.trim(); if (!t) return; i.value = ''; runSnapAI(t, null, null, null, state.vivaActive?'viva_grade':'standard'); });
     $('snap-followup-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('snap-followup-btn').click(); });
 
-    /* QUIZ GAMEPLAY, SURVIVAL, STOP TIMER & GHOST */
+    /* QUIZ GAMEPLAY, FLAMES, BLASTS, SURVIVAL & GHOST */
     function startQuiz(obj) {
       state.quiz = obj;
       state.isSurvivalMode = $('format-select').value === 'survival' && obj.questions.length >= 10 && !state.isMistakeVaultRound && !state.ghostTimes && !state.activeTournament;
@@ -1256,6 +1475,7 @@
       $('pause-notice').classList.add('hidden');
       $('q-counter').textContent = `Q ${state.currentIndex+1} / ${tot}`;
       $('streak-display').textContent = `🔥 ${state.streak}x`;
+      $('streak-display').classList.toggle('on-fire', state.streak >= 2);
       $('score-display').textContent = `${state.score} PTS`;
       $('question-text').textContent = q.q;
 
@@ -1312,21 +1532,31 @@
       btns.forEach(b => b.disabled = true);
       const ok = idx === q.answerIndex, isBoss = state.isSurvivalMode && state.currentIndex === state.quiz.questions.length - 1;
 
+      const targetBtn = (idx >= 0 && btns[idx]) ? btns[idx] : btns[q.answerIndex];
+      const rect = targetBtn ? targetBtn.getBoundingClientRect() : { left: window.innerWidth/2, top: window.innerHeight/2, width: 0, height: 0 };
+      const bx = rect.left + rect.width / 2, by = rect.top + rect.height / 2;
+
       if (ok) {
-        sfx.correct(); btns[idx].classList.add('correct');
         state.correctCount++; state.streak++; state.bestStreak = Math.max(state.bestStreak, state.streak);
+        sfx.blast(); sfx.correct(state.streak);
+        spawnBlast(bx, by, ['#00f5d4', '#10b981', '#fbbf24', '#ff4d00'], 34 + state.streak * 10);
+        btns[idx].classList.add('correct');
         const speed = state.wasPausedThisQuestion ? 0 : Math.round(state.timeLeft * 5);
         state.score += Math.round((100 + speed) * (1 + (state.streak - 1) * 0.25) * (isBoss ? 2 : 1));
         if (state.isMistakeVaultRound) removeMistakeFromVault(q.q);
       } else {
         sfx.wrong(); state.streak = 0;
+        const qs = $('quiz-screen'); qs.classList.remove('shake-hit'); void qs.offsetWidth; qs.classList.add('shake-hit');
+        spawnBlast(bx, by, ['#ef4444', '#ff4d00', '#f59e0b'], 24);
         if (idx >= 0 && btns[idx]) btns[idx].classList.add('wrong');
         if (btns[q.answerIndex]) btns[q.answerIndex].classList.add('correct');
         addMistakeToVault(q);
         if (state.isSurvivalMode) { state.lives -= 1; updateHeartsUI(); }
       }
 
-      $('streak-display').textContent = `🔥 ${state.streak}x`; $('score-display').textContent = `${state.score} PTS`;
+      $('streak-display').textContent = `🔥 ${state.streak}x`;
+      $('streak-display').classList.toggle('on-fire', state.streak >= 2);
+      $('score-display').textContent = `${state.score} PTS`;
       $('explanation-text').innerHTML = `<strong>${ok?'✅ Spot on!':idx===-1?'⏰ Time up!':'❌ Saved to Mistake Vault!'}</strong> ${escapeHtml(q.explanation)}`;
       $('concept-video-link').href = getYouTubeSearchUrl(q.videoQuery || `${state.quiz.title} ${q.q}`);
       $('explanation-box').classList.remove('hidden');
@@ -1349,11 +1579,11 @@
       if (sfx.enabled) speakText(state.currentDeepExplanation, $('speak-deep-btn'));
     });
     $('speak-deep-btn').addEventListener('click', () => speakText(state.currentDeepExplanation, $('speak-deep-btn')));
-    $('next-btn').addEventListener('click', () => { const out = state.isSurvivalMode && state.lives <= 0; state.currentIndex++; if (!out && state.currentIndex < state.quiz.questions.length) renderQuestion(); else showResults(); });
+    $('next-btn').addEventListener('click', () => { sfx.whoosh(); const out = state.isSurvivalMode && state.lives <= 0; state.currentIndex++; if (!out && state.currentIndex < state.quiz.questions.length) renderQuestion(); else showResults(); });
 
     /* RESULTS, RIVER PROGRESS, TOURNAMENT REWARDS & GHOST */
     async function showResults() {
-      sfx.win(); switchScreen('result');
+      sfx.win(); spawnVictoryFireworks(); switchScreen('result');
       const tot = state.quiz.questions.length, avg = (state.totalResponseTime / Math.max(1, state.questionTimes.length)).toFixed(1);
       let bonusXp = 0, bonusNote = 'TOTAL ARCADE POINTS';
 
@@ -1404,22 +1634,22 @@
       try { await navigator.clipboard.writeText(msg); $('share-btn').textContent = '✅ GHOST CHALLENGE COPIED!'; setTimeout(() => $('share-btn').textContent = '👻 CHALLENGE FRIEND (SAME QUIZ + GHOST)', 3000); }
       catch { prompt('Copy challenge:', msg); }
     });
-    $('solo-ghost-btn').addEventListener('click', () => { sfx.init(); state.ghostTimes = [...state.questionTimes]; state.ghostTargetScore = state.score; state.ghostChallengerName = 'Your Ghost'; startQuiz(state.quiz); });
+    $('solo-ghost-btn').addEventListener('click', () => { sfx.whoosh(); state.ghostTimes = [...state.questionTimes]; state.ghostTargetScore = state.score; state.ghostChallengerName = 'Your Ghost'; startQuiz(state.quiz); });
 
     /* FLASHCARDS */
-    $('open-flashcards-btn').addEventListener('click', () => { state.fcIndex = 0; switchScreen('flashcard'); renderFlashcard(); });
+    $('open-flashcards-btn').addEventListener('click', () => { sfx.whoosh(); state.fcIndex = 0; switchScreen('flashcard'); renderFlashcard(); });
     function renderFlashcard() {
       stopSpeaking(); const c = state.quiz.questions[state.fcIndex];
       $('fc-counter').textContent = `Card ${state.fcIndex+1} / ${state.quiz.questions.length}`;
       $('flashcard-inner').classList.remove('flipped');
       $('fc-front-text').textContent = c.q; $('fc-back-ans').textContent = `✓ ${c.options[c.answerIndex]}`; $('fc-back-exp').textContent = c.explanation;
     }
-    $('flashcard-stage').addEventListener('click', () => { sfx.tick(); $('flashcard-inner').classList.toggle('flipped'); });
-    $('fc-prev-btn').addEventListener('click', () => { state.fcIndex = (state.fcIndex - 1 + state.quiz.questions.length) % state.quiz.questions.length; renderFlashcard(); });
-    $('fc-next-btn').addEventListener('click', () => { state.fcIndex = (state.fcIndex + 1) % state.quiz.questions.length; renderFlashcard(); });
+    $('flashcard-stage').addEventListener('click', () => { sfx.whoosh(); $('flashcard-inner').classList.toggle('flipped'); });
+    $('fc-prev-btn').addEventListener('click', () => { sfx.tick(); state.fcIndex = (state.fcIndex - 1 + state.quiz.questions.length) % state.quiz.questions.length; renderFlashcard(); });
+    $('fc-next-btn').addEventListener('click', () => { sfx.tick(); state.fcIndex = (state.fcIndex + 1) % state.quiz.questions.length; renderFlashcard(); });
     $('fc-speak-btn').addEventListener('click', () => { const c = state.quiz.questions[state.fcIndex]; speakText($('flashcard-inner').classList.contains('flipped') ? `Answer: ${c.options[c.answerIndex]}. ${c.explanation}` : `Question: ${c.q}`, $('fc-speak-btn')); });
 
-    /* BOOTSTRAP, PWA & DAILY PING */
+    /* BOOTSTRAP, ONE-TIME SURVEY & PWA */
     let deferredInstall = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; $('install-pwa-btn').classList.remove('hidden'); });
     $('install-pwa-btn').addEventListener('click', async () => { if (!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('install-pwa-btn').classList.add('hidden'); });
@@ -1428,7 +1658,11 @@
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
       populateClassDropdowns(); refreshProfileUI(); renderSidebarHistory(); syncWithGlobalLeaderboard();
       const p = getProfile();
-      if (p.notifyEnabled && p.dailyXpDate !== todayStr()) triggerSingleDailyPing(false);
+      if (!p.surveyCompleted) {
+        $('welcome-survey-modal').classList.remove('hidden');
+      } else if (p.notifyEnabled && p.dailyXpDate !== todayStr()) {
+        triggerSingleDailyPing(false);
+      }
 
       const race = new URLSearchParams(window.location.search).get('race');
       if (race) {
@@ -1440,7 +1674,7 @@
         }
       }
     });
-    $('accept-ghost-btn').addEventListener('click', () => { if (!state.pendingChallengeQuiz) return; sfx.init(); state.isMistakeVaultRound = false; state.activeTournament = null; startQuiz(state.pendingChallengeQuiz); });
+    $('accept-ghost-btn').addEventListener('click', () => { if (!state.pendingChallengeQuiz) return; sfx.whoosh(); state.isMistakeVaultRound = false; state.activeTournament = null; startQuiz(state.pendingChallengeQuiz); });
   </script>
 </body>
 </html>
