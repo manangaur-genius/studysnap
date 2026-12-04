@@ -1,5 +1,14 @@
 const BLOCKED_REGEX = /\b(porn|xxx|nude|naked|sex|hentai|nsfw|fuck|shit|bitch|asshole|bastard|dick|pussy|boobs|kill myself|suicide|bomb making|make a bomb|terrorist|cocaine|heroin|meth|weed|drugs|murder|rape|abuse)\b/i;
 
+// Five active free-tier Gemini models; each has its own RPM/RPD quota pool
+const GEMINI_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-4-hydrogen"
+];
+
 function isBadQuery(text) {
   return BLOCKED_REGEX.test(String(text || ""));
 }
@@ -49,6 +58,69 @@ async function bumpDailyUsage(kv) {
   await kvPutJson(kv, "daily_usage", { date: today, count });
 }
 
+function parseJsonSafe(rawText) {
+  const cleaned = String(rawText || "")
+    .trim()
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/```\s*$/i, "")
+    .trim();
+  return JSON.parse(cleaned);
+}
+
+async function callGeminiSmart(apiKey, sysText, parts, kv) {
+  let lastStatus = 502;
+  let lastDetail = "";
+
+  for (const model of GEMINI_MODELS) {
+    try {
+      const res = await fetch(
+        `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sysText }] },
+            contents: [{ parts }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        }
+      );
+
+      if (res.ok) {
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (raw) {
+          const parsed = parseJsonSafe(raw);
+          await bumpDailyUsage(kv);
+          return { ok: true, data: parsed, model };
+        }
+        lastStatus = 500;
+        lastDetail = "Empty model output";
+        continue;
+      }
+
+      lastStatus = res.status;
+      try {
+        const errObj = await res.json();
+        lastDetail = errObj?.error?.message || res.statusText;
+      } catch {
+        lastDetail = res.statusText;
+      }
+
+      // Stop immediately only on invalid API key (400/403); rotate on 404/429/500/502/503
+      if (res.status === 401 || res.status === 403) {
+        return { ok: false, status: res.status, detail: lastDetail };
+      }
+    } catch (err) {
+      lastStatus = 502;
+      lastDetail = err.message || "Network error";
+    }
+  }
+
+  return { ok: false, status: lastStatus, detail: lastDetail };
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
 
@@ -87,7 +159,7 @@ export async function onRequest(context) {
       if (action === "sync_player" && body.visitorId) {
         const cleanId = String(body.visitorId).slice(0, 40);
         const cleanName = String(body.name || "Visitor").trim().slice(0, 28) || "Visitor";
-        const cleanClass = String(body.targetClass || "Class 10").trim().slice(0, 24);
+        const cleanClass = String(body.targetClass || "Class 8").trim().slice(0, 24);
         const cleanTitle = String(body.title || "🎓 Rookie Scholar").slice(0, 32);
         const cleanXp = Math.max(0, Number(body.xp) || 0);
         const cleanGames = Math.max(0, Number(body.games) || 0);
@@ -163,7 +235,7 @@ export async function onRequest(context) {
       return jsonResponse({ board: board.slice(0, 25) });
     }
 
-    // 3. SAFETY SHIELD (BLOCKS BAD SEARCHES)
+    // 3. SAFETY SHIELD
     const combinedInput = `${body.content || ""} ${body.question || ""} ${body.bookName || ""}`;
     if (isBadQuery(combinedInput)) {
       return jsonResponse(
@@ -175,7 +247,7 @@ export async function onRequest(context) {
       );
     }
 
-    // 4. CREATOR IDENTITY CHECK (MANAN GAUR)
+    // 4. CREATOR IDENTITY CHECK
     if (action === "ask_snap" && isCreatorQuery(body.question)) {
       return jsonResponse({
         answer: "I am Snap AI, part of StudySnap, created by Manan Gaur! Manan built StudySnap to help students from Class 1 to College learn faster through Learning Rivers, Smart Notes, Quizzes, Tournaments, and Voice Tutoring.",
@@ -187,12 +259,12 @@ export async function onRequest(context) {
 
     const apiKey = env.GEMINI_API_KEY;
     if (!apiKey) {
-      return jsonResponse({ error: "StudySnap is refreshing right now. Try any chapter from the Learning River!" }, 503);
+      return jsonResponse({ error: "Missing GEMINI_API_KEY in Cloudflare Pages environment variables." }, 503);
     }
 
     // 5. ADD CUSTOM SCHOOL BOOK TO RIVER
     if (action === "add_custom_book") {
-      const cls = String(body.studentClass || "Class 10").slice(0, 30);
+      const cls = String(body.studentClass || "Class 8").slice(0, 30);
       const bookName = String(body.bookName || "").trim().slice(0, 65);
       const manualChapters = String(body.chaptersText || "")
         .split(/[\n,]+/)
@@ -206,25 +278,14 @@ export async function onRequest(context) {
 
       let chapters = manualChapters;
       if (chapters.length === 0) {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: `Return ONLY valid JSON: { "chapters": ["Chapter 1 Name", "Chapter 2 Name", ...] } with 8 to 14 real chapter names.` }] },
-              contents: [{ parts: [{ text: `List the real textbook chapter titles for ${cls}, book "${bookName}".` }] }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          }
+        const out = await callGeminiSmart(
+          apiKey,
+          `Return ONLY valid JSON: { "chapters": ["Chapter 1 Name", "Chapter 2 Name", ...] } with 8 to 14 real chapter names.`,
+          [{ text: `List the real textbook chapter titles for ${cls}, book "${bookName}".` }],
+          kv
         );
-        if (res.ok) {
-          await bumpDailyUsage(kv);
-          const d = await res.json();
-          const parsed = JSON.parse(d?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
-          if (Array.isArray(parsed.chapters) && parsed.chapters.length > 0) {
-            chapters = parsed.chapters.slice(0, 18);
-          }
+        if (out.ok && Array.isArray(out.data?.chapters) && out.data.chapters.length > 0) {
+          chapters = out.data.chapters.slice(0, 18);
         }
       }
 
@@ -243,10 +304,10 @@ export async function onRequest(context) {
       return jsonResponse({ added: newEntry });
     }
 
-    // 6. SMART NOTES GENERATOR (TOPIC OR PHOTO)
+    // 6. SMART NOTES GENERATOR
     if (action === "notes") {
       const { content, studentClass, imageBase64, imageMimeType } = body;
-      const cls = studentClass || "Class 10";
+      const cls = studentClass || "Class 8";
 
       if (!imageBase64 && kv && content) {
         const cachedNote = await kvGetJson(kv, makeLibKey("notes", cls, content), null);
@@ -256,12 +317,12 @@ export async function onRequest(context) {
       const parts = [];
       if (imageBase64) {
         parts.push({
-          text: `You are an expert teacher for ${cls}. Read the chapter page or diagram in this image and create clear, high-scoring revision notes.${content ? ` Focus on: "${content.slice(0, 400)}"` : ""}`
+          text: `You are an expert NCERT/CBSE teacher for ${cls}. Read the chapter page or diagram in this image and create clear, high-scoring revision notes.${content ? ` Focus on: "${content.slice(0, 400)}"` : ""}`
         });
         parts.push({ inlineData: { mimeType: imageMimeType || "image/jpeg", data: imageBase64 } });
       } else {
         parts.push({
-          text: `You are an expert teacher for ${cls}. Create crisp, exam-ready revision notes for the topic/chapter: "${String(content || "").slice(0, 2000)}".`
+          text: `You are an expert NCERT/CBSE teacher for ${cls}. Create crisp, exam-ready revision notes for the topic/chapter: "${String(content || "").slice(0, 2000)}".`
         });
       }
 
@@ -276,33 +337,19 @@ export async function onRequest(context) {
 }
 Plain readable text only (no markdown ** or #).`;
 
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: sys }] },
-            contents: [{ parts }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        }
-      );
-
-      if (!res.ok) return jsonResponse({ error: "Notes Studio is busy for a moment. Try again shortly!" }, 502);
-
-      await bumpDailyUsage(kv);
-      const data = await res.json();
-      const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
-
-      if (!imageBase64 && kv && content && parsed.overview) {
-        await kvPutJson(kv, makeLibKey("notes", cls, content), parsed);
+      const out = await callGeminiSmart(apiKey, sys, parts, kv);
+      if (!out.ok) {
+        return jsonResponse({ error: `Notes Studio hit a limit (HTTP ${out.status}). Wait 15 seconds and retry.` }, 502);
       }
 
-      return jsonResponse(parsed);
+      if (!imageBase64 && kv && content && out.data?.overview) {
+        await kvPutJson(kv, makeLibKey("notes", cls, content), out.data);
+      }
+
+      return jsonResponse(out.data);
     }
 
-    // 7. ASK SNAP AI (OPEN TUTOR, MEMORY TRICK, FORMULA, VIVA)
+    // 7. ASK SNAP AI
     if (action === "ask_snap") {
       const { question, studentClass, imageBase64, imageMimeType, history, snapType } = body;
       const cls = studentClass || "School/College";
@@ -310,7 +357,7 @@ Plain readable text only (no markdown ** or #).`;
 
       let contextText = "";
       if (Array.isArray(history) && history.length > 0) {
-        contextText = "Recent conversation:\n" + history.slice(-3).map((h) => `Student: ${h.q}\nSnap: ${h.a}`).join("\n\n") + "\n\n";
+        contextText = "Recent conversation:\n" + history.slice(-2).map((h) => `Student: ${String(h.q).slice(0, 250)}\nSnap: ${String(h.a).slice(0, 350)}`).join("\n\n") + "\n\n";
       }
 
       let directive = `Answer clearly, step-by-step, at a ${cls} level.`;
@@ -324,7 +371,7 @@ Plain readable text only (no markdown ** or #).`;
 IMPORTANT IDENTITY RULE: Your creator is Manan Gaur. If anyone asks who created you, who made you, or who built StudySnap, proudly say you were created by Manan Gaur.
 Safety rule: Stay strictly educational and politely decline inappropriate requests.
 ${directive}
-Student input: "${(question || "Solve and explain this photo.").slice(0, 4000)}"`
+Student input: "${(question || "Solve and explain this photo.").slice(0, 3000)}"`
       });
 
       if (imageBase64) {
@@ -339,25 +386,17 @@ Student input: "${(question || "Solve and explain this photo.").slice(0, 4000)}"
   "suggestedQuizTopic": "Short 3-5 word topic title"
 }`;
 
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: sys }] },
-            contents: [{ parts }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        }
-      );
+      const out = await callGeminiSmart(apiKey, sys, parts, kv);
+      if (!out.ok) {
+        const hint = out.status === 429
+          ? "Rate limit reached across free models (HTTP 429). Wait ~20 seconds and try again."
+          : out.status === 403
+          ? "API key rejected (HTTP 403). Double-check GEMINI_API_KEY in Cloudflare Settings."
+          : `Snap AI busy (HTTP ${out.status}). Try again in a moment.`;
+        return jsonResponse({ error: hint }, 502);
+      }
 
-      if (!res.ok) return jsonResponse({ error: "Snap is taking a quick breather. Try again in a few seconds!" }, 502);
-
-      await bumpDailyUsage(kv);
-      const data = await res.json();
-      const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
-      return jsonResponse(parsed);
+      return jsonResponse(out.data);
     }
 
     // 8. IN-QUIZ DEEP TUTOR EXPLANATION
@@ -371,31 +410,24 @@ Student picked: "${userAnswer || "No answer"}"
 Correct answer: "${correctAnswer}"
 Explain in 3 short, friendly sentences why "${correctAnswer}" is right using a simple real-world example.`;
 
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: `Return ONLY valid JSON: { "explanation": "Plain text without markdown asterisks." }` }] },
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        }
+      const out = await callGeminiSmart(
+        apiKey,
+        `Return ONLY valid JSON: { "explanation": "Plain text without markdown asterisks." }`,
+        [{ text: prompt }],
+        kv
       );
 
-      if (!res.ok) return jsonResponse({ error: "Snap Tutor is busy right now." }, 502);
+      if (!out.ok) {
+        return jsonResponse({ error: `Snap Tutor busy (HTTP ${out.status}).` }, 502);
+      }
 
-      await bumpDailyUsage(kv);
-      const data = await res.json();
-      const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
-      return jsonResponse({ explanation: parsed.explanation || "Review the core concept and keep going!" });
+      return jsonResponse({ explanation: out.data?.explanation || "Review the core concept and keep going!" });
     }
 
-    // 9. QUIZ GENERATOR (5-Q SPRINT OR 10-Q SURVIVAL + KV CACHE)
+    // 9. QUIZ GENERATOR
     const { mode, content, difficulty, studentClass, imageBase64, imageMimeType, count } = body;
     const qCount = count === 10 ? 10 : 5;
-    const cls = studentClass || "Class 10";
+    const cls = studentClass || "Class 8";
     const diffLevel = difficulty || "Medium";
 
     if (mode === "topic" && qCount === 5 && !imageBase64 && kv && content) {
@@ -437,33 +469,18 @@ Explain in 3 short, friendly sentences why "${correctAnswer}" is right using a s
 }
 Rules: Exactly ${qCount} questions, 4 options each, answerIndex 0-3, no markdown asterisks.`;
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: sys }] },
-          contents: [{ parts }],
-          generationConfig: { responseMimeType: "application/json" }
-        })
-      }
-    );
-
-    if (!res.ok) return jsonResponse({ error: "Quiz builder is taking a brief pause." }, 502);
-
-    await bumpDailyUsage(kv);
-    const data = await res.json();
-    const quizData = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
-    if (!Array.isArray(quizData.questions) || quizData.questions.length === 0) throw new Error("Invalid format");
-
-    if (mode === "topic" && qCount === 5 && !imageBase64 && kv && content) {
-      await kvPutJson(kv, makeLibKey("quiz", cls, content), quizData);
+    const out = await callGeminiSmart(apiKey, sys, parts, kv);
+    if (!out.ok || !Array.isArray(out.data?.questions) || out.data.questions.length === 0) {
+      return jsonResponse({ error: `Quiz builder busy (HTTP ${out.status || 502}).` }, 502);
     }
 
-    return jsonResponse(quizData);
+    if (mode === "topic" && qCount === 5 && !imageBase64 && kv && content) {
+      await kvPutJson(kv, makeLibKey("quiz", cls, content), out.data);
+    }
+
+    return jsonResponse(out.data);
   } catch (error) {
     console.error("Handler error:", error);
-    return jsonResponse({ error: "Something hiccupped — launching a practice round for you!" }, 500);
+    return jsonResponse({ error: "Something hiccupped — try again in a second!" }, 500);
   }
 }
