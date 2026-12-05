@@ -1,181 +1,319 @@
 import catalogModule from "../../catalog.js";
 
-const STUDYSNAP_CATALOG = catalogModule?.STUDYSNAP_CATALOG || {};
+const API_BASE = ["https:", "", "generativelanguage.googleapis.com", "v1beta", "models"].join("/");
 
-function flattenCatalog(extraBooks = []) {
-  const list = [];
-  for (const [cls, booksObj] of Object.entries(STUDYSNAP_CATALOG)) {
-    for (const [book, chapters] of Object.entries(booksObj || {})) {
-      for (const ch of chapters || []) {
-        list.push({ cls, book, ch });
-      }
-    }
-  }
-  for (const entry of extraBooks) {
-    if (entry && entry.cls && entry.book && Array.isArray(entry.chapters)) {
-      for (const ch of entry.chapters) {
-        list.push({ cls: entry.cls, book: entry.book, ch });
-      }
-    }
-  }
-  return list;
-}
+const FAST_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-3.6-flash",
+  "gemini-3.8-flash",
+  "gemini-4-hydrogen"
+];
 
-function makeKey(type, cls, content) {
+// 1. TOP PRIORITY: Pin your school's exact upcoming exam chapters here (cached first!)
+const PRIORITY_SCHOOL_CHAPTERS = [
+  // Example: { cls: "Class 8", book: "Science — Curiosity / Jigyasa (New NCERT)", ch: "Light: Mirrors and Lenses" },
+  // Example: { cls: "Class 8", book: "Maths — Ganita Prakash Part 1 (New NCERT)", ch: "A Square and A Cube" }
+];
+
+// 2. CLASS PRIORITY ORDER: Your class & New NCERT books build first, then all other classes
+const PRIORITY_CLASSES = [
+  "Class 8",
+  "Class 9",
+  "Class 10",
+  "Class 7",
+  "Class 6",
+  "Class 11",
+  "Class 12",
+  "Class 5",
+  "Class 4",
+  "Class 3",
+  "Class 2",
+  "Class 1",
+  "Class XI & XII Combined",
+  "College / Competitive"
+];
+
+function makeLibKey(type, cls, content) {
   return `${type}_${cls || "any"}_${content || ""}`.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 110);
 }
 
-async function generateChapterBundle(apiKey, item) {
-  const prompt = `Create BOTH a 5-question multiple-choice quiz AND concise revision notes for ${item.cls}, subject/book "${item.book}", chapter "${item.ch}".`;
-  const sys = `Return ONLY valid JSON:
-{
-  "quiz": {
-    "title": "${item.cls}: ${item.ch}".slice(0, 42),
-    "questions": [
-      { "q": "Punchy question (max 140 chars)", "options": ["Option A", "Option B", "Option C", "Option D"], "answerIndex": 0, "explanation": "Crisp 1-2 sentence explanation.", "videoQuery": "Short YouTube search query" }
-    ]
-  },
-  "notes": {
-    "title": "${item.ch}",
-    "overview": "2-3 sentence summary of the chapter.",
-    "keyPoints": ["Key concept 1", "Key concept 2", "Key concept 3", "Key concept 4", "Key concept 5"],
-    "formulas": ["Key formula, law, date, or rule 1", "Key formula or rule 2", "Key formula or rule 3"],
-    "examCram": ["Likely Exam Q1 -> Short answer", "Likely Exam Q2 -> Short answer", "Likely Exam Q3 -> Short answer"],
-    "videoQuery": "Short YouTube search query"
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Content-Type": "application/json"
+    }
+  });
+}
+
+async function kvGetJson(kv, key, fallback) {
+  if (!kv) return fallback;
+  try {
+    const val = await kv.get(key, "json");
+    return val !== null ? val : fallback;
+  } catch {
+    return fallback;
   }
 }
-Plain readable text only (no markdown asterisks). Exactly 5 questions, 4 options each.`;
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-    {
+async function kvPutJson(kv, key, value) {
+  if (!kv) return;
+  try {
+    await kv.put(key, JSON.stringify(value));
+  } catch {}
+}
+
+function parseJsonSafe(rawText) {
+  const text = String(rawText || "").trim();
+  const stripped = text.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
+  try {
+    return JSON.parse(stripped);
+  } catch {}
+  const start = stripped.indexOf("{");
+  const end = stripped.lastIndexOf("}");
+  if (start !== -1 && end > start) {
+    const slice = stripped.slice(start, end + 1);
+    try {
+      return JSON.parse(slice);
+    } catch {
+      return JSON.parse(slice.replace(/[\u0000-\u0019]+/g, " "));
+    }
+  }
+  throw new Error("Invalid JSON from model");
+}
+
+async function sendToModel(apiKey, model, sysText, userText, useLowThinking = true) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 16000);
+  const generationConfig = { responseMimeType: "application/json" };
+  if (useLowThinking) {
+    generationConfig.thinkingConfig = { thinkingLevel: "low" };
+  }
+  try {
+    const res = await fetch(`${API_BASE}/${model}:generateContent?key=${apiKey}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sys }] },
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json" }
+        systemInstruction: { parts: [{ text: sysText }] },
+        contents: [{ parts: [{ text: userText }] }],
+        generationConfig
       })
-    }
-  );
+    });
+    clearTimeout(timer);
+    return res;
+  } catch (err) {
+    clearTimeout(timer);
+    throw err;
+  }
+}
 
-  if (!res.ok) return null;
-  const data = await res.json();
-  const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  return raw ? JSON.parse(raw) : null;
+async function generateChapterBundle(apiKey, cls, book, ch) {
+  const sys = `Return ONLY valid JSON with BOTH "notes" and "quiz" for this single chapter:
+{
+  "notes": {
+    "title": "Short chapter title (max 45 chars)",
+    "overview": "Clear 2-3 sentence introduction to the chapter.",
+    "keyPoints": ["Key concept 1", "Key concept 2", "Key concept 3", "Key concept 4", "Key concept 5"],
+    "formulas": ["Important formula, law, date, or rule 1", "Important formula/rule 2", "Important formula/rule 3"],
+    "examCram": ["Likely Exam Q1 -> Crisp 1-line answer", "Likely Exam Q2 -> Crisp 1-line answer", "Likely Exam Q3 -> Crisp 1-line answer", "Likely Exam Q4 -> Crisp 1-line answer", "Likely Exam Q5 -> Crisp 1-line answer"],
+    "videoQuery": "Short YouTube search query for an animated concept video"
+  },
+  "quiz": {
+    "title": "Short catchy quiz title (max 42 chars)",
+    "questions": [
+      {
+        "q": "Punchy question (max 140 chars)",
+        "options": ["Option A", "Option B", "Option C", "Option D"],
+        "answerIndex": 0,
+        "explanation": "Crisp 1-2 sentence explanation.",
+        "videoQuery": "Short YouTube search query for a 3-min concept video"
+      }
+    ]
+  }
+}
+Rules: Exactly 5 quiz questions, 4 options each, answerIndex 0-3, plain readable text only (no markdown ** or #).`;
+
+  const userText = `You are an expert NCERT/CBSE teacher for ${cls}.
+Textbook: "${book}"
+Chapter: "${ch}"
+Generate complete exam-ready revision notes (with 2-minute exam cram Q&As) AND a 5-question Medium-difficulty quiz aligned tightly to this exact textbook chapter.`;
+
+  let lastErr = "No model succeeded";
+  for (const model of FAST_MODELS) {
+    try {
+      let res = await sendToModel(apiKey, model, sys, userText, true);
+      if (res.status === 400) {
+        let msg = "";
+        try { msg = (await res.clone().json())?.error?.message || ""; } catch {}
+        if (/thinking/i.test(msg)) {
+          res = await sendToModel(apiKey, model, sys, userText, false);
+        }
+      }
+      if (res.ok) {
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!raw) continue;
+        const parsed = parseJsonSafe(raw);
+        if (parsed?.notes?.overview && Array.isArray(parsed?.quiz?.questions) && parsed.quiz.questions.length >= 4) {
+          return { ok: true, bundle: parsed, model };
+        }
+      } else {
+        lastErr = `${model}: HTTP ${res.status}`;
+        if (res.status === 401 || res.status === 403) break;
+      }
+    } catch (e) {
+      lastErr = `${model}: ${e.message}`;
+    }
+  }
+  return { ok: false, error: lastErr };
+}
+
+function buildPriorityQueue(staticCatalog, customBooks) {
+  const queue = [];
+  const seen = new Set();
+
+  const pushItem = (cls, book, ch, tier) => {
+    const riverContent = `${ch} (${book})`;
+    const id = makeLibKey("bundle", cls, riverContent);
+    if (seen.has(id)) return;
+    seen.add(id);
+    queue.push({ id, cls, book, ch, riverContent, tier });
+  };
+
+  // Tier 1: Manually pinned school chapters
+  for (const item of PRIORITY_SCHOOL_CHAPTERS) {
+    if (item?.cls && item?.book && item?.ch) pushItem(item.cls, item.book, item.ch, "pinned_school");
+  }
+
+  // Tier 2: Custom school books added inside the app ("+ Add School Book")
+  for (const b of customBooks || []) {
+    if (!b?.cls || !b?.book || !Array.isArray(b.chapters)) continue;
+    for (const ch of b.chapters) pushItem(b.cls, b.book, ch, "custom_school_book");
+  }
+
+  // Tier 3: Full catalog ordered by PRIORITY_CLASSES, with New NCERT books first in each class
+  const allClasses = [
+    ...PRIORITY_CLASSES,
+    ...Object.keys(staticCatalog).filter((c) => !PRIORITY_CLASSES.includes(c))
+  ];
+
+  for (const cls of allClasses) {
+    const booksObj = staticCatalog[cls];
+    if (!booksObj) continue;
+    const bookNames = Object.keys(booksObj).sort((a, b) => {
+      const aNew = /new ncert/i.test(a) ? 0 : 1;
+      const bNew = /new ncert/i.test(b) ? 0 : 1;
+      return aNew - bNew;
+    });
+    for (const book of bookNames) {
+      const chapters = booksObj[book] || [];
+      for (const ch of chapters) pushItem(cls, book, ch, cls);
+    }
+  }
+
+  return queue;
 }
 
 export async function onRequest(context) {
-  const { env } = context;
-  const apiKey = env.GEMINI_API_KEY;
-  const kv = env.STUDYSNAP_KV;
+  const { request, env } = context;
+  const url = new URL(request.url);
+  const kv = env.STUDYSNAP_KV || null;
+  const apiKey = env.GEMINI_API_KEY || "";
 
-  if (!apiKey || !kv) {
-    return new Response("Skipped: GEMINI_API_KEY or STUDYSNAP_KV binding missing.", { status: 200 });
+  if (!kv) {
+    return jsonResponse({ ok: false, error: "STUDYSNAP_KV binding is missing." }, 500);
   }
 
-  try {
-    const today = new Date().toISOString().slice(0, 10);
-    const usage = (await kv.get("daily_usage", "json")) || { date: today, count: 0 };
-    let currentCount = usage.date === today ? usage.count : 0;
+  const staticCatalog = catalogModule?.STUDYSNAP_CATALOG || {};
+  const customBooks = await kvGetJson(kv, "custom_books_catalog", []);
+  const queue = buildPriorityQueue(staticCatalog, customBooks);
+  const doneMap = await kvGetJson(kv, "auto_expand_done_map_v1", {});
 
-    // Reserve daily API quota headroom for live students
-    const DAILY_CEILING = 1350;
-    if (currentCount >= DAILY_CEILING) {
-      return new Response("Daily quota already utilized; waiting for reset.", { status: 200 });
-    }
-
-    const customBooks = (await kv.get("custom_books_catalog", "json")) || [];
-    const discoveredBooks = (await kv.get("discovered_catalog", "json")) || [];
-    const allChapters = flattenCatalog([...customBooks, ...discoveredBooks]);
-    const state = (await kv.get("expand_cursor_state", "json")) || { cursor: 0 };
-
-    if (allChapters.length === 0) {
-      return new Response("Catalog empty; check catalog.js export.", { status: 200 });
-    }
-
-    const startTime = Date.now();
-    let idx = state.cursor % allChapters.length;
-    let totalExpanded = 0;
-
-    // Sweep up to 12 uncached chapters per run (2 waves of 6) to respect free KV daily write limits
-    while (totalExpanded < 12 && Date.now() - startTime < 20000 && currentCount < DAILY_CEILING) {
-      const wave = [];
-      let scanned = 0;
-
-      while (wave.length < 6 && scanned < allChapters.length) {
-        const item = allChapters[idx];
-        const riverKey = makeKey("quiz", item.cls, `${item.ch} (${item.book})`);
-        const exists = await kv.get(riverKey);
-        if (!exists) {
-          wave.push(item);
-        }
-        idx = (idx + 1) % allChapters.length;
-        scanned++;
-      }
-
-      // Book Discovery Mode: once every chapter in catalog.js is built, discover & add missing books
-      if (wave.length === 0) {
-        const discoverRes = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              systemInstruction: {
-                parts: [{ text: `Return ONLY valid JSON: { "cls": "Class 1 to Class 12 or College / Competitive", "book": "Missing NCERT, Reference, or College Textbook Name", "chapters": ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6"] }` }]
-              },
-              contents: [{
-                parts: [{ text: "Suggest 1 important school reference book or NCERT/College textbook (such as RD Sharma Maths, Lakhmir Singh Science, Urdu, Knowledge Traditions, Engineering, or Medical) and 6 key chapters." }]
-              }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          }
-        );
-
-        if (discoverRes.ok) {
-          currentCount++;
-          const dData = await discoverRes.json();
-          const newBook = JSON.parse(dData?.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
-          if (newBook.cls && newBook.book && Array.isArray(newBook.chapters)) {
-            for (const ch of newBook.chapters.slice(0, 6)) {
-              wave.push({ cls: newBook.cls, book: newBook.book, ch });
-            }
-            discoveredBooks.push(newBook);
-            await kv.put("discovered_catalog", JSON.stringify(discoveredBooks.slice(-80)));
-          }
-        }
-        if (wave.length === 0) break;
-      }
-
-      await Promise.allSettled(
-        wave.map(async (item) => {
-          const parsed = await generateChapterBundle(apiKey, item);
-          if (!parsed) return;
-
-          if (parsed.quiz && Array.isArray(parsed.quiz.questions) && parsed.quiz.questions.length > 0) {
-            await kv.put(makeKey("quiz", item.cls, `${item.ch} (${item.book})`), JSON.stringify(parsed.quiz));
-            await kv.put(makeKey("quiz", item.cls, item.ch), JSON.stringify(parsed.quiz));
-          }
-          if (parsed.notes && parsed.notes.overview) {
-            await kv.put(makeKey("notes", item.cls, `${item.ch} (${item.book})`), JSON.stringify(parsed.notes));
-            await kv.put(makeKey("notes", item.cls, item.ch), JSON.stringify(parsed.notes));
-          }
-          totalExpanded++;
-          currentCount++;
-        })
-      );
-    }
-
-    await kv.put("expand_cursor_state", JSON.stringify({ cursor: idx }));
-    await kv.put("daily_usage", JSON.stringify({ date: today, count: currentCount }));
-
-    return new Response(
-      `Auto-expanded ${totalExpanded} chapters (${idx}/${allChapters.length} catalog position).`,
-      { status: 200 }
-    );
-  } catch (err) {
-    console.error("Auto-expand error:", err);
-    return new Response("Auto-expand run completed.", { status: 200 });
+  // Read-only status dashboard: /api/auto-expand?status=1
+  if (url.searchParams.get("status") === "1") {
+    const doneCount = queue.filter((q) => doneMap[q.id]).length;
+    const nextPending = queue.filter((q) => !doneMap[q.id]).slice(0, 5).map((q) => `${q.cls} | ${q.book} | ${q.ch}`);
+    const lastMeta = await kvGetJson(kv, "auto_expand_status_v1", null);
+    return jsonResponse({
+      ok: true,
+      cachedChapters: doneCount,
+      totalCatalogChapters: queue.length,
+      percentComplete: queue.length ? `${Math.round((doneCount / queue.length) * 100)}%` : "0%",
+      nextUp: nextPending,
+      lastRun: lastMeta
+    });
   }
+
+  // Protect the write trigger with a key (override anytime via CRON_SECRET in Cloudflare Settings)
+  const expectedKey = env.CRON_SECRET || "studysnap-expand";
+  const providedKey = url.searchParams.get("key") || request.headers.get("x-cron-key") || "";
+  if (providedKey !== expectedKey) {
+    return jsonResponse({ ok: false, error: "Unauthorized. Pass ?key=... (or ?status=1 to view progress)." }, 401);
+  }
+
+  if (!apiKey) {
+    return jsonResponse({ ok: false, error: "GEMINI_API_KEY is missing in Cloudflare Settings." }, 503);
+  }
+
+  // Keep batch at 1-3 chapters per run so subrequests & KV daily write limits stay safely in free tier
+  const batchSize = Math.min(3, Math.max(1, Number(url.searchParams.get("batch")) || 2));
+  const pending = queue.filter((item) => !doneMap[item.id]).slice(0, batchSize);
+
+  if (pending.length === 0) {
+    return jsonResponse({
+      ok: true,
+      message: "All chapters in catalog + custom school books are already cached in STUDYSNAP_KV!",
+      totalCached: queue.length
+    });
+  }
+
+  const processed = [];
+  const errors = [];
+
+  for (const item of pending) {
+    const result = await generateChapterBundle(apiKey, item.cls, item.book, item.ch);
+    if (!result.ok) {
+      errors.push({ chapter: item.ch, error: result.error });
+      continue;
+    }
+
+    const { notes, quiz } = result.bundle;
+
+    // Save BOTH exact River keys and short manual-search keys so every entry point hits KV (0 API calls)
+    await kvPutJson(kv, makeLibKey("notes", item.cls, item.riverContent), notes);
+    await kvPutJson(kv, makeLibKey("notes", item.cls, item.ch), notes);
+    await kvPutJson(kv, makeLibKey("quiz", item.cls, item.riverContent), quiz);
+    await kvPutJson(kv, makeLibKey("quiz", item.cls, item.ch), quiz);
+
+    doneMap[item.id] = Date.now();
+    processed.push({
+      cls: item.cls,
+      book: item.book,
+      chapter: item.ch,
+      model: result.model
+    });
+  }
+
+  const totalDone = queue.filter((q) => doneMap[q.id]).length;
+  const statusSummary = {
+    lastRunAt: new Date().toISOString(),
+    processedNow: processed.length,
+    cachedChapters: totalDone,
+    totalCatalogChapters: queue.length,
+    lastProcessed: processed
+  };
+
+  if (processed.length > 0) {
+    await kvPutJson(kv, "auto_expand_done_map_v1", doneMap);
+    await kvPutJson(kv, "auto_expand_status_v1", statusSummary);
+  }
+
+  return jsonResponse({
+    ok: processed.length > 0,
+    ...statusSummary,
+    errors
+  });
 }
