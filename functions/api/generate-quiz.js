@@ -2,14 +2,13 @@ const BLOCKED_REGEX = /\b(porn|xxx|nude|naked|sex|hentai|nsfw|fuck|shit|bitch|as
 
 const API_BASE = ["https:", "", "generativelanguage.googleapis.com", "v1beta", "models"].join("/");
 
-const FALLBACK_MODELS = [
+// Fastest low-latency models first; heavier models only as failover
+const FAST_MODELS = [
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
-  "gemini-3.8-flash",
   "gemini-3.6-flash",
-  "gemini-4-hydrogen",
-  "gemini-2.5-flash-lite",
-  "gemini-2.5-flash"
+  "gemini-3.8-flash",
+  "gemini-4-hydrogen"
 ];
 
 function isBadQuery(text) {
@@ -80,88 +79,59 @@ function parseJsonSafe(rawText) {
     try {
       return JSON.parse(slice);
     } catch {
-      const cleaned = slice.replace(/[\u0000-\u0019]+/g, " ");
-      return JSON.parse(cleaned);
+      return JSON.parse(slice.replace(/[\u0000-\u0019]+/g, " "));
     }
   }
   throw new Error("Model output did not contain valid JSON");
 }
 
-async function getWorkingModels(apiKey, kv, forceRefresh = false) {
-  const cacheKey = "discovered_gemini_models_v3";
-  if (!forceRefresh && kv) {
-    const cached = await kvGetJson(kv, cacheKey, null);
-    if (cached && Array.isArray(cached.models) && cached.models.length > 0 && Date.now() - (cached.ts || 0) < 6 * 3600 * 1000) {
-      return { models: cached.models, discoveryError: null };
-    }
+async function sendToModel(apiKey, model, sysText, parts, useLowThinking = true) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 14000);
+  const generationConfig = { responseMimeType: "application/json" };
+  if (useLowThinking) {
+    generationConfig.thinkingConfig = { thinkingLevel: "low" };
   }
 
   try {
-    const res = await fetch(`${API_BASE}?key=${apiKey}`);
-    if (!res.ok) {
-      let msg = res.statusText;
-      try {
-        const err = await res.json();
-        msg = err?.error?.message || msg;
-      } catch {}
-      return { models: FALLBACK_MODELS, discoveryError: `HTTP ${res.status}: ${msg}` };
-    }
-
-    const data = await res.json();
-    const rawModels = Array.isArray(data?.models) ? data.models : [];
-    const usable = rawModels
-      .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
-      .map((m) => String(m.name || "").replace(/^models\//, ""))
-      .filter((id) =>
-        /^gemini-/i.test(id) &&
-        /(flash|hydrogen)/i.test(id) &&
-        !/embedding|tts|image|audio|live|veo|robotics|computer-use|thinking-exp|001$/i.test(id)
-      );
-
-    usable.sort((a, b) => {
-      const aLite = /lite/i.test(a) ? 0 : 1;
-      const bLite = /lite/i.test(b) ? 0 : 1;
-      const aVer = parseFloat((a.match(/gemini-(\d+(?:\.\d+)?)/i) || [0, "0"])[1]);
-      const bVer = parseFloat((b.match(/gemini-(\d+(?:\.\d+)?)/i) || [0, "0"])[1]);
-      if (bVer !== aVer) return bVer - aVer;
-      if (aLite !== bLite) return aLite - bLite;
-      return a.length - b.length;
+    const res = await fetch(`${API_BASE}/${model}:generateContent?key=${apiKey}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysText }] },
+        contents: [{ parts }],
+        generationConfig
+      })
     });
-
-    const combined = [...new Set([...usable, ...FALLBACK_MODELS])].slice(0, 8);
-    if (kv && usable.length > 0) {
-      await kvPutJson(kv, cacheKey, { ts: Date.now(), models: combined });
-    }
-    return { models: combined, discoveryError: null };
+    clearTimeout(timer);
+    return res;
   } catch (err) {
-    return { models: FALLBACK_MODELS, discoveryError: err.message || "Network error during discovery" };
+    clearTimeout(timer);
+    throw err;
   }
 }
 
 async function callGeminiSmart(apiKey, sysText, parts, kv) {
-  const { models, discoveryError } = await getWorkingModels(apiKey, kv, false);
   let lastStatus = 502;
-  let lastDetail = discoveryError || "No reachable Gemini model";
+  let lastDetail = "No reachable Gemini model";
   const tried = [];
 
-  for (const model of models) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 14000);
+  for (const model of FAST_MODELS) {
     try {
-      const res = await fetch(
-        `${API_BASE}/${model}:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: controller.signal,
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: sysText }] },
-            contents: [{ parts }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
+      let res = await sendToModel(apiKey, model, sysText, parts, true);
+
+      // If a model rejects thinkingConfig with HTTP 400, retry it once without thinkingConfig
+      if (res.status === 400) {
+        let checkMsg = "";
+        try {
+          const e = await res.clone().json();
+          checkMsg = e?.error?.message || "";
+        } catch {}
+        if (/thinking/i.test(checkMsg)) {
+          res = await sendToModel(apiKey, model, sysText, parts, false);
         }
-      );
-      clearTimeout(timer);
+      }
 
       if (res.ok) {
         const data = await res.json();
@@ -197,7 +167,6 @@ async function callGeminiSmart(apiKey, sysText, parts, kv) {
         return { ok: false, status: res.status, detail: errMsg, tried };
       }
     } catch (err) {
-      clearTimeout(timer);
       lastStatus = 504;
       lastDetail = err.name === "AbortError" ? `${model} timed out` : (err.message || "Fetch error");
       tried.push(`${model}:err`);
@@ -237,9 +206,9 @@ export async function onRequest(context) {
       const apiKey = env.GEMINI_API_KEY || "";
       const kv = env.STUDYSNAP_KV || null;
       if (!apiKey) {
-        return jsonResponse({ ok: false, hasApiKey: false, hasKv: !!kv, error: "GEMINI_API_KEY is missing in Cloudflare Pages Settings." }, 200);
+        return jsonResponse({ ok: false, hasApiKey: false, hasKv: !!kv, error: "GEMINI_API_KEY is missing." }, 200);
       }
-      const { models, discoveryError } = await getWorkingModels(apiKey, kv, true);
+      const t0 = Date.now();
       const ping = await callGeminiSmart(
         apiKey,
         'Return ONLY valid JSON: { "status": "alive" }',
@@ -248,18 +217,16 @@ export async function onRequest(context) {
       );
       return jsonResponse({
         ok: ping.ok,
+        latencyMs: Date.now() - t0,
         hasApiKey: true,
-        keyPrefix: apiKey.slice(0, 6) + "...",
         hasKv: !!kv,
-        discoveredModels: models,
-        discoveryError,
         workingModel: ping.model || null,
         errorStatus: ping.ok ? null : ping.status,
         errorDetail: ping.ok ? null : ping.detail,
         tried: ping.tried || []
       });
     }
-    return jsonResponse({ status: "StudySnap API ready. Add ?debug=1 to run diagnostics." }, 200);
+    return jsonResponse({ status: "StudySnap API ready. Add ?debug=1 to test speed." }, 200);
   }
 
   if (request.method !== "POST") {
@@ -273,9 +240,7 @@ export async function onRequest(context) {
 
     // 1. GLOBAL LEADERBOARD, CLASS BATTLE & EXTRA BOOKS
     if (action === "get_leaderboard" || action === "sync_player") {
-      if (!kv) {
-        return jsonResponse({ players: [], classScores: {}, extraBooks: [] });
-      }
+      if (!kv) return jsonResponse({ players: [], classScores: {}, extraBooks: [] });
 
       let players = await kvGetJson(kv, "global_players", []);
       let classScores = await kvGetJson(kv, "class_scores", {});
@@ -293,23 +258,9 @@ export async function onRequest(context) {
         const addedXp = Math.max(0, Number(body.addedXp) || 0);
 
         const idx = players.findIndex((p) => p.id === cleanId);
-        const rec = {
-          id: cleanId,
-          name: cleanName,
-          targetClass: cleanClass,
-          title: cleanTitle,
-          xp: cleanXp,
-          games: cleanGames,
-          lastSeen: Date.now()
-        };
-
+        const rec = { id: cleanId, name: cleanName, targetClass: cleanClass, title: cleanTitle, xp: cleanXp, games: cleanGames, lastSeen: Date.now() };
         if (idx >= 0) {
-          players[idx] = {
-            ...players[idx],
-            ...rec,
-            xp: Math.max(players[idx].xp || 0, cleanXp),
-            games: Math.max(players[idx].games || 0, cleanGames)
-          };
+          players[idx] = { ...players[idx], ...rec, xp: Math.max(players[idx].xp || 0, cleanXp), games: Math.max(players[idx].games || 0, cleanGames) };
         } else {
           players.push(rec);
         }
@@ -326,12 +277,7 @@ export async function onRequest(context) {
         players.sort((a, b) => (b.xp - a.xp) || (b.lastSeen - a.lastSeen));
       }
 
-      return jsonResponse({
-        players: players.slice(0, 60),
-        totalVisitors: players.length,
-        classScores,
-        extraBooks
-      });
+      return jsonResponse({ players: players.slice(0, 60), totalVisitors: players.length, classScores, extraBooks });
     }
 
     // 2. LIVE TOURNAMENTS LEADERBOARD
@@ -365,13 +311,7 @@ export async function onRequest(context) {
     // 3. SAFETY SHIELD
     const combinedInput = `${body.content || ""} ${body.question || ""} ${body.bookName || ""}`;
     if (isBadQuery(combinedInput)) {
-      return jsonResponse(
-        {
-          blocked: true,
-          error: "🛡️ Let's keep StudySnap safe and focused on learning! Please enter a school topic, book chapter, or study question."
-        },
-        400
-      );
+      return jsonResponse({ blocked: true, error: "🛡️ Let's keep StudySnap safe and focused on learning! Please enter a school topic, book chapter, or study question." }, 400);
     }
 
     // 4. CREATOR IDENTITY CHECK
@@ -393,15 +333,8 @@ export async function onRequest(context) {
     if (action === "add_custom_book") {
       const cls = String(body.studentClass || "Class 8").slice(0, 30);
       const bookName = String(body.bookName || "").trim().slice(0, 65);
-      const manualChapters = String(body.chaptersText || "")
-        .split(/[\n,]+/)
-        .map((s) => s.trim())
-        .filter((s) => s.length > 1)
-        .slice(0, 20);
-
-      if (!bookName) {
-        return jsonResponse({ error: "Please enter a book name." }, 400);
-      }
+      const manualChapters = String(body.chaptersText || "").split(/[\n,]+/).map((s) => s.trim()).filter((s) => s.length > 1).slice(0, 20);
+      if (!bookName) return jsonResponse({ error: "Please enter a book name." }, 400);
 
       let chapters = manualChapters;
       if (chapters.length === 0) {
@@ -415,7 +348,6 @@ export async function onRequest(context) {
           chapters = out.data.chapters.slice(0, 18);
         }
       }
-
       if (chapters.length === 0) {
         chapters = ["Unit 1: Introduction", "Unit 2: Core Concepts", "Unit 3: Applications", "Unit 4: Practice & Review"];
       }
@@ -427,7 +359,6 @@ export async function onRequest(context) {
         filtered.push(newEntry);
         await kvPutJson(kv, "custom_books_catalog", filtered.slice(-100));
       }
-
       return jsonResponse({ added: newEntry });
     }
 
@@ -443,20 +374,16 @@ export async function onRequest(context) {
 
       const parts = [];
       if (imageBase64) {
-        parts.push({
-          text: `You are an expert NCERT/CBSE teacher for ${cls}. Read the chapter page or diagram in this image and create clear, high-scoring revision notes.${content ? ` Focus on: "${content.slice(0, 400)}"` : ""}`
-        });
+        parts.push({ text: `You are an expert NCERT/CBSE teacher for ${cls}. Read this image and create crisp, high-scoring revision notes.${content ? ` Focus on: "${content.slice(0, 400)}"` : ""}` });
         parts.push({ inlineData: { mimeType: imageMimeType || "image/jpeg", data: imageBase64 } });
       } else {
-        parts.push({
-          text: `You are an expert NCERT/CBSE teacher for ${cls}. Create crisp, exam-ready revision notes for the topic/chapter: "${String(content || "").slice(0, 2000)}".`
-        });
+        parts.push({ text: `You are an expert NCERT/CBSE teacher for ${cls}. Create crisp, exam-ready revision notes for: "${String(content || "").slice(0, 2000)}".` });
       }
 
       const sys = `Return ONLY valid JSON:
 {
   "title": "Short chapter title (max 45 chars)",
-  "overview": "Clear 2-3 sentence introduction to the chapter.",
+  "overview": "Clear 2-3 sentence introduction.",
   "keyPoints": ["Key concept 1", "Key concept 2", "Key concept 3", "Key concept 4", "Key concept 5"],
   "formulas": ["Important formula, law, date, or rule 1", "Important formula/rule 2", "Important formula/rule 3"],
   "examCram": ["Likely Exam Q1 -> Crisp 1-line answer", "Likely Exam Q2 -> Crisp 1-line answer", "Likely Exam Q3 -> Crisp 1-line answer", "Likely Exam Q4 -> Crisp 1-line answer", "Likely Exam Q5 -> Crisp 1-line answer"],
@@ -465,33 +392,37 @@ export async function onRequest(context) {
 Plain readable text only (no markdown ** or #).`;
 
       const out = await callGeminiSmart(apiKey, sys, parts, kv);
-      if (!out.ok) {
-        return jsonResponse({ error: formatAiError("Notes Studio error", out) }, 502);
-      }
+      if (!out.ok) return jsonResponse({ error: formatAiError("Notes Studio error", out) }, 502);
 
       if (!imageBase64 && kv && content && out.data?.overview) {
         await kvPutJson(kv, makeLibKey("notes", cls, content), out.data);
       }
-
       return jsonResponse(out.data);
     }
 
-    // 7. ASK SNAP AI
+    // 7. ASK SNAP AI + 3-QUESTION ORAL VIVA
     if (action === "ask_snap") {
-      const { question, studentClass, imageBase64, imageMimeType, history, snapType } = body;
+      const { question, studentClass, imageBase64, imageMimeType, history, snapType, vivaStep } = body;
       const cls = studentClass || "School/College";
+      const stepNum = Math.min(3, Math.max(1, Number(vivaStep) || 1));
       const parts = [];
 
       let contextText = "";
       if (Array.isArray(history) && history.length > 0) {
-        contextText = "Recent conversation:\n" + history.slice(-2).map((h) => `Student: ${String(h.q).slice(0, 250)}\nSnap: ${String(h.a).slice(0, 350)}`).join("\n\n") + "\n\n";
+        contextText = "Recent conversation:\n" + history.slice(-3).map((h) => `Student: ${String(h.q).slice(0, 250)}\nSnap: ${String(h.a).slice(0, 350)}`).join("\n\n") + "\n\n";
       }
 
       let directive = `Answer clearly, step-by-step, at a ${cls} level.`;
       if (snapType === "memory_trick") directive = "Create a fun, memorable mnemonic sentence, acronym, or vivid story so the student never forgets this.";
       if (snapType === "formula_sheet") directive = "Extract a crisp cheat sheet of all formulas, SI units, and rules for this topic.";
-      if (snapType === "viva_start") directive = `Act as a friendly oral viva examiner for ${cls}. Ask ONE sharp viva question on the student's topic and wait for their answer.`;
-      if (snapType === "viva_grade") directive = `Act as a friendly oral viva examiner. Grade the student's previous viva answer out of 10, give 1 sentence of encouraging feedback, and ask the NEXT viva question.`;
+      if (snapType === "viva_start") {
+        directive = `Act as a friendly, encouraging oral viva examiner for ${cls}. Greet the student in 1 short sentence and ask ONLY Question 1 of 3 on their topic. Keep the question clear and speakable (2-3 sentences max). Do NOT give the answer yet.`;
+      }
+      if (snapType === "viva_grade") {
+        directive = stepNum < 3
+          ? `Act as a friendly oral viva examiner for ${cls}. Grade the student's answer to Question ${stepNum} out of 10, give 1-2 sentences of clear feedback (briefly correcting if wrong), and then ask ONLY Question ${stepNum + 1} of 3.`
+          : `Act as a friendly oral viva examiner for ${cls}. Grade the student's final answer (Question 3 of 3) out of 10, give 2 sentences of encouraging summary feedback for the whole Oral Viva, and congratulate them on completing the Viva! Do NOT ask another question.`;
+      }
 
       parts.push({
         text: `${contextText}You are "Snap", a friendly, brilliant AI study tutor inside StudySnap.
@@ -508,16 +439,13 @@ Student input: "${(question || "Solve and explain this photo.").slice(0, 3000)}"
       const sys = `Return ONLY valid JSON:
 {
   "answer": "Clear plain-text response with line breaks (no markdown ** or #).",
-  "keyTakeaway": "1-sentence takeaway, score, or memory hook.",
+  "keyTakeaway": "1-sentence takeaway, viva score (e.g. Score: 8/10), or memory hook.",
   "videoQuery": "Short YouTube search query for a concept video",
   "suggestedQuizTopic": "Short 3-5 word topic title"
 }`;
 
       const out = await callGeminiSmart(apiKey, sys, parts, kv);
-      if (!out.ok) {
-        return jsonResponse({ error: formatAiError("Snap AI error", out) }, 502);
-      }
-
+      if (!out.ok) return jsonResponse({ error: formatAiError("Snap AI error", out) }, 502);
       return jsonResponse(out.data);
     }
 
@@ -538,11 +466,7 @@ Explain in 3 short, friendly sentences why "${correctAnswer}" is right using a s
         [{ text: prompt }],
         kv
       );
-
-      if (!out.ok) {
-        return jsonResponse({ error: formatAiError("Snap Tutor error", out) }, 502);
-      }
-
+      if (!out.ok) return jsonResponse({ error: formatAiError("Snap Tutor error", out) }, 502);
       return jsonResponse({ explanation: out.data?.explanation || "Review the core concept and keep going!" });
     }
 
@@ -563,9 +487,7 @@ Explain in 3 short, friendly sentences why "${correctAnswer}" is right using a s
     const survivalNote = qCount === 10 ? " Escalate difficulty from Q1 to Q9 and make Q10 a Final Boss question." : "";
 
     if (mode === "photo" && imageBase64) {
-      parts.push({
-        text: `Create a fast-paced ${qCount}-question multiple-choice quiz for ${cls} based on this textbook/notes image. Difficulty: ${diffLevel}.${survivalNote}${content ? ` Focus: "${content.slice(0, 400)}"` : ""}`
-      });
+      parts.push({ text: `Create a fast-paced ${qCount}-question multiple-choice quiz for ${cls} based on this image. Difficulty: ${diffLevel}.${survivalNote}${content ? ` Focus: "${content.slice(0, 400)}"` : ""}` });
       parts.push({ inlineData: { mimeType: imageMimeType || "image/jpeg", data: imageBase64 } });
     } else {
       const trimmed = String(content || "").slice(0, 6000);
@@ -599,7 +521,6 @@ Rules: Exactly ${qCount} questions, 4 options each, answerIndex 0-3, no markdown
     if (mode === "topic" && qCount === 5 && !imageBase64 && kv && content) {
       await kvPutJson(kv, makeLibKey("quiz", cls, content), out.data);
     }
-
     return jsonResponse(out.data);
   } catch (error) {
     console.error("Handler error:", error);
