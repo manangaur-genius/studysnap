@@ -7,7 +7,9 @@ const FALLBACK_MODELS = [
   "gemini-3.1-flash-lite",
   "gemini-3.8-flash",
   "gemini-3.6-flash",
-  "gemini-4-hydrogen"
+  "gemini-4-hydrogen",
+  "gemini-2.5-flash-lite",
+  "gemini-2.5-flash"
 ];
 
 function isBadQuery(text) {
@@ -86,7 +88,7 @@ function parseJsonSafe(rawText) {
 }
 
 async function getWorkingModels(apiKey, kv, forceRefresh = false) {
-  const cacheKey = "discovered_gemini_models_v2";
+  const cacheKey = "discovered_gemini_models_v3";
   if (!forceRefresh && kv) {
     const cached = await kvGetJson(kv, cacheKey, null);
     if (cached && Array.isArray(cached.models) && cached.models.length > 0 && Date.now() - (cached.ts || 0) < 6 * 3600 * 1000) {
@@ -112,11 +114,10 @@ async function getWorkingModels(apiKey, kv, forceRefresh = false) {
       .map((m) => String(m.name || "").replace(/^models\//, ""))
       .filter((id) =>
         /^gemini-/i.test(id) &&
-        /flash/i.test(id) &&
+        /(flash|hydrogen)/i.test(id) &&
         !/embedding|tts|image|audio|live|veo|robotics|computer-use|thinking-exp|001$/i.test(id)
       );
 
-    // Prefer lite & flash models in descending version order, then fallback list
     usable.sort((a, b) => {
       const aLite = /lite/i.test(a) ? 0 : 1;
       const bLite = /lite/i.test(b) ? 0 : 1;
@@ -148,7 +149,7 @@ async function callGeminiSmart(apiKey, sysText, parts, kv) {
     const timer = setTimeout(() => controller.abort(), 14000);
     try {
       const res = await fetch(
-        `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent?key=${apiKey}`,
+        `${API_BASE}/${model}:generateContent?key=${apiKey}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -175,7 +176,7 @@ async function callGeminiSmart(apiKey, sysText, parts, kv) {
           const parsed = parseJsonSafe(raw);
           await bumpDailyUsage(kv);
           return { ok: true, data: parsed, model };
-        } catch (parseErr) {
+        } catch {
           lastStatus = 500;
           lastDetail = `${model} JSON parse error`;
           tried.push(`${model}:bad-json`);
@@ -192,7 +193,6 @@ async function callGeminiSmart(apiKey, sysText, parts, kv) {
       lastDetail = errMsg;
       tried.push(`${model}:${res.status}`);
 
-      // Stop immediately on invalid/blocked API key
       if (res.status === 401 || res.status === 403 || /API key not valid/i.test(errMsg)) {
         return { ok: false, status: res.status, detail: errMsg, tried };
       }
@@ -231,7 +231,6 @@ export async function onRequest(context) {
     });
   }
 
-  // LIVE DIAGNOSTIC ENDPOINT: open /api/generate-quiz?debug=1 in browser to verify setup
   if (request.method === "GET") {
     const url = new URL(request.url);
     if (url.searchParams.get("debug") === "1") {
