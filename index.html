@@ -27,64 +27,25 @@
     }
     h1, h2, h3, .brand { font-family: 'Space Grotesk', sans-serif; }
     .hidden { display: none !important; }
-
-    /* FULL-SCREEN PARTICLE & SHOCKWAVE BLAST CANVAS */
     #fx-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
 
-    /* SPRING TRANSITIONS & SCREEN SHAKE */
-    @keyframes screenSpring {
-      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes slideOption {
-      0% { opacity: 0; transform: translateX(-14px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes screenShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px) rotate(-0.5deg); }
-      40% { transform: translateX(7px) rotate(0.5deg); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
+    @keyframes screenSpring { 0% { opacity: 0; transform: translateY(14px) scale(0.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes slideOption { 0% { opacity: 0; transform: translateX(-14px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes screenShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px) rotate(-0.5deg); } 40% { transform: translateX(7px) rotate(0.5deg); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+    @keyframes flameDance { 0%, 100% { transform: scaleY(1) scaleX(1) rotate(-2deg); opacity: 0.92; } 33% { transform: scaleY(1.18) scaleX(0.92) rotate(2.5deg); opacity: 1; } 66% { transform: scaleY(0.94) scaleX(1.06) rotate(-1.5deg); opacity: 0.86; } }
+    @keyframes floatBolt { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.05); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .shake-hit { animation: screenShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 
-    /* LIVING CSS FIRE FLAMES */
-    @keyframes flameDance {
-      0%, 100% { transform: scaleY(1) scaleX(1) rotate(-2deg); opacity: 0.92; }
-      33% { transform: scaleY(1.18) scaleX(0.92) rotate(2.5deg); opacity: 1; }
-      66% { transform: scaleY(0.94) scaleX(1.06) rotate(-1.5deg); opacity: 0.86; }
-    }
-    @keyframes floatBolt {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-5px) scale(1.05); }
-    }
-    .flame-wrap { position: relative; width: 66px; height: 66px; flex-shrink: 0; display: grid; place-items: center; }
-    .flame-aura {
-      position: absolute; inset: -7px; border-radius: 22px;
-      background: radial-gradient(circle at 50% 82%, #ff4d00, #f59e0b 46%, transparent 74%);
-      filter: blur(7px); animation: flameDance 1.05s ease-in-out infinite; z-index: 0;
-    }
-    .mascot-orb {
-      position: relative; z-index: 1; width: 62px; height: 62px; border-radius: 18px;
-      background: linear-gradient(135deg, #0b0d13, #1e2438); border: 2px solid var(--primary);
-      display: grid; place-items: center; font-size: 2rem; cursor: pointer;
-      animation: floatBolt 2.4s ease-in-out infinite; box-shadow: 0 0 22px var(--primary-glow);
-    }
-    .streak-badge.on-fire {
-      background: linear-gradient(135deg, rgba(255,77,0,0.32), rgba(245,158,11,0.32));
-      border-color: #ff6b00; color: #fde047;
-      box-shadow: 0 0 18px rgba(255, 94, 0, 0.6);
-      animation: flameDance 0.85s infinite;
-    }
+    /* LIVING FIRE FLAME ORBS */
+    .flame-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; display: grid; place-items: center; }
+    .flame-aura { position: absolute; inset: -8px; border-radius: 24px; background: radial-gradient(circle at 50% 82%, #ff4d00, #f59e0b 46%, transparent 74%); filter: blur(8px); animation: flameDance 1.05s ease-in-out infinite; z-index: 0; }
+    .mascot-orb { position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, #0b0d13, #1e2438); border: 2px solid var(--primary); display: grid; place-items: center; font-size: 2.2rem; cursor: pointer; animation: floatBolt 2.4s ease-in-out infinite; box-shadow: 0 0 24px var(--primary-glow); }
+    .streak-badge.on-fire { background: linear-gradient(135deg, rgba(255,77,0,0.32), rgba(245,158,11,0.32)); border-color: #ff6b00; color: #fde047; box-shadow: 0 0 18px rgba(255,94,0,0.6); animation: flameDance 0.85s infinite; }
 
-    /* SIDEBAR */
+    /* SIDEBAR & TOPBAR */
     .sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); z-index: 90; }
-    .sidebar {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 280px; background: var(--sidebar);
-      border-right: 1px solid var(--border); padding: 16px; z-index: 100; display: flex; flex-direction: column; gap: 9px;
-      transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 16px; z-index: 100; display: flex; flex-direction: column; gap: 9px; transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     .sidebar.open { transform: translateX(0); }
     .sidebar-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .new-snap-btn { width: 100%; padding: 10px 14px; border-radius: 99px; background: var(--surface-hover); border: 1px solid var(--border); color: var(--primary); font-weight: 600; font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
@@ -95,57 +56,75 @@
     .history-item:hover { background: var(--surface-hover); border-color: var(--border); }
     .history-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* HEADER */
-    .topbar { width: 100%; max-width: 760px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .nav-left { display: flex; align-items: center; gap: 10px; }
-    .back-btn { background: var(--surface-hover); border: 1px solid var(--primary); color: var(--primary); padding: 7px 14px; border-radius: 99px; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s; }
-    .back-btn:hover { transform: scale(1.04); }
+    .topbar { width: 100%; max-width: 780px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .nav-left, .nav-right { display: flex; align-items: center; gap: 7px; }
+    .back-btn { background: var(--surface-hover); border: 1px solid var(--primary); color: var(--primary); padding: 7px 14px; border-radius: 99px; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .brand { font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 6px; background: linear-gradient(90deg, #a78bfa, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
-    .nav-right { display: flex; align-items: center; gap: 6px; }
     .icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 0.95rem; display: grid; place-items: center; transition: 0.2s; }
     .icon-btn:hover { border-color: var(--primary); transform: scale(1.06); }
-    .avatar-btn { background: linear-gradient(135deg, var(--secondary), var(--primary)); color: #05080f; font-weight: 700; font-size: 0.82rem; border: none; padding: 0 12px; height: 36px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s; }
-    .avatar-btn:hover { transform: scale(1.04); }
+    .avatar-btn { background: linear-gradient(135deg, var(--secondary), var(--primary)); color: #05080f; font-weight: 700; font-size: 0.82rem; border: none; padding: 0 12px; height: 36px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 
-    .main-wrap { width: 100%; max-width: 700px; margin: 0 auto; padding: 4px 16px 28px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .main-wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 4px 16px 28px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
     .ad-slot { width: 100%; min-height: 44px; background: rgba(255,255,255,0.015); border: 1px dashed var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px; }
     .ad-label { font-size: 10px; color: #475569; letter-spacing: 0.5px; text-transform: uppercase; }
 
-    /* STREAK & CHEER HERO WIDGET */
+    /* BIG-SCREEN CHEERING STREAK HERO WIDGET */
     .streak-widget {
-      background: linear-gradient(135deg, rgba(139,92,246,0.22), rgba(0,245,212,0.14));
-      border: 1px solid var(--primary); border-radius: 22px; padding: 16px 18px;
-      display: flex; align-items: center; gap: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      background: linear-gradient(135deg, rgba(255,77,0,0.2), rgba(139,92,246,0.25) 48%, rgba(0,245,212,0.16));
+      border: 1.5px solid var(--primary); border-radius: 24px; padding: 18px 20px;
+      display: flex; align-items: center; gap: 16px; box-shadow: 0 16px 38px rgba(0,0,0,0.45);
     }
-    .widget-body { flex: 1; min-width: 0; }
-    .widget-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
-    .streak-flame { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; color: #fbbf24; }
-    .cheer-text { font-size: 0.84rem; color: var(--text); line-height: 1.35; margin-bottom: 8px; }
-    .daily-bar-track { width: 100%; height: 9px; background: rgba(0,0,0,0.45); border-radius: 99px; overflow: hidden; margin-bottom: 5px; }
-    .daily-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff6b00, var(--accent), var(--primary)); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .widget-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); gap: 8px; flex-wrap: wrap; }
-    .notify-pill { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--primary); padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    @media (max-width: 500px) { .streak-widget { flex-direction: column; text-align: center; } .widget-top, .widget-foot { justify-content: center; } }
+    .widget-body { flex: 1; min-width: 0; width: 100%; }
+    .widget-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .streak-flame { font-family: 'Space Grotesk', sans-serif; font-size: 1.28rem; font-weight: 700; color: #fde047; text-shadow: 0 0 14px rgba(255,107,0,0.55); }
+    .cheer-text { font-size: 0.92rem; font-weight: 500; color: var(--text); line-height: 1.4; margin-bottom: 10px; }
+    .daily-bar-track { width: 100%; height: 11px; background: rgba(0,0,0,0.5); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+    .daily-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff4d00, var(--accent), var(--primary)); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .widget-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--muted); gap: 8px; flex-wrap: wrap; }
+    .pill-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .notify-pill { background: rgba(255,255,255,0.09); border: 1px solid var(--border); color: var(--primary); padding: 5px 11px; border-radius: 99px; font-size: 0.73rem; font-weight: 700; cursor: pointer; transition: 0.18s; }
+    .notify-pill:hover { border-color: var(--primary); transform: scale(1.03); }
     .notify-pill.active { background: rgba(16,185,129,0.2); border-color: var(--success); color: #6ee7b7; }
+    .notify-pill.cheer-big-btn { background: linear-gradient(135deg, rgba(255,77,0,0.28), rgba(245,158,11,0.28)); border-color: #fb923c; color: #fef08a; }
 
-    /* CLASS BATTLE */
+    /* FULL-SCREEN BIG CHEERING STREAK OVERLAY */
+    .big-cheer-box {
+      background: radial-gradient(circle at 50% 15%, rgba(255,94,0,0.3), transparent 55%), linear-gradient(160deg, #121728, #0b0d13);
+      border: 2px solid var(--primary); border-radius: 28px; padding: 28px 24px; width: 100%; max-width: 600px;
+      text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.85); animation: screenSpring 0.32s ease; max-height: 92vh; overflow-y: auto;
+    }
+    .big-flame-stage { position: relative; width: 136px; height: 136px; margin: 4px auto 14px; display: grid; place-items: center; }
+    .big-flame-stage .flame-aura { inset: -14px; border-radius: 40px; filter: blur(14px); }
+    .big-flame-stage .mascot-orb { width: 120px; height: 120px; border-radius: 32px; font-size: 3.8rem; border-width: 3px; }
+    .big-streak-num { font-family: 'Space Grotesk', sans-serif; font-size: 2.35rem; font-weight: 700; color: #fde047; margin-bottom: 6px; text-shadow: 0 0 24px rgba(255,94,0,0.65); }
+    .big-cheer-quote { font-size: 1.06rem; line-height: 1.5; color: var(--text); margin-bottom: 18px; }
+
+    /* ADD APP ICON CARD */
+    .install-card {
+      background: linear-gradient(135deg, rgba(0,245,212,0.12), rgba(139,92,246,0.16));
+      border: 1px dashed var(--primary); border-radius: 16px; padding: 13px 14px; margin: 12px 0; text-align: left;
+    }
+    .install-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .install-hint { font-size: 0.78rem; color: #cbd5e1; margin-top: 8px; line-height: 1.45; background: rgba(0,0,0,0.38); padding: 8px 10px; border-radius: 10px; }
+
+    /* CLASS BATTLE & MAIN HUB */
     .pride-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 11px 14px; display: flex; flex-direction: column; gap: 6px; }
     .pride-row { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 700; }
     .pride-track { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--bg); }
-
-    /* MAIN HUB WITH 4-TAB SWITCHER (QUIZ | RIVER | NOTES | SNAP AI) */
     .gemini-home { display: flex; flex-direction: column; gap: 14px; animation: screenSpring 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
     .challenge-banner { background: linear-gradient(90deg, rgba(139,92,246,0.25), rgba(0,245,212,0.16)); border: 1px solid var(--secondary); border-radius: 16px; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .engine-switcher { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-bottom: 12px; gap: 4px; }
     @media (max-width: 440px) { .engine-switcher { grid-template-columns: repeat(2, 1fr); } }
-    .engine-tab { padding: 9px 6px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    .engine-tab { padding: 9px 6px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; transition: 0.2s; }
     .engine-tab:hover { color: var(--text); }
-    .engine-tab.active[data-engine="quiz"] { background: var(--primary-glow); color: var(--primary); transform: scale(1.02); }
-    .engine-tab.active[data-engine="river"] { background: rgba(56,189,248,0.22); color: #38bdf8; transform: scale(1.02); }
-    .engine-tab.active[data-engine="notes"] { background: rgba(245,158,11,0.22); color: #fcd34d; transform: scale(1.02); }
-    .engine-tab.active[data-engine="snap"] { background: rgba(139,92,246,0.26); color: #ddd6fe; transform: scale(1.02); }
+    .engine-tab.active[data-engine="quiz"] { background: var(--primary-glow); color: var(--primary); }
+    .engine-tab.active[data-engine="river"] { background: rgba(56,189,248,0.22); color: #38bdf8; }
+    .engine-tab.active[data-engine="notes"] { background: rgba(245,158,11,0.22); color: #fcd34d; }
+    .engine-tab.active[data-engine="snap"] { background: rgba(139,92,246,0.26); color: #ddd6fe; }
 
-    .gemini-prompt-box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); transition: 0.2s; position: relative; }
+    .gemini-prompt-box { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 14px 16px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); position: relative; }
     .gemini-prompt-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow), 0 18px 40px rgba(0,0,0,0.5); }
     .attachment-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .attach-chip { background: var(--surface-hover); border: 1px solid var(--primary); color: var(--primary); padding: 5px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
@@ -154,47 +133,35 @@
     .prompt-textarea { width: 100%; background: transparent; border: none; color: var(--text); font-family: inherit; font-size: 0.98rem; line-height: 1.45; resize: none; outline: none; min-height: 48px; max-height: 160px; }
     .prompt-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); }
     .tool-group-left { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; position: relative; }
-    .circle-tool-btn { width: 35px; height: 35px; border-radius: 50%; background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); font-size: 1rem; cursor: pointer; display: grid; place-items: center; transition: 0.2s; }
-    .circle-tool-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .circle-tool-btn { width: 35px; height: 35px; border-radius: 50%; background: var(--surface-hover); border: 1px solid var(--border); color: var(--text); font-size: 1rem; cursor: pointer; display: grid; place-items: center; }
     .circle-tool-btn.listening { background: var(--danger); border-color: var(--danger); color: #fff; animation: floatBolt 0.8s infinite; }
     .plus-menu { position: absolute; bottom: 44px; left: 0; background: var(--sidebar); border: 1px solid var(--border); border-radius: 16px; padding: 6px; width: 235px; box-shadow: 0 12px 30px rgba(0,0,0,0.6); z-index: 30; display: flex; flex-direction: column; gap: 4px; }
     .plus-menu-item { background: transparent; border: none; color: var(--text); padding: 10px 12px; border-radius: 10px; text-align: left; font-size: 0.84rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px; }
     .plus-menu-item:hover { background: var(--surface-hover); color: var(--primary); }
     .pill-select { background: var(--surface-hover); border: 1px solid var(--border); color: var(--primary); padding: 7px 10px; border-radius: 99px; font-size: 0.77rem; font-weight: 600; outline: none; cursor: pointer; max-width: 155px; }
-    .send-btn { background: linear-gradient(135deg, var(--primary), #00bbf9); color: #05080f; border: none; padding: 9px 18px; border-radius: 99px; font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 16px var(--primary-glow); transition: transform 0.18s; }
-    .send-btn:hover:not(:disabled) { transform: scale(1.04); }
+    .send-btn { background: linear-gradient(135deg, var(--primary), #00bbf9); color: #05080f; border: none; padding: 9px 18px; border-radius: 99px; font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 16px var(--primary-glow); }
     .send-btn.notes-mode-btn { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #05080f; }
     .send-btn.snap-mode-btn { background: linear-gradient(135deg, #a78bfa, #6366f1); color: #fff; }
     .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* INLINE LEARNING RIVER (RIGHT BESIDE QUIZ & SNAP AI!) */
-    .inline-river-panel { animation: screenSpring 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    /* INLINE RIVER */
+    .inline-river-panel { animation: screenSpring 0.3s ease; }
     .river-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     @media (max-width: 480px) { .river-controls { grid-template-columns: 1fr; } }
     .river-select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 0.84rem; outline: none; }
     .river-progress-banner { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; }
-    .river-path {
-      position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 18px 10px 26px;
-      max-height: 410px; overflow-y: auto;
-      background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.16), transparent 60%), linear-gradient(180deg, rgba(14,165,233,0.08), rgba(139,92,246,0.08));
-      border-radius: 18px; border: 1px solid rgba(56,189,248,0.28);
-    }
+    .river-path { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 18px 10px 26px; max-height: 410px; overflow-y: auto; background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.16), transparent 60%), linear-gradient(180deg, rgba(14,165,233,0.08), rgba(139,92,246,0.08)); border-radius: 18px; border: 1px solid rgba(56,189,248,0.28); }
     .river-node-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 220px; }
     .river-node-wrap.left { transform: translateX(-50px); }
     .river-node-wrap.right { transform: translateX(50px); }
     @media (max-width: 440px) { .river-node-wrap.left { transform: translateX(-30px); } .river-node-wrap.right { transform: translateX(30px); } }
-    .river-node-btn {
-      width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--border); background: var(--surface-hover);
-      color: var(--text); font-size: 1.35rem; font-weight: 700; cursor: pointer; display: grid; place-items: center;
-      box-shadow: 0 7px 0 #090b10, 0 12px 20px rgba(0,0,0,0.5); transition: transform 0.15s;
-    }
+    .river-node-btn { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--border); background: var(--surface-hover); color: var(--text); font-size: 1.35rem; font-weight: 700; cursor: pointer; display: grid; place-items: center; box-shadow: 0 7px 0 #090b10, 0 12px 20px rgba(0,0,0,0.5); transition: transform 0.15s; }
     .river-node-btn:hover { transform: scale(1.07); border-color: var(--primary); }
-    .river-node-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #090b10; }
     .river-node-btn.done { background: linear-gradient(135deg, #10b981, #059669); border-color: #6ee7b7; color: #05080f; }
     .river-node-btn.current { background: linear-gradient(135deg, var(--primary), #38bdf8); border-color: #fff; color: #05080f; animation: floatBolt 2s infinite; }
     .river-label { margin-top: 7px; background: rgba(11,13,19,0.92); border: 1px solid var(--border); padding: 5px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; text-align: center; max-width: 195px; }
 
-    /* QUICK HUB TILES */
+    /* QUICK HUB & CARDS */
     .quick-hub-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .hub-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 12px 8px; color: var(--text); text-align: center; cursor: pointer; transition: 0.2s; }
     .hub-tile:hover { border-color: var(--primary); background: var(--surface-hover); transform: translateY(-2px); }
@@ -202,19 +169,17 @@
     .hub-tile-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; }
     .hub-tile-sub { font-size: 0.69rem; color: var(--muted); }
 
-    /* CARDS, NOTES & SNAP CHAT */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.45); animation: screenSpring 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.45); animation: screenSpring 0.32s ease; }
     .panel-label { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-
     .notes-section { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .notes-section h4 { color: var(--primary); font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; margin-bottom: 8px; }
     .notes-list { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 0.9rem; line-height: 1.5; }
     .cram-box { background: linear-gradient(180deg, rgba(245,158,11,0.14), var(--bg)); border: 1px solid var(--accent); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
 
     .snap-chat-thread { display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px; }
-    .snap-user-bubble { align-self: flex-end; background: var(--surface-hover); border: 1px solid var(--border); border-radius: 18px 18px 4px 18px; padding: 12px 15px; max-width: 88%; font-size: 0.93rem; line-height: 1.45; animation: screenSpring 0.25s ease; }
+    .snap-user-bubble { align-self: flex-end; background: var(--surface-hover); border: 1px solid var(--border); border-radius: 18px 18px 4px 18px; padding: 12px 15px; max-width: 88%; font-size: 0.93rem; line-height: 1.45; }
     .snap-user-bubble img { max-width: 180px; border-radius: 10px; display: block; margin-bottom: 8px; }
-    .snap-ai-bubble { background: linear-gradient(180deg, rgba(139,92,246,0.12), var(--bg)); border: 1px solid rgba(139,92,246,0.45); border-radius: 18px 18px 18px 4px; padding: 16px; font-size: 0.93rem; line-height: 1.6; animation: screenSpring 0.3s ease; }
+    .snap-ai-bubble { background: linear-gradient(180deg, rgba(139,92,246,0.12), var(--bg)); border: 1px solid rgba(139,92,246,0.45); border-radius: 18px 18px 18px 4px; padding: 16px; font-size: 0.93rem; line-height: 1.6; }
     .snap-badge-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; color: #c4b5fd; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem; }
     .snap-answer-body { white-space: pre-line; color: var(--text); margin-bottom: 12px; }
     .snap-takeaway { background: rgba(0,245,212,0.08); border-left: 3px solid var(--primary); padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; color: #ccfbf1; margin-bottom: 12px; }
@@ -223,7 +188,7 @@
 
     /* GAMEPLAY HUD */
     .hud { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; font-family: 'Space Grotesk', sans-serif; }
-    .badge { background: var(--bg); padding: 6px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--border); transition: 0.25s; }
+    .badge { background: var(--bg); padding: 6px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--border); }
     .streak-badge { color: var(--accent); border-color: rgba(245,158,11,0.4); }
     .score-badge { color: var(--primary); }
     .hearts-badge { color: #fb7185; border-color: rgba(251,113,133,0.4); letter-spacing: 1px; }
@@ -236,27 +201,15 @@
     .timer-fill.danger { background: linear-gradient(90deg, #ff4d00, var(--danger)); }
     .timer-fill.paused-bar { background: var(--accent); }
     .pause-notice { font-size: 0.74rem; color: var(--accent); text-align: right; margin-bottom: 10px; }
-
     .question-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 8px; margin-bottom: 16px; }
     .question-text { font-size: 1.08rem; line-height: 1.45; font-weight: 700; flex: 1; }
     .speak-btn { background: var(--bg); border: 1px solid var(--border); color: var(--primary); padding: 7px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; }
-    .speak-btn:hover { border-color: var(--primary); }
     .speak-btn.speaking { background: var(--primary-glow); border-color: var(--primary); }
-
     .options-list { display: flex; flex-direction: column; gap: 10px; }
-    .option-btn {
-      width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 13px 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 500; cursor: pointer;
-      display: flex; align-items: center; gap: 12px; transition: transform 0.16s, border-color 0.2s, background 0.2s;
-      animation: slideOption 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-    .option-btn:nth-child(1) { animation-delay: 0.03s; }
-    .option-btn:nth-child(2) { animation-delay: 0.07s; }
-    .option-btn:nth-child(3) { animation-delay: 0.11s; }
-    .option-btn:nth-child(4) { animation-delay: 0.15s; }
+    .option-btn { width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 13px 15px; border-radius: 12px; font-size: 0.94rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: 0.16s; animation: slideOption 0.26s ease backwards; }
     .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-hover); transform: translateX(4px); }
     .option-letter { width: 26px; height: 26px; border-radius: 7px; background: var(--surface-hover); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
-    .option-btn.correct { border-color: var(--success); background: rgba(16,185,129,0.18); color: #6ee7b7; box-shadow: 0 0 18px rgba(16,185,129,0.25); transform: scale(1.01); }
+    .option-btn.correct { border-color: var(--success); background: rgba(16,185,129,0.18); color: #6ee7b7; box-shadow: 0 0 18px rgba(16,185,129,0.25); }
     .option-btn.correct .option-letter { background: var(--success); color: #05080f; }
     .option-btn.wrong { border-color: var(--danger); background: rgba(239,68,68,0.18); color: #fca5a5; }
     .option-btn.wrong .option-letter { background: var(--danger); color: #fff; }
@@ -269,7 +222,7 @@
     .ai-deep-box { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(0,245,212,0.08); border: 1px solid rgba(0,245,212,0.3); font-size: 0.85rem; line-height: 1.5; color: #ccfbf1; }
 
     .btn-primary { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--primary), #00bbf9); color: #05080f; font-family: 'Space Grotesk', sans-serif; font-size: 0.96rem; font-weight: 700; cursor: pointer; margin-top: 12px; transition: transform 0.16s; }
-    .btn-primary:hover { transform: scale(1.02); }
+    .btn-primary:hover { transform: scale(1.015); }
     .btn-secondary { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 
     /* RESULTS, TOURNAMENTS, FLASHCARDS */
@@ -297,9 +250,9 @@
     .flashcard-face { position: absolute; inset: 0; backface-visibility: hidden; background: var(--bg); border: 1px solid var(--primary); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
     .flashcard-back { transform: rotateY(180deg); border-color: var(--secondary); background: linear-gradient(180deg, rgba(139,92,246,0.14), var(--bg)); }
 
-    /* MODALS */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(6px); z-index: 120; display: grid; place-items: center; padding: 16px; }
-    .modal-box { background: var(--surface); border: 1px solid var(--primary); border-radius: 22px; padding: 22px; width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; animation: screenSpring 0.32s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 24px 60px rgba(0,0,0,0.7); }
+    /* MODALS & STATUS */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.84); backdrop-filter: blur(6px); z-index: 120; display: grid; place-items: center; padding: 16px; }
+    .modal-box { background: var(--surface); border: 1px solid var(--primary); border-radius: 22px; padding: 22px; width: 100%; max-width: 470px; max-height: 90vh; overflow-y: auto; animation: screenSpring 0.32s ease; box-shadow: 0 24px 60px rgba(0,0,0,0.7); }
     .modal-input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px 13px; border-radius: 12px; margin-bottom: 10px; font-size: 0.9rem; font-family: inherit; outline: none; }
     .modal-input:focus { border-color: var(--primary); }
     .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
@@ -311,19 +264,18 @@
     .lb-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 6px; font-size: 0.85rem; gap: 8px; }
     .lb-row.me { border-color: var(--primary); background: var(--surface-hover); }
     .lb-meta { font-size: 0.72rem; color: var(--muted); }
-    .status-msg { font-size: 0.84rem; color: var(--accent); text-align: center; padding: 8px 12px; border-radius: 10px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+    .status-msg { font-size: 0.85rem; color: #fde68a; text-align: center; padding: 10px 14px; border-radius: 12px; background: rgba(245,158,11,0.14); border: 1px solid rgba(245,158,11,0.45); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .spinner { display: inline-block; width: 15px; height: 15px; border: 2.5px solid rgba(5,8,15,0.3); border-top-color: #05080f; border-radius: 50%; animation: spin 0.7s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
   <canvas id="fx-canvas"></canvas>
 
-  <!-- LEFT SIDEBAR -->
+  <!-- SIDEBAR -->
   <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
   <aside id="history-sidebar" class="sidebar">
     <div class="sidebar-header">
-      <div class="brand" style="font-size: 1.15rem;">⚡ StudySnap</div>
+      <div class="brand" style="font-size:1.15rem;">⚡ StudySnap</div>
       <button id="close-sidebar-btn" class="icon-btn" style="width:32px;height:32px;">✕</button>
     </div>
     <button id="sidebar-river-btn" class="new-snap-btn">🌊 Learning River (All Books)</button>
@@ -338,7 +290,7 @@
     </div>
   </aside>
 
-  <!-- TOP NAVIGATION BAR -->
+  <!-- TOP NAVIGATION -->
   <header class="topbar">
     <div class="nav-left">
       <button id="open-sidebar-btn" class="icon-btn" title="Menu">☰</button>
@@ -346,7 +298,7 @@
       <div id="header-brand" class="brand">⚡ StudySnap</div>
     </div>
     <div class="nav-right">
-      <button id="install-pwa-btn" class="icon-btn hidden" title="Install StudySnap App">📲</button>
+      <button id="install-pwa-btn" class="icon-btn" title="Add StudySnap Icon to Home Screen">📲</button>
       <button id="sound-toggle" class="icon-btn" title="Sound & Voice">🔊</button>
       <button id="open-shop-btn" class="icon-btn" title="XP Shop">🛒</button>
       <button id="profile-btn" class="avatar-btn" title="Profile & Global Leaderboard">
@@ -356,23 +308,25 @@
   </header>
 
   <main class="main-wrap">
-    <!-- AD SLOT #1 (HOME ONLY) -->
     <div id="top-ad-slot" class="ad-slot">
       <!-- ADSTERRA_TOP_BANNER_HERE -->
       <span class="ad-label">StudySnap • Learning Arcade</span>
     </div>
 
-    <!-- SCREEN 1: HOME HUB (QUIZ | RIVER | NOTES | SNAP AI) -->
+    <!-- SCREEN 1: HOME HUB -->
     <section id="home-screen" class="gemini-home">
       <div class="streak-widget">
         <div class="flame-wrap">
           <div class="flame-aura"></div>
-          <div class="mascot-orb" id="mascot-orb" title="Tap for a spark!">⚡</div>
+          <div class="mascot-orb" id="mascot-orb" title="Tap for fire spark!">🔥</div>
         </div>
         <div class="widget-body">
           <div class="widget-top">
             <span class="streak-flame" id="widget-streak">🔥 1 Day Streak</span>
-            <button type="button" id="notify-toggle-btn" class="notify-pill">🔔 Remind Me</button>
+            <div class="pill-btn-row">
+              <button type="button" id="open-big-cheer-btn" class="notify-pill cheer-big-btn">⛶ Big Cheer Screen</button>
+              <button type="button" id="notify-toggle-btn" class="notify-pill">🔔 Remind Me</button>
+            </div>
           </div>
           <div class="cheer-text" id="widget-cheer">Hey Scholar! Spark your brain with one quick quiz or river milestone today!</div>
           <div class="daily-bar-track"><div class="daily-bar-fill" id="daily-xp-fill"></div></div>
@@ -396,10 +350,12 @@
         <button type="button" id="accept-ghost-btn" class="send-btn" style="padding:8px 14px;font-size:0.82rem;">Race Now ▶</button>
       </div>
 
-      <div id="error-msg" class="status-msg hidden"></div>
+      <div id="error-msg" class="status-msg hidden">
+        <span id="error-msg-text" style="flex:1;text-align:left;"></span>
+        <button type="button" id="error-retry-btn" class="notify-pill hidden">↻ Retry</button>
+      </div>
 
       <div id="gemini-prompt-box" class="gemini-prompt-box">
-        <!-- 4-TAB SWITCHER WITH LEARNING RIVER RIGHT BESIDE QUIZ & SNAP AI -->
         <div class="engine-switcher">
           <button type="button" class="engine-tab active" data-engine="quiz">⚡ Quiz</button>
           <button type="button" class="engine-tab" data-engine="river">🌊 River</button>
@@ -407,11 +363,9 @@
           <button type="button" class="engine-tab" data-engine="snap">✨ Snap AI</button>
         </div>
 
-        <!-- COMPOSER BODY (QUIZ / NOTES / SNAP AI) -->
         <div id="prompt-composer-body">
           <div id="attachment-bar" class="attachment-bar hidden"></div>
           <textarea id="main-prompt-input" class="prompt-textarea" rows="2" placeholder="Type any NCERT chapter, college topic, or tap + to snap a textbook photo..."></textarea>
-
           <div class="prompt-toolbar">
             <div class="tool-group-left">
               <button type="button" id="plus-attach-btn" class="circle-tool-btn" title="Attach Photo or Notes">＋</button>
@@ -436,7 +390,6 @@
           </div>
         </div>
 
-        <!-- INLINE LEARNING RIVER PANEL (SHOWN WHEN RIVER TAB IS SELECTED) -->
         <div id="inline-river-panel" class="inline-river-panel hidden">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <span style="font-size:0.83rem;color:var(--muted);">Tap any lesson milestone along your book path:</span>
@@ -470,7 +423,7 @@
       </div>
     </section>
 
-    <!-- SCREEN 2: SMART NOTES + 2-MIN EXAM CRAM -->
+    <!-- SCREEN 2: SMART NOTES -->
     <section id="notes-screen" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px;">
         <div>
@@ -493,7 +446,7 @@
       <div class="notes-section"><h4>📐 Formulas, Laws & Key Terms</h4><ul class="notes-list" id="notes-formulas-list"></ul></div>
     </section>
 
-    <!-- SCREEN 3: ASK SNAP AI + ORAL VIVA -->
+    <!-- SCREEN 3: SNAP AI -->
     <section id="snap-screen" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
         <h3 style="font-size:1.05rem;">✨ Snap AI Study Tutor</h3>
@@ -512,7 +465,7 @@
       <span class="ad-label">StudySnap Tutor</span>
     </div>
 
-    <!-- SCREEN 4: LIVE TOURNAMENTS -->
+    <!-- SCREEN 4: TOURNAMENTS -->
     <section id="tournament-screen" class="card hidden">
       <h2 style="font-size:1.3rem;margin-bottom:4px;">🏆 Live Tournaments & Rewards</h2>
       <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Score 4/5 or higher to claim bonus XP, the Champion Title, and the Diamond Aurora theme!</p>
@@ -631,19 +584,58 @@
     </div>
   </main>
 
-  <!-- ONE-TIME WELCOME CLASS SURVEY MODAL -->
+  <!-- ONE-TIME WELCOME CLASS SURVEY + ADD APP ICON PROMPT -->
   <div id="welcome-survey-modal" class="modal-overlay hidden">
     <div class="modal-box" style="text-align:center;">
-      <div style="font-size:2.6rem;margin-bottom:6px;">⚡🔥</div>
+      <div style="font-size:2.5rem;margin-bottom:6px;">⚡🔥</div>
       <h2 style="font-size:1.4rem;margin-bottom:6px;">Welcome to StudySnap!</h2>
-      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:16px;">Quick 5-second setup so your Learning River, Smart Notes, and Quizzes match your exact syllabus. You can change this anytime!</p>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;">Pick your Class so your Learning River, Smart Notes, and Quizzes match your exact NCERT syllabus.</p>
       <div style="text-align:left;">
         <label style="font-size:0.76rem;font-weight:700;color:var(--primary);display:block;margin-bottom:5px;">Select Your Class / Stream</label>
         <select id="survey-class-select" class="modal-input"></select>
         <label style="font-size:0.76rem;font-weight:700;color:var(--muted);display:block;margin-bottom:5px;">Your Nickname (Optional)</label>
         <input type="text" id="survey-name-input" class="modal-input" placeholder="e.g., Aarav, Diya, or leave blank" />
       </div>
-      <button type="button" id="save-survey-btn" class="btn-primary" style="margin-top:4px;">Launch My Learning Path 🚀</button>
+      <div class="install-card">
+        <div class="install-card-head">
+          <div>
+            <div style="font-weight:700;font-size:0.88rem;color:var(--primary);">📲 Add StudySnap Icon to Screen</div>
+            <div style="font-size:0.75rem;color:var(--muted);">One-tap launch & daily streak cheers like a real app!</div>
+          </div>
+          <button type="button" id="survey-install-btn" class="quiz-from-snap-btn">＋ Add App Icon</button>
+        </div>
+        <div id="survey-install-hint" class="install-hint hidden"></div>
+      </div>
+      <button type="button" id="save-survey-btn" class="btn-primary" style="margin-top:6px;">Launch My Learning Path 🚀</button>
+    </div>
+  </div>
+
+  <!-- FULL-SCREEN BIG CHEERING STREAK WIDGET MODAL -->
+  <div id="big-cheer-modal" class="modal-overlay hidden">
+    <div class="big-cheer-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="rank-pill" style="margin:0;">⚡ STUDYSNAP STREAK BOARD</span>
+        <button id="close-big-cheer-btn" class="icon-btn" style="width:34px;height:34px;">✕</button>
+      </div>
+      <div class="big-flame-stage">
+        <div class="flame-aura"></div>
+        <div class="mascot-orb" id="big-cheer-orb">🔥</div>
+      </div>
+      <div class="big-streak-num" id="big-streak-num">🔥 1 Day Streak</div>
+      <div class="big-cheer-quote" id="big-cheer-quote">You're on fire, Scholar! Keep your streak glowing today!</div>
+      <div class="daily-bar-track" style="height:14px;margin-bottom:8px;"><div class="daily-bar-fill" id="big-daily-fill"></div></div>
+      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;" id="big-daily-label">0 / 500 Daily XP Goal</div>
+      <div class="install-card">
+        <div class="install-card-head">
+          <div>
+            <div style="font-weight:700;font-size:0.86rem;color:var(--primary);">📲 Pin StudySnap to Your Home Screen</div>
+            <div style="font-size:0.74rem;color:var(--muted);">Keep your streak widget one tap away every day.</div>
+          </div>
+          <button type="button" id="big-install-btn" class="quiz-from-snap-btn">＋ Add Icon</button>
+        </div>
+        <div id="big-install-hint" class="install-hint hidden"></div>
+      </div>
+      <button type="button" id="big-cheer-boost-btn" class="btn-primary" style="margin-top:8px;">🎆 Firework Cheer Boost!</button>
     </div>
   </div>
 
@@ -660,14 +652,14 @@
     </div>
   </div>
 
-  <!-- MODAL: ADD SCHOOL BOOK TO RIVER -->
+  <!-- MODAL: ADD SCHOOL BOOK -->
   <div id="add-book-modal" class="modal-overlay hidden">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3>📚 Add Your School's Book</h3>
         <button id="close-add-book-btn" class="icon-btn" style="width:32px;height:32px;">✕</button>
       </div>
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">Add any missing NCERT, reference, or private publisher book (e.g., RD Sharma, RS Aggarwal, Lakhmir Singh) so it joins the Learning River for everyone.</p>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">Add any missing NCERT, reference, or private publisher book so it joins the Learning River for everyone.</p>
       <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Class / Level</label>
       <select id="add-book-class" class="modal-input"></select>
       <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Book & Subject Name</label>
@@ -693,7 +685,7 @@
     </div>
   </div>
 
-  <!-- MODAL: PROFILE & LIVE GLOBAL LEADERBOARD -->
+  <!-- MODAL: PROFILE & LEADERBOARD -->
   <div id="profile-modal" class="modal-overlay hidden">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -724,83 +716,48 @@
     const getYouTubeSearchUrl = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
     const todayStr = () => new Date().toISOString().slice(0, 10);
 
-    /* CANVAS PARTICLE & SHOCKWAVE BLAST ENGINE */
-    const fxCanvas = $('fx-canvas');
-    const fxCtx = fxCanvas.getContext('2d');
+    /* CANVAS PARTICLE & SHOCKWAVE ENGINE */
+    const fxCanvas = $('fx-canvas'), fxCtx = fxCanvas.getContext('2d');
     let particles = [], shockwaves = [];
+    const resizeFx = () => { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; };
+    window.addEventListener('resize', resizeFx); resizeFx();
 
-    function resizeFxCanvas() {
-      fxCanvas.width = window.innerWidth;
-      fxCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeFxCanvas);
-    resizeFxCanvas();
-
-    function spawnBlast(x, y, colors = ['#00f5d4', '#8b5cf6', '#fbbf24', '#ff4d00'], count = 34) {
+    function spawnBlast(x, y, colors = ['#00f5d4','#8b5cf6','#fbbf24','#ff4d00'], count = 34) {
       shockwaves.push({ x, y, r: 8, maxR: 135, alpha: 0.9, color: colors[0] });
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-        const speed = 2.5 + Math.random() * 7.5;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.5,
-          size: 3 + Math.random() * 4.5,
-          alpha: 1,
-          decay: 0.018 + Math.random() * 0.016,
-          color: colors[i % colors.length]
-        });
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45, sp = 2.5 + Math.random() * 7.5;
+        particles.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 1.5, size: 3 + Math.random()*4.5, alpha: 1, decay: 0.018 + Math.random()*0.016, color: colors[i % colors.length] });
       }
     }
-
     function spawnVictoryFireworks() {
       const w = window.innerWidth, h = window.innerHeight;
-      spawnBlast(w * 0.25, h * 0.32, ['#00f5d4', '#38bdf8', '#ffffff'], 42);
-      setTimeout(() => spawnBlast(w * 0.75, h * 0.28, ['#fbbf24', '#ff4d00', '#f59e0b'], 45), 180);
-      setTimeout(() => spawnBlast(w * 0.5, h * 0.22, ['#8b5cf6', '#00f5d4', '#10b981'], 55), 360);
+      spawnBlast(w*0.25, h*0.32, ['#00f5d4','#38bdf8','#fff'], 42);
+      setTimeout(() => spawnBlast(w*0.75, h*0.28, ['#fbbf24','#ff4d00','#f59e0b'], 45), 180);
+      setTimeout(() => spawnBlast(w*0.5, h*0.22, ['#8b5cf6','#00f5d4','#10b981'], 55), 360);
     }
-
-    function animateFx() {
+    (function animateFx() {
       fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
       for (let i = shockwaves.length - 1; i >= 0; i--) {
-        const s = shockwaves[i];
-        s.r += 6.5; s.alpha -= 0.04;
+        const s = shockwaves[i]; s.r += 6.5; s.alpha -= 0.04;
         if (s.alpha <= 0) { shockwaves.splice(i, 1); continue; }
-        fxCtx.save();
-        fxCtx.beginPath();
-        fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        fxCtx.strokeStyle = s.color;
-        fxCtx.globalAlpha = s.alpha;
-        fxCtx.lineWidth = 3;
-        fxCtx.stroke();
-        fxCtx.restore();
+        fxCtx.save(); fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+        fxCtx.strokeStyle = s.color; fxCtx.globalAlpha = s.alpha; fxCtx.lineWidth = 3; fxCtx.stroke(); fxCtx.restore();
       }
       for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.vx *= 0.97;
-        p.alpha -= p.decay;
+        const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.vx *= 0.97; p.alpha -= p.decay;
         if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-        fxCtx.save();
-        fxCtx.globalAlpha = p.alpha;
-        fxCtx.fillStyle = p.color;
-        fxCtx.shadowBlur = 10;
-        fxCtx.shadowColor = p.color;
-        fxCtx.beginPath();
-        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        fxCtx.fill();
-        fxCtx.restore();
+        fxCtx.save(); fxCtx.globalAlpha = p.alpha; fxCtx.fillStyle = p.color; fxCtx.shadowBlur = 10; fxCtx.shadowColor = p.color;
+        fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.size, 0, Math.PI*2); fxCtx.fill(); fxCtx.restore();
       }
       requestAnimationFrame(animateFx);
-    }
-    animateFx();
+    })();
 
-    /* SYNTHESIZED ARCADE BLAST, WHOOSH & VOICE ENGINE */
+    /* SOUND & VOICE ENGINE */
     class SoundFX {
       constructor() { this.enabled = true; this.ctx = null; }
       init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); }
       tone(f, t, d, v = 0.15, del = 0) {
-        if (!this.enabled) return;
-        this.init();
+        if (!this.enabled) return; this.init();
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
         o.type = t; o.frequency.setValueAtTime(f, this.ctx.currentTime + del);
         g.gain.setValueAtTime(v, this.ctx.currentTime + del);
@@ -809,36 +766,21 @@
         o.start(this.ctx.currentTime + del); o.stop(this.ctx.currentTime + del + d);
       }
       whoosh() {
-        if (!this.enabled) return;
-        this.init();
+        if (!this.enabled) return; this.init();
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = 'sine';
-        o.frequency.setValueAtTime(220, this.ctx.currentTime);
-        o.frequency.exponentialRampToValueAtTime(640, this.ctx.currentTime + 0.14);
-        g.gain.setValueAtTime(0.08, this.ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.15);
-        o.connect(g); g.connect(this.ctx.destination);
-        o.start(); o.stop(this.ctx.currentTime + 0.16);
+        o.type = 'sine'; o.frequency.setValueAtTime(220, this.ctx.currentTime); o.frequency.exponentialRampToValueAtTime(640, this.ctx.currentTime + 0.14);
+        g.gain.setValueAtTime(0.08, this.ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.15);
+        o.connect(g); g.connect(this.ctx.destination); o.start(); o.stop(this.ctx.currentTime + 0.16);
       }
       blast() {
-        if (!this.enabled) return;
-        this.init();
+        if (!this.enabled) return; this.init();
         const o = this.ctx.createOscillator(), g = this.ctx.createGain();
-        o.type = 'sawtooth';
-        o.frequency.setValueAtTime(160, this.ctx.currentTime);
-        o.frequency.exponentialRampToValueAtTime(38, this.ctx.currentTime + 0.24);
-        g.gain.setValueAtTime(0.22, this.ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.25);
-        o.connect(g); g.connect(this.ctx.destination);
-        o.start(); o.stop(this.ctx.currentTime + 0.26);
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(160, this.ctx.currentTime); o.frequency.exponentialRampToValueAtTime(38, this.ctx.currentTime + 0.24);
+        g.gain.setValueAtTime(0.22, this.ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.25);
+        o.connect(g); g.connect(this.ctx.destination); o.start(); o.stop(this.ctx.currentTime + 0.26);
       }
       tick() { this.tone(880,'sine',0.05,0.05); }
-      correct(streak = 1) {
-        const boost = Math.min(streak * 35, 180);
-        this.tone(523.25 + boost,'triangle',0.12,0.2,0);
-        this.tone(659.25 + boost,'triangle',0.12,0.2,0.07);
-        this.tone(783.99 + boost,'triangle',0.22,0.25,0.14);
-      }
+      correct(streak = 1) { const b = Math.min(streak*35, 180); this.tone(523.25+b,'triangle',0.12,0.2,0); this.tone(659.25+b,'triangle',0.12,0.2,0.07); this.tone(783.99+b,'triangle',0.22,0.25,0.14); }
       wrong() { this.blast(); this.tone(190,'sawtooth',0.18,0.18,0); this.tone(135,'sawtooth',0.28,0.2,0.12); }
       win() { this.blast(); [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone(f,'triangle',0.26,0.22,i*0.09)); }
     }
@@ -850,20 +792,46 @@
     }
     function speakText(text, btnEl = null) {
       if (!sfx.enabled || !('speechSynthesis' in window)) return;
-      const was = btnEl && btnEl.classList.contains('speaking');
-      stopSpeaking();
-      if (was) return;
-      const u = new SpeechSynthesisUtterance(String(text).replace(/[*#_`]/g, ''));
-      u.rate = 1.02;
-      const vs = window.speechSynthesis.getVoices();
-      const pref = vs.find(v => v.lang.includes('en-IN')) || vs.find(v => v.lang.startsWith('en'));
+      const was = btnEl && btnEl.classList.contains('speaking'); stopSpeaking(); if (was) return;
+      const u = new SpeechSynthesisUtterance(String(text).replace(/[*#_`]/g, '')); u.rate = 1.02;
+      const vs = window.speechSynthesis.getVoices(), pref = vs.find(v => v.lang.includes('en-IN')) || vs.find(v => v.lang.startsWith('en'));
       if (pref) u.voice = pref;
       if (btnEl) btnEl.classList.add('speaking');
       u.onend = u.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
       window.speechSynthesis.speak(u);
     }
 
-    /* SHOP, PROFILE & STREAKS */
+    /* PWA APP ICON INSTALLER */
+    let deferredInstall = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
+
+    async function triggerAppInstall(hintEl = null) {
+      const showHint = (msg) => {
+        if (hintEl) { hintEl.textContent = msg; hintEl.classList.remove('hidden'); }
+        else showError(msg, false);
+      };
+      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+        showHint('✅ StudySnap is already installed as an app on your device!'); return;
+      }
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        const choice = await deferredInstall.userChoice;
+        deferredInstall = null;
+        if (choice.outcome === 'accepted') { sfx.win(); spawnVictoryFireworks(); showHint('✅ StudySnap icon added to your screen!'); }
+        else showHint('You can add the StudySnap icon anytime using the 📲 button at the top.');
+        return;
+      }
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      showHint(isIOS
+        ? 'On iPhone / iPad Safari: tap the Share button (⬆️) at the bottom, then tap "Add to Home Screen".'
+        : 'Click the Install App icon (📲 / 💻) on the right side of your Chrome/Edge address bar, or open the browser menu (⋮) → "Install StudySnap".');
+    }
+
+    $('install-pwa-btn').addEventListener('click', () => triggerAppInstall(null));
+    $('survey-install-btn').addEventListener('click', () => triggerAppInstall($('survey-install-hint')));
+    $('big-install-btn').addEventListener('click', () => triggerAppInstall($('big-install-hint')));
+
+    /* SHOP, PROFILE & BIG CHEERING STREAK WIDGET */
     const SHOP_THEMES = [
       { id:'cyan', name:'Cyber Cyan', cost:0, primary:'#00f5d4', glow:'rgba(0,245,212,0.22)', secondary:'#8b5cf6' },
       { id:'matrix', name:'Matrix Hacker', cost:300, primary:'#22c55e', glow:'rgba(34,197,94,0.22)', secondary:'#10b981' },
@@ -888,14 +856,10 @@
     }
     function getProfile() {
       const vid = getVisitorId(), num = parseInt(vid.slice(2,6), 36) % 9000 + 1000;
-      const def = { visitorId:vid, name:`Visitor #${num}`, isDefaultName:true, targetClass:'Class 10', surveyCompleted:false, xp:0, games:0, streak:0, dayStreak:1, lastActiveDate:'', dailyXp:0, dailyXpDate:todayStr(), unlockedThemes:['cyan'], equippedTheme:'cyan', unlockedTitles:['rookie'], equippedTitle:'rookie', notifyEnabled:false, lastNotifiedDate:'' };
+      const def = { visitorId:vid, name:`Visitor #${num}`, isDefaultName:true, targetClass:'Class 8', surveyCompleted:false, xp:0, games:0, streak:0, dayStreak:1, lastActiveDate:'', dailyXp:0, dailyXpDate:todayStr(), unlockedThemes:['cyan'], equippedTheme:'cyan', unlockedTitles:['rookie'], equippedTitle:'rookie', notifyEnabled:false, lastNotifiedDate:'' };
       try { return { ...def, ...(JSON.parse(localStorage.getItem(PROFILE_KEY)) || {}) }; } catch { return def; }
     }
-    function saveProfile(p, addedXp = 0) {
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
-      refreshProfileUI();
-      syncWithGlobalLeaderboard(p, addedXp);
-    }
+    function saveProfile(p, addedXp = 0) { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); refreshProfileUI(); syncWithGlobalLeaderboard(p, addedXp); }
     function recordDailyProgress(xpEarned) {
       const p = getProfile(), t = todayStr(), y = new Date(Date.now() - 86400000).toISOString().slice(0,10);
       if (p.dailyXpDate !== t) { p.dailyXp = 0; p.dailyXpDate = t; }
@@ -904,7 +868,6 @@
       p.xp += xpEarned; p.games += 1;
       saveProfile(p, xpEarned);
     }
-
     function applyTheme(id) {
       const t = SHOP_THEMES.find(x => x.id === id) || SHOP_THEMES[0];
       document.documentElement.style.setProperty('--primary', t.primary);
@@ -915,41 +878,47 @@
     function refreshProfileUI() {
       const p = getProfile(); applyTheme(p.equippedTheme);
       const dXp = p.dailyXpDate === todayStr() ? p.dailyXp : 0;
+      const pct = Math.min(100, Math.round((dXp / 500) * 100));
+      const cheerMsg = dXp >= 500
+        ? `⚡ UNSTOPPABLE, ${p.name}! You crushed today's 500 XP goal and your flame is blazing!`
+        : dXp >= 200 ? `🔥 Massive momentum, ${p.name}! Over halfway to your daily goal — keep rolling!`
+        : dXp > 0 ? `Nice spark, ${p.name}! One more chapter quiz locks in your flame!`
+        : `Hey ${p.name}! Light up your ${p.dayStreak}-day streak with one quick quiz or river milestone today!`;
+
       $('nav-xp').textContent = `${p.xp} XP`;
       $('shop-xp-balance').textContent = `${p.xp} XP`;
       $('widget-streak').textContent = `🔥 ${p.dayStreak} Day Streak`;
-      $('daily-xp-fill').style.width = `${Math.min(100, Math.round((dXp/500)*100))}%`;
+      $('daily-xp-fill').style.width = `${pct}%`;
       $('daily-xp-label').textContent = `${dXp} / 500 Daily XP Goal`;
+      $('widget-cheer').textContent = cheerMsg;
       $('widget-class-pill').textContent = p.isDefaultName ? `✏️ ${p.targetClass} (Change)` : `🎓 ${p.name} • ${p.targetClass} ✏️`;
 
-      $('widget-cheer').textContent = dXp >= 500
-        ? `⚡ Unstoppable, ${p.name}! You crushed today's 500 XP goal!`
-        : dXp >= 200 ? `🔥 Awesome momentum, ${p.name}! Over halfway to your daily goal!`
-        : dXp > 0 ? `Nice spark, ${p.name}! One more round locks in your streak!`
-        : `Hey ${p.name}! Just one quick quiz or river chapter lights up your streak today!`;
+      $('big-streak-num').textContent = `🔥 ${p.dayStreak} Day Streak`;
+      $('big-cheer-quote').textContent = cheerMsg;
+      $('big-daily-fill').style.width = `${pct}%`;
+      $('big-daily-label').textContent = `${dXp} / 500 Daily XP Goal (${p.xp} Total XP)`;
 
-      const nb = $('notify-toggle-btn');
-      const on = p.notifyEnabled && 'Notification' in window && Notification.permission === 'granted';
+      const nb = $('notify-toggle-btn'), on = p.notifyEnabled && 'Notification' in window && Notification.permission === 'granted';
       nb.textContent = on ? '🔔 Daily Ping On' : '🔔 Remind Me';
       nb.classList.toggle('active', on);
-
       $('profile-name-input').value = p.isDefaultName ? '' : p.name;
       if ($('profile-class-select').options.length) $('profile-class-select').value = p.targetClass;
       if ($('class-select').options.length) $('class-select').value = p.targetClass;
-      renderShop(p);
-      updateMistakeVaultUI();
+      renderShop(p); updateMistakeVaultUI();
     }
 
     $('mascot-orb').addEventListener('click', (e) => {
-      const r = e.currentTarget.getBoundingClientRect();
-      sfx.blast();
-      spawnBlast(r.left + r.width / 2, r.top + r.height / 2, ['#ff4d00', '#fbbf24', '#00f5d4'], 36);
+      const r = e.currentTarget.getBoundingClientRect(); sfx.blast();
+      spawnBlast(r.left + r.width/2, r.top + r.height/2, ['#ff4d00','#fbbf24','#00f5d4'], 40);
     });
+    $('open-big-cheer-btn').addEventListener('click', () => { sfx.win(); $('big-cheer-modal').classList.remove('hidden'); spawnVictoryFireworks(); });
+    $('close-big-cheer-btn').addEventListener('click', () => $('big-cheer-modal').classList.add('hidden'));
+    $('big-cheer-orb').addEventListener('click', (e) => { const r = e.currentTarget.getBoundingClientRect(); sfx.blast(); spawnBlast(r.left+r.width/2, r.top+r.height/2, ['#ff4d00','#fde047','#00f5d4'], 50); });
+    $('big-cheer-boost-btn').addEventListener('click', () => { sfx.win(); spawnVictoryFireworks(); });
 
     async function triggerSingleDailyPing(welcome = false) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      const p = getProfile(), t = todayStr();
-      if (!welcome && p.lastNotifiedDate === t) return;
+      const p = getProfile(), t = todayStr(); if (!welcome && p.lastNotifiedDate === t) return;
       const title = welcome ? '⚡ StudySnap Daily Reminder Active!' : `🔥 Protect your ${p.dayStreak}-day StudySnap streak!`;
       const body = welcome ? 'We will send one gentle reminder per day to help you stay consistent.' : `Hey ${p.name}, take 60 seconds for one chapter quiz on your Learning River!`;
       try {
@@ -959,50 +928,39 @@
         if (!welcome) { p.lastNotifiedDate = t; saveProfile(p); }
       } catch {}
     }
-
     $('notify-toggle-btn').addEventListener('click', async () => {
-      if (!('Notification' in window)) { showError('Install StudySnap to your Home Screen to enable daily reminders.'); return; }
+      if (!('Notification' in window)) { showError('Install StudySnap to your Home Screen to enable daily reminders.', false); return; }
       const perm = await Notification.requestPermission();
       if (perm === 'granted') { const p = getProfile(); p.notifyEnabled = true; saveProfile(p); triggerSingleDailyPing(true); }
-      else showError('Notification permission was declined. You can enable it anytime in browser settings.');
+      else showError('Notification permission was declined. You can enable it anytime in browser settings.', false);
     });
 
-    /* CATALOG, CUSTOM SCHOOL BOOKS & INLINE LEARNING RIVER */
+    /* CATALOG, CUSTOM BOOKS & INLINE LEARNING RIVER */
     function mergeExtraBooks(extraBooks) {
       if (!Array.isArray(extraBooks) || !window.STUDYSNAP_CATALOG) return;
       let changed = false;
       extraBooks.forEach(item => {
         if (!item || !item.cls || !item.book || !Array.isArray(item.chapters)) return;
         if (!window.STUDYSNAP_CATALOG[item.cls]) window.STUDYSNAP_CATALOG[item.cls] = {};
-        if (!window.STUDYSNAP_CATALOG[item.cls][item.book]) {
-          window.STUDYSNAP_CATALOG[item.cls][item.book] = item.chapters;
-          changed = true;
-        }
+        if (!window.STUDYSNAP_CATALOG[item.cls][item.book]) { window.STUDYSNAP_CATALOG[item.cls][item.book] = item.chapters; changed = true; }
       });
       if (changed && state.engine === 'river') populateRiverBooks();
     }
-
     function populateClassDropdowns() {
       const classes = Object.keys(window.STUDYSNAP_CATALOG || {});
-      ['class-select', 'river-class-select', 'profile-class-select', 'add-book-class', 'survey-class-select'].forEach(id => {
+      ['class-select','river-class-select','profile-class-select','add-book-class','survey-class-select'].forEach(id => {
         const sel = $(id); sel.innerHTML = '';
         classes.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); });
       });
-      const p = getProfile();
-      const validClass = classes.includes(p.targetClass) ? p.targetClass : (classes[0] || 'Class 10');
-      $('class-select').value = validClass;
-      $('river-class-select').value = validClass;
-      $('add-book-class').value = validClass;
-      $('survey-class-select').value = validClass;
+      const p = getProfile(), valid = classes.includes(p.targetClass) ? p.targetClass : (classes[0] || 'Class 8');
+      $('class-select').value = valid; $('river-class-select').value = valid; $('add-book-class').value = valid; $('survey-class-select').value = valid;
       populateRiverBooks();
     }
-
-    function getRiverProgress() { try { return JSON.parse(localStorage.getItem(RIVER_KEY) || '{}'); } catch { return {}; } }
-    function markRiverChapterDone(cls, book, ch) { const pr = getRiverProgress(); pr[`${cls}|${book}|${ch}`] = true; localStorage.setItem(RIVER_KEY, JSON.stringify(pr)); }
+    const getRiverProgress = () => { try { return JSON.parse(localStorage.getItem(RIVER_KEY) || '{}'); } catch { return {}; } };
+    const markRiverChapterDone = (cls, book, ch) => { const pr = getRiverProgress(); pr[`${cls}|${book}|${ch}`] = true; localStorage.setItem(RIVER_KEY, JSON.stringify(pr)); };
 
     function populateRiverBooks() {
-      const cls = $('river-class-select').value;
-      const books = Object.keys((window.STUDYSNAP_CATALOG || {})[cls] || {});
+      const cls = $('river-class-select').value, books = Object.keys((window.STUDYSNAP_CATALOG || {})[cls] || {});
       const sel = $('river-book-select'); sel.innerHTML = '';
       books.forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b; sel.appendChild(o); });
       renderLearningRiver();
@@ -1011,30 +969,23 @@
     let selectedRiverChapter = null;
     function renderLearningRiver() {
       const cls = $('river-class-select').value, book = $('river-book-select').value;
-      const chapters = ((window.STUDYSNAP_CATALOG || {})[cls] || {})[book] || [];
-      const prog = getRiverProgress();
-      let doneCount = 0;
-      chapters.forEach(ch => { if (prog[`${cls}|${book}|${ch}`]) doneCount++; });
+      const chapters = ((window.STUDYSNAP_CATALOG || {})[cls] || {})[book] || [], prog = getRiverProgress();
+      let doneCount = 0; chapters.forEach(ch => { if (prog[`${cls}|${book}|${ch}`]) doneCount++; });
       const pct = chapters.length ? Math.round((doneCount / chapters.length) * 100) : 0;
-
       $('river-book-title').textContent = `${cls} • ${book}`;
       $('river-progress-pct').textContent = `${doneCount}/${chapters.length} (${pct}%)`;
       $('river-progress-fill').style.width = `${pct}%`;
 
       const box = $('river-path-container'); box.innerHTML = '';
-      const pat = ['center', 'left', 'center', 'right'];
-      let firstOpen = false;
+      const pat = ['center','left','center','right']; let firstOpen = false;
       chapters.forEach((ch, idx) => {
-        const isDone = !!prog[`${cls}|${book}|${ch}`];
-        const isCur = !isDone && !firstOpen;
+        const isDone = !!prog[`${cls}|${book}|${ch}`], isCur = !isDone && !firstOpen;
         if (isCur) firstOpen = true;
-        const w = document.createElement('div');
-        w.className = `river-node-wrap ${pat[idx % pat.length]}`;
+        const w = document.createElement('div'); w.className = `river-node-wrap ${pat[idx % pat.length]}`;
         w.innerHTML = `<button type="button" class="river-node-btn ${isDone?'done':isCur?'current':''}">${isDone?'★':isCur?'⚡':idx+1}</button><div class="river-label">${idx+1}. ${escapeHtml(ch)}</div>`;
         w.querySelector('button').addEventListener('click', (e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          sfx.whoosh();
-          spawnBlast(r.left + r.width / 2, r.top + r.height / 2, ['#00f5d4', '#38bdf8'], 18);
+          const r = e.currentTarget.getBoundingClientRect(); sfx.whoosh();
+          spawnBlast(r.left+r.width/2, r.top+r.height/2, ['#00f5d4','#38bdf8'], 18);
           selectedRiverChapter = { cls, book, ch };
           $('chap-modal-title').textContent = ch; $('chap-modal-sub').textContent = `${cls} • ${book}`;
           $('chapter-modal').classList.remove('hidden');
@@ -1042,7 +993,6 @@
         box.appendChild(w);
       });
     }
-
     $('river-class-select').addEventListener('change', populateRiverBooks);
     $('river-book-select').addEventListener('change', renderLearningRiver);
     $('close-chap-modal').addEventListener('click', () => $('chapter-modal').classList.add('hidden'));
@@ -1052,6 +1002,7 @@
       $('chapter-modal').classList.add('hidden');
       state.activeRiverNode = { ...selectedRiverChapter };
       $('class-select').value = selectedRiverChapter.cls;
+      clearPhoto(); state.inputMode = 'topic'; renderAttachBar();
       setEngine('quiz'); $('main-prompt-input').value = `${selectedRiverChapter.ch} (${selectedRiverChapter.book})`;
       launchPrimaryAction();
     });
@@ -1059,11 +1010,11 @@
       if (!selectedRiverChapter) return;
       $('chapter-modal').classList.add('hidden');
       $('class-select').value = selectedRiverChapter.cls;
+      clearPhoto(); state.inputMode = 'topic'; renderAttachBar();
       setEngine('notes'); $('main-prompt-input').value = `${selectedRiverChapter.ch} (${selectedRiverChapter.book})`;
       launchPrimaryAction();
     });
 
-    // Add Custom School Book Modal
     $('open-add-book-btn').addEventListener('click', () => { $('add-book-class').value = $('river-class-select').value; $('add-book-modal').classList.remove('hidden'); });
     $('close-add-book-btn').addEventListener('click', () => $('add-book-modal').classList.add('hidden'));
     $('submit-add-book-btn').addEventListener('click', async () => {
@@ -1074,15 +1025,10 @@
         const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'add_custom_book', studentClass:cls, bookName, chaptersText }) });
         const data = await res.json();
         if (res.ok && data.added) {
-          mergeExtraBooks([data.added]);
-          $('river-class-select').value = data.added.cls;
-          populateRiverBooks();
-          $('river-book-select').value = data.added.book;
-          renderLearningRiver();
-          $('add-book-name').value = ''; $('add-book-chapters').value = '';
-          $('add-book-modal').classList.add('hidden');
-          sfx.win();
-          spawnVictoryFireworks();
+          mergeExtraBooks([data.added]); $('river-class-select').value = data.added.cls; populateRiverBooks();
+          $('river-book-select').value = data.added.book; renderLearningRiver();
+          $('add-book-name').value = ''; $('add-book-chapters').value = ''; $('add-book-modal').classList.add('hidden');
+          sfx.win(); spawnVictoryFireworks();
         }
       } catch {}
       btn.disabled = false; btn.textContent = 'Add Book to Learning River ✨';
@@ -1090,43 +1036,24 @@
 
     /* ONE-TIME WELCOME SURVEY */
     $('save-survey-btn').addEventListener('click', (e) => {
-      const r = e.currentTarget.getBoundingClientRect();
-      const p = getProfile();
-      const chosenClass = $('survey-class-select').value;
-      const chosenName = $('survey-name-input').value.trim();
-      p.targetClass = chosenClass;
-      p.surveyCompleted = true;
-      if (chosenName && !isBadSearch(chosenName)) {
-        p.name = chosenName.slice(0, 28);
-        p.isDefaultName = false;
-      }
-      saveProfile(p);
-      $('class-select').value = chosenClass;
-      $('river-class-select').value = chosenClass;
-      populateRiverBooks();
+      const r = e.currentTarget.getBoundingClientRect(), p = getProfile();
+      const chosenClass = $('survey-class-select').value, chosenName = $('survey-name-input').value.trim();
+      p.targetClass = chosenClass; p.surveyCompleted = true;
+      if (chosenName && !isBadSearch(chosenName)) { p.name = chosenName.slice(0, 28); p.isDefaultName = false; }
+      saveProfile(p); $('class-select').value = chosenClass; $('river-class-select').value = chosenClass; populateRiverBooks();
       $('welcome-survey-modal').classList.add('hidden');
-      sfx.blast();
-      spawnBlast(r.left + r.width / 2, r.top + r.height / 2, ['#00f5d4', '#8b5cf6', '#fbbf24'], 45);
+      sfx.blast(); spawnBlast(r.left+r.width/2, r.top+r.height/2, ['#00f5d4','#8b5cf6','#fbbf24'], 45);
     });
 
     /* LEADERBOARD, CLASS BATTLE & TOURNAMENTS */
     async function syncWithGlobalLeaderboard(prof = null, addedXp = 0) {
-      const p = prof || getProfile();
-      const titleObj = SHOP_TITLES.find(t => t.id === p.equippedTitle) || SHOP_TITLES[0];
+      const p = prof || getProfile(), titleObj = SHOP_TITLES.find(t => t.id === p.equippedTitle) || SHOP_TITLES[0];
       try {
-        const res = await fetch('/api/generate-quiz', {
-          method:'POST', headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({ action:'sync_player', visitorId:p.visitorId, name:p.name, targetClass:p.targetClass, title:titleObj.label, xp:p.xp, games:p.games, addedXp })
-        });
+        const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'sync_player', visitorId:p.visitorId, name:p.name, targetClass:p.targetClass, title:titleObj.label, xp:p.xp, games:p.games, addedXp }) });
         const data = await res.json();
-        if (res.ok) {
-          mergeExtraBooks(data.extraBooks || []);
-          renderGlobalLeaderboard(data.players || [], p);
-          renderClassPrideBattle(data.classScores || {});
-        }
+        if (res.ok) { mergeExtraBooks(data.extraBooks || []); renderGlobalLeaderboard(data.players || [], p); renderClassPrideBattle(data.classScores || {}); }
       } catch {}
     }
-
     function renderGlobalLeaderboard(players, me) {
       const list = $('leaderboard-list'); list.innerHTML = '';
       if (!players.length) { list.innerHTML = '<div style="font-size:0.84rem;color:var(--muted);padding:10px;text-align:center;">You are #1 on the live board!</div>'; return; }
@@ -1139,41 +1066,29 @@
         list.appendChild(d);
       });
     }
-
     function renderClassPrideBattle(scores) {
-      const entries = Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,3), track = $('pride-track');
-      track.innerHTML = '';
+      const entries = Object.entries(scores).sort((a,b)=>b[1]-a[1]).slice(0,3), track = $('pride-track'); track.innerHTML = '';
       if (!entries.length) { $('pride-leader-text').textContent = 'Play a quiz to put your Class on top!'; return; }
       const tot = entries.reduce((s,[,v])=>s+v, 0) || 1, cols = ['#00f5d4','#8b5cf6','#f59e0b'];
       $('pride-leader-text').textContent = `🥇 ${entries[0][0]} leads (${entries[0][1]} XP)`;
-      entries.forEach(([cls,val], i) => {
-        const seg = document.createElement('div'); seg.style.width = `${Math.max(10, Math.round((val/tot)*100))}%`; seg.style.background = cols[i]; seg.title = `${cls}: ${val} XP`; track.appendChild(seg);
-      });
+      entries.forEach(([cls,val], i) => { const seg = document.createElement('div'); seg.style.width = `${Math.max(10, Math.round((val/tot)*100))}%`; seg.style.background = cols[i]; seg.title = `${cls}: ${val} XP`; track.appendChild(seg); });
     }
-
     async function loadTournamentStandings(tId) {
       const list = $('tourney-leaderboard-list'); list.innerHTML = '<div style="font-size:0.83rem;color:var(--muted);padding:10px;text-align:center;">Loading standings...</div>';
       try {
         const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'get_tournament', tournamentId:tId }) });
-        const data = await res.json(), board = data.board || [];
-        list.innerHTML = '';
+        const data = await res.json(), board = data.board || []; list.innerHTML = '';
         if (!board.length) { list.innerHTML = '<div style="font-size:0.83rem;color:var(--muted);padding:10px;text-align:center;">No entries yet — be the first Champion!</div>'; return; }
-        board.forEach((b, i) => {
-          const d = document.createElement('div'); d.className = 'lb-row';
-          d.innerHTML = `<span><strong>#${i+1} ${escapeHtml(b.name)}</strong> (${escapeHtml(b.cls)})</span><span style="color:var(--primary);font-weight:700;">${b.score} PTS (${b.correct}/5)</span>`;
-          list.appendChild(d);
-        });
+        board.forEach((b, i) => { const d = document.createElement('div'); d.className = 'lb-row'; d.innerHTML = `<span><strong>#${i+1} ${escapeHtml(b.name)}</strong> (${escapeHtml(b.cls)})</span><span style="color:var(--primary);font-weight:700;">${b.score} PTS (${b.correct}/5)</span>`; list.appendChild(d); });
       } catch {}
     }
-
     document.querySelectorAll('[data-tourney]').forEach(btn => btn.addEventListener('click', () => {
       const deck = window.STUDYSNAP_INSTANT_DECKS[btn.dataset.tourney]; if (!deck) return;
-      sfx.whoosh(); state.activeTournament = deck; state.activeRiverNode = null; state.isMistakeVaultRound = false; state.ghostTimes = null;
-      startQuiz(deck);
+      sfx.whoosh(); state.activeTournament = deck; state.activeRiverNode = null; state.isMistakeVaultRound = false; state.ghostTimes = null; startQuiz(deck);
     }));
     $('tourney-board-select').addEventListener('change', (e) => loadTournamentStandings(e.target.value));
 
-    /* SHOP, MISTAKE VAULT & LOCAL QUIZ HISTORY */
+    /* SHOP, MISTAKES & HISTORY */
     function renderShop(prof) {
       const fillGrid = (gridId, list, unlockedKey, equippedKey) => {
         const g = $(gridId); g.innerHTML = '';
@@ -1185,9 +1100,8 @@
             const p = getProfile();
             if (p[unlockedKey].includes(item.id)) { p[equippedKey] = item.id; sfx.whoosh(); }
             else if (!item.rewardOnly && p.xp >= item.cost) {
-              const r = e.currentTarget.getBoundingClientRect();
-              p.xp -= item.cost; p[unlockedKey].push(item.id); p[equippedKey] = item.id;
-              sfx.win(); spawnBlast(r.left + r.width/2, r.top + r.height/2, ['#fbbf24', '#00f5d4', '#8b5cf6'], 36);
+              const r = e.currentTarget.getBoundingClientRect(); p.xp -= item.cost; p[unlockedKey].push(item.id); p[equippedKey] = item.id;
+              sfx.win(); spawnBlast(r.left+r.width/2, r.top+r.height/2, ['#fbbf24','#00f5d4','#8b5cf6'], 36);
             }
             saveProfile(p);
           });
@@ -1197,27 +1111,24 @@
       fillGrid('shop-themes-grid', SHOP_THEMES, 'unlockedThemes', 'equippedTheme');
       fillGrid('shop-titles-grid', SHOP_TITLES, 'unlockedTitles', 'equippedTitle');
     }
-
     const getMistakes = () => { try { return JSON.parse(localStorage.getItem(MISTAKES_KEY) || '[]'); } catch { return []; } };
-    function addMistakeToVault(q) { const l = getMistakes(); if (!l.some(x=>x.q===q.q)) { l.unshift(q); if (l.length>30) l.pop(); localStorage.setItem(MISTAKES_KEY, JSON.stringify(l)); updateMistakeVaultUI(); } }
-    function removeMistakeFromVault(qt) { localStorage.setItem(MISTAKES_KEY, JSON.stringify(getMistakes().filter(x=>x.q!==qt))); updateMistakeVaultUI(); }
-    function updateMistakeVaultUI() { const c = getMistakes().length; $('mistake-count-label').textContent = c ? `${c} to clear` : '0 missed'; }
+    const addMistakeToVault = (q) => { const l = getMistakes(); if (!l.some(x=>x.q===q.q)) { l.unshift(q); if (l.length>30) l.pop(); localStorage.setItem(MISTAKES_KEY, JSON.stringify(l)); updateMistakeVaultUI(); } };
+    const removeMistakeFromVault = (qt) => { localStorage.setItem(MISTAKES_KEY, JSON.stringify(getMistakes().filter(x=>x.q!==qt))); updateMistakeVaultUI(); };
+    const updateMistakeVaultUI = () => { const c = getMistakes().length; $('mistake-count-label').textContent = c ? `${c} to clear` : '0 missed'; };
 
     $('open-mistakes-btn').addEventListener('click', () => {
       const m = getMistakes();
-      if (!m.length) { showError('Your Mistake Vault is clear! Missed quiz questions will appear here for revision.'); return; }
+      if (!m.length) { showError('Your Mistake Vault is clear! Missed quiz questions will appear here for revision.', false); return; }
       sfx.whoosh(); state.isMistakeVaultRound = true; state.activeTournament = null; state.activeRiverNode = null; state.ghostTimes = null;
       startQuiz({ title:'🧠 Mistake Vault Revision', questions:m.slice(0,5) });
     });
-
     function saveLocalQuiz(k, obj) {
       try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)||'{}'), ks = Object.keys(c); if (ks.length>=25) delete c[ks[0]]; c[k]=obj; localStorage.setItem(CACHE_KEY, JSON.stringify(c)); renderSidebarHistory(); } catch {}
     }
     function renderSidebarHistory() {
       try {
         const entries = Object.values(JSON.parse(localStorage.getItem(CACHE_KEY)||'{}')).reverse(), box = $('sidebar-history-list');
-        if (!entries.length) return;
-        box.innerHTML = '';
+        if (!entries.length) return; box.innerHTML = '';
         entries.forEach(q => {
           const b = document.createElement('button'); b.className = 'history-item';
           b.innerHTML = `<span>⚡ ${escapeHtml(q.title)}</span><span style="color:var(--primary);font-size:0.74rem;">Play</span>`;
@@ -1254,10 +1165,7 @@
       const isRiver = eng === 'river';
       $('prompt-composer-body').classList.toggle('hidden', isRiver);
       $('inline-river-panel').classList.toggle('hidden', !isRiver);
-      if (isRiver) {
-        renderLearningRiver();
-        return;
-      }
+      if (isRiver) { renderLearningRiver(); return; }
       const sb = $('start-btn'); sb.classList.remove('notes-mode-btn','snap-mode-btn');
       if (eng === 'notes') sb.classList.add('notes-mode-btn');
       if (eng === 'snap') sb.classList.add('snap-mode-btn');
@@ -1276,7 +1184,6 @@
     $('back-home-btn').addEventListener('click', () => { sfx.whoosh(); switchScreen('home'); });
     $('play-again-btn').addEventListener('click', () => { sfx.whoosh(); switchScreen('home'); });
     $('header-brand').addEventListener('click', () => { sfx.whoosh(); switchScreen('home'); });
-
     $('sidebar-river-btn').addEventListener('click', () => { closeSidebar(); switchScreen('home'); setEngine('river'); });
     $('tile-tourney-btn').addEventListener('click', () => { sfx.whoosh(); loadTournamentStandings($('tourney-board-select').value); switchScreen('tournament'); });
     $('sidebar-tourney-btn').addEventListener('click', () => { closeSidebar(); loadTournamentStandings($('tourney-board-select').value); switchScreen('tournament'); });
@@ -1287,28 +1194,24 @@
     $('close-shop-btn').addEventListener('click', () => $('shop-modal').classList.add('hidden'));
 
     const openLb = () => { sfx.whoosh(); $('profile-modal').classList.remove('hidden'); syncWithGlobalLeaderboard(); };
-    $('profile-btn').addEventListener('click', openLb);
-    $('tile-lb-btn').addEventListener('click', openLb);
-    $('widget-class-pill').addEventListener('click', openLb);
-    $('sidebar-lb-btn').addEventListener('click', () => { closeSidebar(); openLb(); });
+    $('profile-btn').addEventListener('click', openLb); $('tile-lb-btn').addEventListener('click', openLb);
+    $('widget-class-pill').addEventListener('click', openLb); $('sidebar-lb-btn').addEventListener('click', () => { closeSidebar(); openLb(); });
     $('close-modal-btn').addEventListener('click', () => $('profile-modal').classList.add('hidden'));
     $('refresh-lb-btn').addEventListener('click', () => { sfx.tick(); syncWithGlobalLeaderboard(); });
     $('save-profile-btn').addEventListener('click', (e) => {
-      const r = e.currentTarget.getBoundingClientRect();
-      const p = getProfile(), n = $('profile-name-input').value.trim();
+      const r = e.currentTarget.getBoundingClientRect(), p = getProfile(), n = $('profile-name-input').value.trim();
       if (n && !isBadSearch(n)) { p.name = n; p.isDefaultName = false; }
       p.targetClass = $('profile-class-select').value;
       saveProfile(p); $('river-class-select').value = p.targetClass; populateRiverBooks();
-      sfx.blast(); spawnBlast(r.left + r.width/2, r.top + r.height/2, ['#00f5d4', '#8b5cf6'], 26);
+      sfx.blast(); spawnBlast(r.left+r.width/2, r.top+r.height/2, ['#00f5d4','#8b5cf6'], 26);
     });
     $('sound-toggle').addEventListener('click', () => { sfx.enabled = !sfx.enabled; if (!sfx.enabled) stopSpeaking(); $('sound-toggle').textContent = sfx.enabled ? '🔊' : '🔇'; });
 
-    /* ATTACHMENTS, VOICE & SUBMIT */
+    /* ATTACHMENTS, VOICE & SUBMIT (NO LENS-QUIZ HIJACK!) */
     $('plus-attach-btn').addEventListener('click', (e) => { e.stopPropagation(); $('plus-menu').classList.toggle('hidden'); });
     document.addEventListener('click', () => $('plus-menu').classList.add('hidden'));
     $('trigger-photo-btn').addEventListener('click', () => $('photo-file-input').click());
     $('trigger-notes-btn').addEventListener('click', () => { clearPhoto(); state.inputMode = 'notes'; $('main-prompt-input').rows = 5; renderAttachBar(); });
-
     $('photo-file-input').addEventListener('change', (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
@@ -1334,12 +1237,10 @@
       else { bar.classList.add('hidden'); return; }
       $('rm-att').addEventListener('click', () => { clearPhoto(); state.inputMode = 'topic'; $('main-prompt-input').rows = 2; renderAttachBar(); });
     }
-
     function startMic(inp, btn) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { showError('Voice input works best in Chrome or Edge.'); return; }
-      const rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = false;
-      btn.classList.add('listening');
+      if (!SR) { showError('Voice input works best in Chrome or Edge.', false); return; }
+      const rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = false; btn.classList.add('listening');
       rec.onresult = (e) => { inp.value = e.results[0][0].transcript; sfx.tick(); };
       rec.onend = () => btn.classList.remove('listening');
       rec.start();
@@ -1347,7 +1248,12 @@
     $('voice-input-btn').addEventListener('click', () => startMic($('main-prompt-input'), $('voice-input-btn')));
     $('snap-mic-btn').addEventListener('click', () => startMic($('snap-followup-input'), $('snap-mic-btn')));
 
-    const showError = (m) => { $('error-msg').textContent = m; $('error-msg').classList.remove('hidden'); };
+    function showError(msg, allowRetry = true) {
+      $('error-msg-text').textContent = msg;
+      $('error-retry-btn').classList.toggle('hidden', !allowRetry);
+      $('error-msg').classList.remove('hidden');
+    }
+    $('error-retry-btn').addEventListener('click', launchPrimaryAction);
     function setBusy(b) {
       const btn = $('start-btn'); btn.disabled = b;
       btn.innerHTML = b ? '<span class="spinner"></span><span>Working...</span>' : `<span id="start-btn-label">${state.engine==='snap'?'Ask Snap AI':state.engine==='notes'?'Make Notes':'Snap Quiz'}</span><span>➤</span>`;
@@ -1357,8 +1263,8 @@
     async function launchPrimaryAction() {
       sfx.whoosh(); $('error-msg').classList.add('hidden');
       const content = $('main-prompt-input').value.trim(), cls = $('class-select').value;
-      if (state.inputMode !== 'photo' && !content) { showError('Type a chapter, speak a topic, or attach a textbook photo first!'); return; }
-      if (isBadSearch(content)) { showError("🛡️ Let's keep StudySnap safe and focused on learning! Try a school subject or chapter."); return; }
+      if (state.inputMode !== 'photo' && !content) { showError('Type a chapter, speak a topic, or attach a textbook photo first!', false); return; }
+      if (isBadSearch(content)) { showError("🛡️ Let's keep StudySnap safe and focused on learning! Try a school subject or chapter.", false); return; }
 
       if (state.engine === 'snap') {
         state.snapHistory = []; state.vivaActive = false; state.lastSnapTopic = content || 'Chapter Photo';
@@ -1379,13 +1285,12 @@
         if (state.inputMode === 'photo') { payload.imageBase64 = state.photoBase64; payload.imageMimeType = state.photoMimeType; }
         const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Busy');
+        if (!res.ok) throw new Error(data.error || `Server returned HTTP ${res.status}`);
+        if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('Quiz came back empty. Tap Retry!');
         saveLocalQuiz(cKey, data); setBusy(false); startQuiz(data);
       } catch (err) {
         setBusy(false);
-        if (err.message.includes('🛡️')) { showError(err.message); return; }
-        showError('Loading an instant practice chapter for you!');
-        setTimeout(() => startQuiz(window.STUDYSNAP_INSTANT_DECKS.class10_light), 900);
+        showError(err.message || 'Could not build this chapter quiz right now. Tap Retry!', !String(err.message).includes('🛡️'));
       }
     }
 
@@ -1401,12 +1306,11 @@
         if (state.inputMode === 'photo') { payload.imageBase64 = state.photoBase64; payload.imageMimeType = state.photoMimeType; }
         const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Busy');
+        if (!res.ok) throw new Error(data.error || `Notes returned HTTP ${res.status}`);
         if (state.inputMode !== 'photo') { try { const nc = JSON.parse(localStorage.getItem(NOTES_CACHE_KEY)||'{}'); nc[nKey]=data; localStorage.setItem(NOTES_CACHE_KEY, JSON.stringify(nc)); } catch {} }
         setBusy(false); renderNotesScreen(data, cls);
-      } catch (err) { setBusy(false); showError(err.message || 'Could not build notes right now.'); }
+      } catch (err) { setBusy(false); showError(err.message || 'Could not build notes right now. Tap Retry!', true); }
     }
-
     function renderNotesScreen(n, cls) {
       state.currentNotes = n; switchScreen('notes');
       $('notes-class-badge').textContent = `${cls} • Smart Notes`;
@@ -1423,15 +1327,14 @@
 
     /* SNAP AI + ORAL VIVA */
     $('start-viva-btn').addEventListener('click', () => { state.vivaActive = true; runSnapAI(`Start a 3-question Oral Viva on: ${state.lastSnapTopic || $('main-prompt-input').value.trim() || 'Science'}`, null, null, null, 'viva_start'); });
-
     async function runSnapAI(qText, img64 = null, imgMime = null, prevUrl = null, snapType = 'standard') {
-      if (isBadSearch(qText)) { showError("🛡️ Let's keep questions strictly educational!"); return; }
+      if (isBadSearch(qText)) { showError("🛡️ Let's keep questions strictly educational!", false); return; }
       const th = $('snap-chat-thread');
       const u = document.createElement('div'); u.className = 'snap-user-bubble'; u.innerHTML = `${prevUrl?`<img src="${prevUrl}"/>`:''}${escapeHtml(qText||'Explain this photo')}`; th.appendChild(u);
       const a = document.createElement('div'); a.className = 'snap-ai-bubble'; a.innerHTML = `<div class="snap-badge-header"><span>✨ Snap AI</span><span>Thinking...</span></div><div style="color:var(--muted);">Preparing your answer...</div>`; th.appendChild(a);
       try {
         const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'ask_snap', question:qText, studentClass:$('class-select').value, imageBase64:img64, imageMimeType:imgMime, history:state.snapHistory, snapType }) });
-        const d = await res.json(); if (!res.ok) throw new Error(d.error || 'Busy');
+        const d = await res.json(); if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
         state.snapHistory.push({ q:qText||'Photo', a:d.answer });
         const ctx = d.suggestedQuizTopic || state.lastSnapTopic || qText;
         a.innerHTML = `
@@ -1453,7 +1356,7 @@
     $('snap-followup-btn').addEventListener('click', () => { const i = $('snap-followup-input'), t = i.value.trim(); if (!t) return; i.value = ''; runSnapAI(t, null, null, null, state.vivaActive?'viva_grade':'standard'); });
     $('snap-followup-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('snap-followup-btn').click(); });
 
-    /* QUIZ GAMEPLAY, FLAMES, BLASTS, SURVIVAL & GHOST */
+    /* QUIZ GAMEPLAY */
     function startQuiz(obj) {
       state.quiz = obj;
       state.isSurvivalMode = $('format-select').value === 'survival' && obj.questions.length >= 10 && !state.isMistakeVaultRound && !state.ghostTimes && !state.activeTournament;
@@ -1512,8 +1415,7 @@
     }
 
     $('pause-timer-btn').addEventListener('click', () => {
-      if (state.answered) return;
-      sfx.tick(); state.isPaused = !state.isPaused;
+      if (state.answered) return; sfx.tick(); state.isPaused = !state.isPaused;
       if (state.isPaused) { state.wasPausedThisQuestion = true; $('pause-timer-btn').classList.add('paused'); $('pause-timer-btn').textContent = '▶ Resume'; $('timer-fill').classList.add('paused-bar'); $('pause-notice').classList.remove('hidden'); }
       else { $('pause-timer-btn').classList.remove('paused'); $('pause-timer-btn').textContent = '⏸ Pause'; $('timer-fill').classList.remove('paused-bar'); $('pause-notice').classList.add('hidden'); }
     });
@@ -1524,22 +1426,20 @@
       state.answered = true; state.isPaused = false; state.lastSelectedIndex = idx;
       clearInterval(state.timerInterval); stopSpeaking();
       $('pause-timer-btn').disabled = true; $('pause-notice').classList.add('hidden');
-
       const taken = Number((15 - state.timeLeft).toFixed(1));
       state.totalResponseTime += taken; state.questionTimes.push(taken);
 
       const q = state.quiz.questions[state.currentIndex], btns = document.querySelectorAll('.option-btn');
       btns.forEach(b => b.disabled = true);
       const ok = idx === q.answerIndex, isBoss = state.isSurvivalMode && state.currentIndex === state.quiz.questions.length - 1;
-
       const targetBtn = (idx >= 0 && btns[idx]) ? btns[idx] : btns[q.answerIndex];
       const rect = targetBtn ? targetBtn.getBoundingClientRect() : { left: window.innerWidth/2, top: window.innerHeight/2, width: 0, height: 0 };
-      const bx = rect.left + rect.width / 2, by = rect.top + rect.height / 2;
+      const bx = rect.left + rect.width/2, by = rect.top + rect.height/2;
 
       if (ok) {
         state.correctCount++; state.streak++; state.bestStreak = Math.max(state.bestStreak, state.streak);
         sfx.blast(); sfx.correct(state.streak);
-        spawnBlast(bx, by, ['#00f5d4', '#10b981', '#fbbf24', '#ff4d00'], 34 + state.streak * 10);
+        spawnBlast(bx, by, ['#00f5d4','#10b981','#fbbf24','#ff4d00'], 34 + state.streak * 10);
         btns[idx].classList.add('correct');
         const speed = state.wasPausedThisQuestion ? 0 : Math.round(state.timeLeft * 5);
         state.score += Math.round((100 + speed) * (1 + (state.streak - 1) * 0.25) * (isBoss ? 2 : 1));
@@ -1547,7 +1447,7 @@
       } else {
         sfx.wrong(); state.streak = 0;
         const qs = $('quiz-screen'); qs.classList.remove('shake-hit'); void qs.offsetWidth; qs.classList.add('shake-hit');
-        spawnBlast(bx, by, ['#ef4444', '#ff4d00', '#f59e0b'], 24);
+        spawnBlast(bx, by, ['#ef4444','#ff4d00','#f59e0b'], 24);
         if (idx >= 0 && btns[idx]) btns[idx].classList.add('wrong');
         if (btns[q.answerIndex]) btns[q.answerIndex].classList.add('correct');
         addMistakeToVault(q);
@@ -1581,12 +1481,11 @@
     $('speak-deep-btn').addEventListener('click', () => speakText(state.currentDeepExplanation, $('speak-deep-btn')));
     $('next-btn').addEventListener('click', () => { sfx.whoosh(); const out = state.isSurvivalMode && state.lives <= 0; state.currentIndex++; if (!out && state.currentIndex < state.quiz.questions.length) renderQuestion(); else showResults(); });
 
-    /* RESULTS, RIVER PROGRESS, TOURNAMENT REWARDS & GHOST */
+    /* RESULTS, GHOST & FLASHCARDS */
     async function showResults() {
       sfx.win(); spawnVictoryFireworks(); switchScreen('result');
       const tot = state.quiz.questions.length, avg = (state.totalResponseTime / Math.max(1, state.questionTimes.length)).toFixed(1);
       let bonusXp = 0, bonusNote = 'TOTAL ARCADE POINTS';
-
       if (state.activeRiverNode && state.correctCount >= 3) {
         markRiverChapterDone(state.activeRiverNode.cls, state.activeRiverNode.book, state.activeRiverNode.ch);
         bonusNote = '🌊 RIVER CHAPTER COMPLETED!'; state.activeRiverNode = null;
@@ -1602,7 +1501,6 @@
         try { await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'submit_tournament', tournamentId:t.id, visitorId:p.visitorId, name:p.name, score:state.score, correct:state.correctCount, targetClass:p.targetClass }) }); } catch {}
         state.activeTournament = null;
       }
-
       recordDailyProgress(state.score + bonusXp);
 
       let rank = 'ROOKIE LEARNER';
@@ -1627,7 +1525,6 @@
 
     const encodeGhost = (q, t, s, n) => btoa(encodeURIComponent(JSON.stringify({ t:q.title.slice(0,40), q:q.questions.map(i=>[i.q,i.options,i.answerIndex,i.explanation]), g:t, s, n })));
     const decodeGhost = (str) => { try { const c = JSON.parse(decodeURIComponent(atob(str))); return { senderName:c.n||'Friend', targetScore:Number(c.s)||0, ghostTimes:c.g||[], quiz:{ title:c.t, questions:c.q.map(a=>({q:a[0],options:a[1],answerIndex:a[2],explanation:a[3]})) } }; } catch { return null; } };
-
     $('share-btn').addEventListener('click', async () => {
       const p = getProfile(), url = `${window.location.origin}${window.location.pathname}?race=${encodeURIComponent(encodeGhost(state.quiz, state.questionTimes, state.score, p.name))}`;
       const msg = `👻 Race my Ghost on StudySnap!\n${p.name} scored ${state.score} PTS (${state.correctCount}/${state.quiz.questions.length}) on "${state.quiz.title}".\nPlay my exact same questions & beat my speed 👇\n${url}`;
@@ -1636,7 +1533,6 @@
     });
     $('solo-ghost-btn').addEventListener('click', () => { sfx.whoosh(); state.ghostTimes = [...state.questionTimes]; state.ghostTargetScore = state.score; state.ghostChallengerName = 'Your Ghost'; startQuiz(state.quiz); });
 
-    /* FLASHCARDS */
     $('open-flashcards-btn').addEventListener('click', () => { sfx.whoosh(); state.fcIndex = 0; switchScreen('flashcard'); renderFlashcard(); });
     function renderFlashcard() {
       stopSpeaking(); const c = state.quiz.questions[state.fcIndex];
@@ -1649,11 +1545,7 @@
     $('fc-next-btn').addEventListener('click', () => { sfx.tick(); state.fcIndex = (state.fcIndex + 1) % state.quiz.questions.length; renderFlashcard(); });
     $('fc-speak-btn').addEventListener('click', () => { const c = state.quiz.questions[state.fcIndex]; speakText($('flashcard-inner').classList.contains('flipped') ? `Answer: ${c.options[c.answerIndex]}. ${c.explanation}` : `Question: ${c.q}`, $('fc-speak-btn')); });
 
-    /* BOOTSTRAP, ONE-TIME SURVEY & PWA */
-    let deferredInstall = null;
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; $('install-pwa-btn').classList.remove('hidden'); });
-    $('install-pwa-btn').addEventListener('click', async () => { if (!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('install-pwa-btn').classList.add('hidden'); });
-
+    /* BOOTSTRAP */
     window.addEventListener('DOMContentLoaded', () => {
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
       populateClassDropdowns(); refreshProfileUI(); renderSidebarHistory(); syncWithGlobalLeaderboard();
@@ -1663,7 +1555,6 @@
       } else if (p.notifyEnabled && p.dailyXpDate !== todayStr()) {
         triggerSingleDailyPing(false);
       }
-
       const race = new URLSearchParams(window.location.search).get('race');
       if (race) {
         const d = decodeGhost(race);
