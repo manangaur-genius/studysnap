@@ -1,12 +1,11 @@
 const BLOCKED_REGEX = /\b(porn|xxx|nude|naked|sex|hentai|nsfw|fuck|shit|bitch|asshole|bastard|dick|pussy|boobs|kill myself|suicide|bomb making|make a bomb|terrorist|cocaine|heroin|meth|weed|drugs|murder|rape|abuse)\b/i;
 
-// Five active free-tier Gemini models; each has its own RPM/RPD quota pool
-const GEMINI_MODELS = [
-  "gemini-3.5-flash-lite",
-  "gemini-3.1-flash-lite",
-  "gemini-3.8-flash",
-  "gemini-3.6-flash",
-  "gemini-4-hydrogen"
+const FALLBACK_MODELS = [
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-2.0-flash",
+  "gemini-2.0-flash-lite",
+  "gemini-1.5-flash"
 ];
 
 function isBadQuery(text) {
@@ -59,26 +58,99 @@ async function bumpDailyUsage(kv) {
 }
 
 function parseJsonSafe(rawText) {
-  const cleaned = String(rawText || "")
-    .trim()
+  const text = String(rawText || "").trim();
+  const stripped = text
     .replace(/^```json\s*/i, "")
     .replace(/^```\s*/i, "")
     .replace(/```\s*$/i, "")
     .trim();
-  return JSON.parse(cleaned);
+
+  try {
+    return JSON.parse(stripped);
+  } catch {}
+
+  const start = stripped.indexOf("{");
+  const end = stripped.lastIndexOf("}");
+  if (start !== -1 && end > start) {
+    const slice = stripped.slice(start, end + 1);
+    try {
+      return JSON.parse(slice);
+    } catch {
+      const cleaned = slice.replace(/[\u0000-\u0019]+/g, " ");
+      return JSON.parse(cleaned);
+    }
+  }
+  throw new Error("Model output did not contain valid JSON");
+}
+
+async function getWorkingModels(apiKey, kv, forceRefresh = false) {
+  const cacheKey = "discovered_gemini_models_v2";
+  if (!forceRefresh && kv) {
+    const cached = await kvGetJson(kv, cacheKey, null);
+    if (cached && Array.isArray(cached.models) && cached.models.length > 0 && Date.now() - (cached.ts || 0) < 6 * 3600 * 1000) {
+      return { models: cached.models, discoveryError: null };
+    }
+  }
+
+  try {
+    const res = await fetch(`[https://generativelanguage.googleapis.com/v1beta/models?key=$](https://generativelanguage.googleapis.com/v1beta/models?key=$){apiKey}`);
+    if (!res.ok) {
+      let msg = res.statusText;
+      try {
+        const err = await res.json();
+        msg = err?.error?.message || msg;
+      } catch {}
+      return { models: FALLBACK_MODELS, discoveryError: `HTTP ${res.status}: ${msg}` };
+    }
+
+    const data = await res.json();
+    const rawModels = Array.isArray(data?.models) ? data.models : [];
+    const usable = rawModels
+      .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+      .map((m) => String(m.name || "").replace(/^models\//, ""))
+      .filter((id) =>
+        /^gemini-/i.test(id) &&
+        /flash/i.test(id) &&
+        !/embedding|tts|image|audio|live|veo|robotics|computer-use|thinking-exp|001$/i.test(id)
+      );
+
+    // Prefer lite & flash models in descending version order, then fallback list
+    usable.sort((a, b) => {
+      const aLite = /lite/i.test(a) ? 0 : 1;
+      const bLite = /lite/i.test(b) ? 0 : 1;
+      const aVer = parseFloat((a.match(/gemini-(\d+(?:\.\d+)?)/i) || [0, "0"])[1]);
+      const bVer = parseFloat((b.match(/gemini-(\d+(?:\.\d+)?)/i) || [0, "0"])[1]);
+      if (bVer !== aVer) return bVer - aVer;
+      if (aLite !== bLite) return aLite - bLite;
+      return a.length - b.length;
+    });
+
+    const combined = [...new Set([...usable, ...FALLBACK_MODELS])].slice(0, 8);
+    if (kv && usable.length > 0) {
+      await kvPutJson(kv, cacheKey, { ts: Date.now(), models: combined });
+    }
+    return { models: combined, discoveryError: null };
+  } catch (err) {
+    return { models: FALLBACK_MODELS, discoveryError: err.message || "Network error during discovery" };
+  }
 }
 
 async function callGeminiSmart(apiKey, sysText, parts, kv) {
+  const { models, discoveryError } = await getWorkingModels(apiKey, kv, false);
   let lastStatus = 502;
-  let lastDetail = "";
+  let lastDetail = discoveryError || "No reachable Gemini model";
+  const tried = [];
 
-  for (const model of GEMINI_MODELS) {
+  for (const model of models) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 14000);
     try {
       const res = await fetch(
         `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){model}:generateContent?key=${apiKey}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: sysText }] },
             contents: [{ parts }],
@@ -86,39 +158,61 @@ async function callGeminiSmart(apiKey, sysText, parts, kv) {
           })
         }
       );
+      clearTimeout(timer);
 
       if (res.ok) {
         const data = await res.json();
         const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (raw) {
+        if (!raw) {
+          lastStatus = 500;
+          lastDetail = `${model} returned empty text`;
+          tried.push(`${model}:empty`);
+          continue;
+        }
+        try {
           const parsed = parseJsonSafe(raw);
           await bumpDailyUsage(kv);
           return { ok: true, data: parsed, model };
+        } catch (parseErr) {
+          lastStatus = 500;
+          lastDetail = `${model} JSON parse error`;
+          tried.push(`${model}:bad-json`);
+          continue;
         }
-        lastStatus = 500;
-        lastDetail = "Empty model output";
-        continue;
       }
 
       lastStatus = res.status;
+      let errMsg = res.statusText;
       try {
         const errObj = await res.json();
-        lastDetail = errObj?.error?.message || res.statusText;
-      } catch {
-        lastDetail = res.statusText;
-      }
+        errMsg = errObj?.error?.message || errMsg;
+      } catch {}
+      lastDetail = errMsg;
+      tried.push(`${model}:${res.status}`);
 
-      // Stop immediately only on invalid API key (400/403); rotate on 404/429/500/502/503
-      if (res.status === 401 || res.status === 403) {
-        return { ok: false, status: res.status, detail: lastDetail };
+      // Stop immediately on invalid/blocked API key
+      if (res.status === 401 || res.status === 403 || /API key not valid/i.test(errMsg)) {
+        return { ok: false, status: res.status, detail: errMsg, tried };
       }
     } catch (err) {
-      lastStatus = 502;
-      lastDetail = err.message || "Network error";
+      clearTimeout(timer);
+      lastStatus = 504;
+      lastDetail = err.name === "AbortError" ? `${model} timed out` : (err.message || "Fetch error");
+      tried.push(`${model}:err`);
     }
   }
 
-  return { ok: false, status: lastStatus, detail: lastDetail };
+  return { ok: false, status: lastStatus, detail: lastDetail, tried };
+}
+
+function formatAiError(prefix, out) {
+  if (out.status === 401 || out.status === 403 || /API key not valid/i.test(out.detail || "")) {
+    return `${prefix}: Invalid GEMINI_API_KEY in Cloudflare Settings (${out.detail}).`;
+  }
+  if (out.status === 429) {
+    return `${prefix}: Free-tier rate limit hit across models (HTTP 429). Wait 20 seconds and retry.`;
+  }
+  return `${prefix} (HTTP ${out.status}): ${String(out.detail || "Temporary error").slice(0, 140)}`;
 }
 
 export async function onRequest(context) {
@@ -129,10 +223,42 @@ export async function onRequest(context) {
       status: 204,
       headers: {
         "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "POST, OPTIONS",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
         "Access-Control-Allow-Headers": "Content-Type"
       }
     });
+  }
+
+  // LIVE DIAGNOSTIC ENDPOINT: open /api/generate-quiz?debug=1 in browser to verify setup
+  if (request.method === "GET") {
+    const url = new URL(request.url);
+    if (url.searchParams.get("debug") === "1") {
+      const apiKey = env.GEMINI_API_KEY || "";
+      const kv = env.STUDYSNAP_KV || null;
+      if (!apiKey) {
+        return jsonResponse({ ok: false, hasApiKey: false, hasKv: !!kv, error: "GEMINI_API_KEY is missing in Cloudflare Pages Settings." }, 200);
+      }
+      const { models, discoveryError } = await getWorkingModels(apiKey, kv, true);
+      const ping = await callGeminiSmart(
+        apiKey,
+        'Return ONLY valid JSON: { "status": "alive" }',
+        [{ text: "Reply with alive." }],
+        kv
+      );
+      return jsonResponse({
+        ok: ping.ok,
+        hasApiKey: true,
+        keyPrefix: apiKey.slice(0, 6) + "...",
+        hasKv: !!kv,
+        discoveredModels: models,
+        discoveryError,
+        workingModel: ping.model || null,
+        errorStatus: ping.ok ? null : ping.status,
+        errorDetail: ping.ok ? null : ping.detail,
+        tried: ping.tried || []
+      });
+    }
+    return jsonResponse({ status: "StudySnap API ready. Add ?debug=1 to run diagnostics." }, 200);
   }
 
   if (request.method !== "POST") {
@@ -259,7 +385,7 @@ export async function onRequest(context) {
 
     const apiKey = env.GEMINI_API_KEY;
     if (!apiKey) {
-      return jsonResponse({ error: "Missing GEMINI_API_KEY in Cloudflare Pages environment variables." }, 503);
+      return jsonResponse({ error: "Missing GEMINI_API_KEY in Cloudflare Pages Environment Variables." }, 503);
     }
 
     // 5. ADD CUSTOM SCHOOL BOOK TO RIVER
@@ -339,7 +465,7 @@ Plain readable text only (no markdown ** or #).`;
 
       const out = await callGeminiSmart(apiKey, sys, parts, kv);
       if (!out.ok) {
-        return jsonResponse({ error: `Notes Studio hit a limit (HTTP ${out.status}). Wait 15 seconds and retry.` }, 502);
+        return jsonResponse({ error: formatAiError("Notes Studio error", out) }, 502);
       }
 
       if (!imageBase64 && kv && content && out.data?.overview) {
@@ -388,12 +514,7 @@ Student input: "${(question || "Solve and explain this photo.").slice(0, 3000)}"
 
       const out = await callGeminiSmart(apiKey, sys, parts, kv);
       if (!out.ok) {
-        const hint = out.status === 429
-          ? "Rate limit reached across free models (HTTP 429). Wait ~20 seconds and try again."
-          : out.status === 403
-          ? "API key rejected (HTTP 403). Double-check GEMINI_API_KEY in Cloudflare Settings."
-          : `Snap AI busy (HTTP ${out.status}). Try again in a moment.`;
-        return jsonResponse({ error: hint }, 502);
+        return jsonResponse({ error: formatAiError("Snap AI error", out) }, 502);
       }
 
       return jsonResponse(out.data);
@@ -418,7 +539,7 @@ Explain in 3 short, friendly sentences why "${correctAnswer}" is right using a s
       );
 
       if (!out.ok) {
-        return jsonResponse({ error: `Snap Tutor busy (HTTP ${out.status}).` }, 502);
+        return jsonResponse({ error: formatAiError("Snap Tutor error", out) }, 502);
       }
 
       return jsonResponse({ explanation: out.data?.explanation || "Review the core concept and keep going!" });
@@ -471,7 +592,7 @@ Rules: Exactly ${qCount} questions, 4 options each, answerIndex 0-3, no markdown
 
     const out = await callGeminiSmart(apiKey, sys, parts, kv);
     if (!out.ok || !Array.isArray(out.data?.questions) || out.data.questions.length === 0) {
-      return jsonResponse({ error: `Quiz builder busy (HTTP ${out.status || 502}).` }, 502);
+      return jsonResponse({ error: formatAiError("Quiz builder error", out) }, 502);
     }
 
     if (mode === "topic" && qCount === 5 && !imageBase64 && kv && content) {
@@ -481,6 +602,6 @@ Rules: Exactly ${qCount} questions, 4 options each, answerIndex 0-3, no markdown
     return jsonResponse(out.data);
   } catch (error) {
     console.error("Handler error:", error);
-    return jsonResponse({ error: "Something hiccupped — try again in a second!" }, 500);
+    return jsonResponse({ error: `Server error: ${error.message || "Unexpected failure"}` }, 500);
   }
 }
