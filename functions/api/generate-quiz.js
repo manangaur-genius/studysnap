@@ -1,11 +1,13 @@
 const BLOCKED_REGEX = /\b(porn|xxx|nude|naked|sex|hentai|nsfw|fuck|shit|bitch|asshole|bastard|dick|pussy|boobs|kill myself|suicide|bomb making|make a bomb|terrorist|cocaine|heroin|meth|weed|drugs|murder|rape|abuse)\b/i;
 
+const API_BASE = ["https:", "", "generativelanguage.googleapis.com", "v1beta", "models"].join("/");
+
 const FALLBACK_MODELS = [
-  "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
-  "gemini-2.0-flash",
-  "gemini-2.0-flash-lite",
-  "gemini-1.5-flash"
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-4-hydrogen"
 ];
 
 function isBadQuery(text) {
@@ -93,7 +95,7 @@ async function getWorkingModels(apiKey, kv, forceRefresh = false) {
   }
 
   try {
-    const res = await fetch(`[https://generativelanguage.googleapis.com/v1beta/models?key=$](https://generativelanguage.googleapis.com/v1beta/models?key=$){apiKey}`);
+    const res = await fetch(`${API_BASE}?key=${apiKey}`);
     if (!res.ok) {
       let msg = res.statusText;
       try {
