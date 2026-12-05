@@ -447,10 +447,15 @@
     </section>
 
     <!-- SCREEN 3: SNAP AI -->
+    <!-- SCREEN 3: SNAP AI -->
     <section id="snap-screen" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
         <h3 style="font-size:1.05rem;">✨ Snap AI Study Tutor</h3>
         <button type="button" id="start-viva-btn" class="ai-tutor-btn">🎙️ Start Oral Viva</button>
+      </div>
+      <div id="viva-banner" class="hidden" style="background:linear-gradient(90deg,rgba(139,92,246,0.28),rgba(0,245,212,0.16));border:1px solid var(--primary);border-radius:14px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.84rem;">
+        <span id="viva-status-text" style="font-weight:700;color:var(--primary);">🎙️ Oral Viva Active — Question 1 of 3</span>
+        <span style="font-size:0.76rem;color:var(--muted);">Tap 🎙️ below to speak or type your answer</span>
       </div>
       <div class="snap-chat-thread" id="snap-chat-thread"></div>
       <div class="snap-followup-bar">
@@ -1326,34 +1331,135 @@
     $('notes-to-quiz-btn').addEventListener('click', () => { if (!state.currentNotes) return; clearPhoto(); state.inputMode='topic'; renderAttachBar(); setEngine('quiz'); $('main-prompt-input').value = state.currentNotes.title; launchPrimaryAction(); });
 
     /* SNAP AI + ORAL VIVA */
-    $('start-viva-btn').addEventListener('click', () => { state.vivaActive = true; runSnapAI(`Start a 3-question Oral Viva on: ${state.lastSnapTopic || $('main-prompt-input').value.trim() || 'Science'}`, null, null, null, 'viva_start'); });
-    async function runSnapAI(qText, img64 = null, imgMime = null, prevUrl = null, snapType = 'standard') {
+    function updateVivaUI() {
+      const btn = $('start-viva-btn'), banner = $('viva-banner'), inp = $('snap-followup-input');
+      if (state.vivaActive) {
+        btn.textContent = '⏹ End Oral Viva';
+        banner.classList.remove('hidden');
+        $('viva-status-text').textContent = `🎙️ Oral Viva Active — Question ${Math.min(3, state.vivaStep || 1)} of 3 (${state.lastSnapTopic || 'Science'})`;
+        inp.placeholder = `🎙️ Speak or type your Viva answer (Q${Math.min(3, state.vivaStep || 1)}/3)...`;
+      } else {
+        btn.textContent = '🎙️ Start Oral Viva';
+        banner.classList.add('hidden');
+        inp.placeholder = "Ask a follow-up or answer Snap's viva question...";
+      }
+    }
+
+    function setSnapBusy(busy) {
+      state.snapBusy = busy;
+      $('start-viva-btn').disabled = busy;
+      $('snap-followup-btn').disabled = busy;
+      $('snap-followup-input').disabled = busy;
+      $('snap-followup-btn').innerHTML = busy ? '<span class="spinner"></span>' : 'Send ➤';
+    }
+
+    $('start-viva-btn').addEventListener('click', () => {
+      if (state.snapBusy) return;
+      if (state.vivaActive) {
+        state.vivaActive = false; state.vivaStep = 0; stopSpeaking(); updateVivaUI(); return;
+      }
+      sfx.whoosh();
+      const topic = state.lastSnapTopic || $('main-prompt-input').value.trim() || $('class-select').value + ' Science';
+      state.lastSnapTopic = topic;
+      state.vivaActive = true;
+      state.vivaStep = 1;
+      updateVivaUI();
+      runSnapAI(`Start a 3-question Oral Viva on: ${topic}`, null, null, null, 'viva_start', 1);
+    });
+
+    async function runSnapAI(qText, img64 = null, imgMime = null, prevUrl = null, snapType = 'standard', vivaStep = 1) {
+      if (state.snapBusy) return;
       if (isBadSearch(qText)) { showError("🛡️ Let's keep questions strictly educational!", false); return; }
+
+      setSnapBusy(true);
       const th = $('snap-chat-thread');
-      const u = document.createElement('div'); u.className = 'snap-user-bubble'; u.innerHTML = `${prevUrl?`<img src="${prevUrl}"/>`:''}${escapeHtml(qText||'Explain this photo')}`; th.appendChild(u);
-      const a = document.createElement('div'); a.className = 'snap-ai-bubble'; a.innerHTML = `<div class="snap-badge-header"><span>✨ Snap AI</span><span>Thinking...</span></div><div style="color:var(--muted);">Preparing your answer...</div>`; th.appendChild(a);
+      const u = document.createElement('div');
+      u.className = 'snap-user-bubble';
+      u.style.scrollMarginTop = '18px';
+      u.innerHTML = `${prevUrl?`<img src="${prevUrl}"/>`:''}${escapeHtml(qText||'Explain this photo')}`;
+      th.appendChild(u);
+
+      const a = document.createElement('div');
+      a.className = 'snap-ai-bubble';
+      a.innerHTML = `<div class="snap-badge-header"><span>${state.vivaActive?'🎙️ Snap Oral Viva Examiner':'✨ Snap AI'}</span><span style="display:inline-flex;align-items:center;gap:6px;"><span class="spinner" style="border-top-color:var(--primary);border-color:rgba(255,255,255,0.2);"></span>Thinking...</span></div><div style="color:var(--muted);">Preparing your response...</div>`;
+      th.appendChild(a);
+
+      // Gemini-style shift straight to the new prompt
+      requestAnimationFrame(() => u.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+
       try {
-        const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'ask_snap', question:qText, studentClass:$('class-select').value, imageBase64:img64, imageMimeType:imgMime, history:state.snapHistory, snapType }) });
-        const d = await res.json(); if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+        const res = await fetch('/api/generate-quiz', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            action:'ask_snap',
+            question:qText,
+            studentClass:$('class-select').value,
+            imageBase64:img64,
+            imageMimeType:imgMime,
+            history:state.snapHistory,
+            snapType,
+            vivaStep
+          })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || `HTTP ${res.status}`);
+
         state.snapHistory.push({ q:qText||'Photo', a:d.answer });
         const ctx = d.suggestedQuizTopic || state.lastSnapTopic || qText;
+        const isVivaTurn = snapType === 'viva_start' || snapType === 'viva_grade';
+
         a.innerHTML = `
-          <div class="snap-badge-header"><span>${state.vivaActive?'🎙️ Snap Oral Viva Examiner':'✨ Snap AI Tutor'}</span><button type="button" class="speak-btn snap-read-btn">🔊 Hear</button></div>
+          <div class="snap-badge-header"><span>${isVivaTurn?'🎙️ Snap Oral Viva Examiner':'✨ Snap AI Tutor'}</span><button type="button" class="speak-btn snap-read-btn">🔊 Hear</button></div>
           <div class="snap-answer-body">${escapeHtml(d.answer)}</div>
-          ${d.keyTakeaway?`<div class="snap-takeaway"><strong>💡 Key Takeaway:</strong> ${escapeHtml(d.keyTakeaway)}</div>`:''}
+          ${d.keyTakeaway?`<div class="snap-takeaway"><strong>💡 ${isVivaTurn?'Viva Feedback':'Key Takeaway'}:</strong> ${escapeHtml(d.keyTakeaway)}</div>`:''}
           <div class="tutor-actions">
             <button type="button" class="quiz-from-snap-btn">⚡ Quiz Me</button>
             <button type="button" class="ai-tutor-btn snap-trick-btn">🧠 Memory Trick</button>
             <button type="button" class="ai-tutor-btn snap-formula-btn">📐 Formula Sheet</button>
             <a href="${getYouTubeSearchUrl(d.videoQuery||ctx)}" target="_blank" rel="noopener" class="video-link-btn">📺 Video</a>
           </div>`;
-        a.querySelector('.snap-read-btn').addEventListener('click', (e) => speakText(`${d.answer}. ${d.keyTakeaway||''}`, e.currentTarget));
+
+        const readBtn = a.querySelector('.snap-read-btn');
+        readBtn.addEventListener('click', (e) => speakText(`${d.answer}. ${d.keyTakeaway||''}`, e.currentTarget));
         a.querySelector('.snap-trick-btn').addEventListener('click', () => runSnapAI(`Memory trick for: ${ctx}`, null, null, null, 'memory_trick'));
         a.querySelector('.snap-formula-btn').addEventListener('click', () => runSnapAI(`Formula sheet for: ${ctx}`, null, null, null, 'formula_sheet'));
         a.querySelector('.quiz-from-snap-btn').addEventListener('click', () => { clearPhoto(); state.inputMode='topic'; renderAttachBar(); setEngine('quiz'); $('main-prompt-input').value = ctx; launchPrimaryAction(); });
-      } catch (err) { a.innerHTML = `<div class="snap-badge-header"><span>✨ Snap AI</span></div><div style="color:var(--accent);">${escapeHtml(err.message)}</div>`; }
+
+        if (snapType === 'viva_grade') {
+          if (vivaStep >= 3) {
+            state.vivaActive = false;
+            state.vivaStep = 0;
+            recordDailyProgress(100);
+            sfx.win();
+            spawnVictoryFireworks();
+          } else {
+            state.vivaStep = vivaStep + 1;
+          }
+          updateVivaUI();
+        }
+
+        if (isVivaTurn && sfx.enabled) {
+          speakText(d.answer, readBtn);
+        }
+
+        requestAnimationFrame(() => a.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+      } catch (err) {
+        a.innerHTML = `<div class="snap-badge-header"><span>✨ Snap AI</span></div><div style="color:var(--accent);">${escapeHtml(err.message)}</div>`;
+      } finally {
+        setSnapBusy(false);
+        $('snap-followup-input').focus();
+      }
     }
-    $('snap-followup-btn').addEventListener('click', () => { const i = $('snap-followup-input'), t = i.value.trim(); if (!t) return; i.value = ''; runSnapAI(t, null, null, null, state.vivaActive?'viva_grade':'standard'); });
+
+    $('snap-followup-btn').addEventListener('click', () => {
+      if (state.snapBusy) return;
+      const i = $('snap-followup-input'), t = i.value.trim();
+      if (!t) return;
+      i.value = '';
+      sfx.whoosh();
+      runSnapAI(t, null, null, null, state.vivaActive ? 'viva_grade' : 'standard', state.vivaStep || 1);
+    });
     $('snap-followup-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('snap-followup-btn').click(); });
 
     /* QUIZ GAMEPLAY */
