@@ -260,8 +260,11 @@ export async function onRequest(context) {
     const kv = env.STUDYSNAP_KV || null;
 
     // 1. GLOBAL LEADERBOARD, CLASS BATTLE & EXTRA BOOKS
+    // 1. GLOBAL LEADERBOARD, CLASS BATTLE & EXTRA BOOKS
     if (action === "get_leaderboard" || action === "sync_player") {
       if (!kv) return jsonResponse({ players: [], classScores: {}, extraBooks: [] });
+
+      const isGhostVisitor = (p) => (Number(p?.xp) || 0) <= 0 && /^Visitor #\d+$/i.test(String(p?.name || "").trim());
 
       let players = await kvGetJson(kv, "global_players", []);
       let classScores = await kvGetJson(kv, "class_scores", {});
@@ -278,29 +281,37 @@ export async function onRequest(context) {
         const cleanGames = Math.max(0, Number(body.games) || 0);
         const addedXp = Math.max(0, Number(body.addedXp) || 0);
 
-        const idx = players.findIndex((p) => p.id === cleanId);
         const rec = { id: cleanId, name: cleanName, targetClass: cleanClass, title: cleanTitle, xp: cleanXp, games: cleanGames, lastSeen: Date.now() };
-        if (idx >= 0) {
-          players[idx] = { ...players[idx], ...rec, xp: Math.max(players[idx].xp || 0, cleanXp), games: Math.max(players[idx].games || 0, cleanGames) };
-        } else {
-          players.push(rec);
-        }
+        const beforeLen = players.length;
+        players = players.filter((p) => !isGhostVisitor(p));
 
-        players.sort((a, b) => (b.xp - a.xp) || (b.lastSeen - a.lastSeen));
-        if (players.length > 250) players = players.slice(0, 250);
-        await kvPutJson(kv, "global_players", players);
+        if (!isGhostVisitor(rec)) {
+          const idx = players.findIndex((p) => p.id === cleanId);
+          if (idx >= 0) {
+            players[idx] = { ...players[idx], ...rec, xp: Math.max(players[idx].xp || 0, cleanXp), games: Math.max(players[idx].games || 0, cleanGames) };
+          } else {
+            players.push(rec);
+          }
 
-        if (addedXp > 0 && cleanClass) {
-          classScores[cleanClass] = (classScores[cleanClass] || 0) + addedXp;
-          await kvPutJson(kv, "class_scores", classScores);
+          players.sort((a, b) => (b.xp - a.xp) || (b.lastSeen - a.lastSeen));
+          if (players.length > 250) players = players.slice(0, 250);
+          await kvPutJson(kv, "global_players", players);
+
+          if (addedXp > 0 && cleanClass) {
+            classScores[cleanClass] = (classScores[cleanClass] || 0) + addedXp;
+            await kvPutJson(kv, "class_scores", classScores);
+          }
+        } else if (players.length !== beforeLen) {
+          players.sort((a, b) => (b.xp - a.xp) || (b.lastSeen - a.lastSeen));
+          await kvPutJson(kv, "global_players", players);
         }
       } else {
+        players = players.filter((p) => !isGhostVisitor(p));
         players.sort((a, b) => (b.xp - a.xp) || (b.lastSeen - a.lastSeen));
       }
 
       return jsonResponse({ players: players.slice(0, 60), totalVisitors: players.length, classScores, extraBooks });
     }
-
     // 2. LIVE TOURNAMENTS LEADERBOARD
     if (action === "get_tournament" || action === "submit_tournament") {
       const tId = String(body.tournamentId || "science_showdown").replace(/[^a-z0-9_]/gi, "");
