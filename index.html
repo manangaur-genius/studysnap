@@ -10,6 +10,12 @@
   <link rel="apple-touch-icon" href="/favicon.svg" />
   <link rel="manifest" href="/manifest.json" />
   <title>StudySnap ⚡ Learn, Quiz & Conquer</title>
+  <meta name="description" content="StudySnap: Free NCERT & CBSE Smart Notes, 2-Minute Exam Cram, Timed Quizzes, Hindi & Sanskrit Translation, and Snap AI Tutor." />
+  <link rel="canonical" href="https://studysnap-ai.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="StudySnap ⚡ NCERT Smart Notes, 2-Min Cram & Quizzes" />
+  <meta property="og:description" content="Revise any NCERT chapter in 2 minutes, play timed quizzes, and race your friends' ghosts on StudySnap." />
+  <meta property="og:url" content="https://studysnap-ai.pages.dev/" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -539,7 +545,11 @@
           <div><div class="stat-val" id="stat-speed">0.0s</div><div class="stat-lbl">Avg Speed</div></div>
         </div>
       </div>
-      <button id="share-btn" class="btn-primary btn-share">👻 CHALLENGE FRIEND (SAME QUIZ + GHOST)</button>
+      <button id="wa-share-btn" class="btn-primary btn-share">📲 SHARE SCORE & GHOST ON WHATSAPP</button>
+      <div class="action-grid-2">
+        <button id="score-card-btn" class="btn-flashcard" style="background:linear-gradient(135deg,#00f5d4,#38bdf8);color:#05080f;">🖼️ Share Score Card</button>
+        <button id="share-btn" class="btn-secondary" style="border-color:var(--primary);color:var(--primary);">📋 Copy Ghost Link</button>
+      </div>
       <div class="action-grid-2">
         <button id="solo-ghost-btn" class="btn-ghost-solo">👻 Race My Own Ghost</button>
         <button id="open-flashcards-btn" class="btn-flashcard">🃏 Flip into Flashcards</button>
@@ -577,6 +587,13 @@
     </section>
 
     <div id="results-ad-slot" class="ad-slot hidden"></div>
+
+    <footer style="text-align:center;font-size:0.76rem;color:var(--muted);padding:14px 8px 6px;border-top:1px solid rgba(255,255,255,0.06);margin-top:8px;">
+      <span>⚡ StudySnap by Manan Gaur</span> •
+      <a href="/about.html" style="color:var(--primary);text-decoration:none;">About</a> •
+      <a href="/privacy.html" style="color:var(--primary);text-decoration:none;">Privacy Policy</a> •
+      <a href="/contact.html" style="color:var(--primary);text-decoration:none;">Contact</a>
+    </footer>
   </main>
 
   <!-- ONE-TIME WELCOME CLASS SURVEY + ADD APP ICON PROMPT -->
@@ -644,6 +661,10 @@
       <p id="chap-modal-sub" style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;"></p>
       <button type="button" id="chap-play-quiz-btn" class="btn-primary" style="margin-top:0;">⚡ Play Chapter Quiz (Advance River)</button>
       <button type="button" id="chap-read-notes-btn" class="btn-primary" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);">📝 Open Smart Notes & 2-Min Cram</button>
+      <div class="action-grid-2" style="margin-top:10px;">
+        <button type="button" id="chap-wa-share-btn" class="btn-primary btn-share" style="padding:11px;font-size:0.82rem;">📲 Share on WhatsApp</button>
+        <button type="button" id="chap-copy-link-btn" class="btn-secondary" style="padding:11px;font-size:0.82rem;">🔗 Copy Chapter Link</button>
+      </div>
     </div>
   </div>
 
@@ -879,7 +900,6 @@
           return;
         }
 
-        // Pause quiz timer politely while translating without penalizing speed bonus
         const holdQuizTimer = type === 'quiz' && !state.answered && !state.isPaused;
         if (holdQuizTimer) state.isPaused = true;
 
@@ -1721,7 +1741,7 @@
     $('speak-deep-btn').addEventListener('click', () => speakText(state.currentDeepExplanation, $('speak-deep-btn'), StudySnapLang.getCurrentLang('quiz')));
     $('next-btn').addEventListener('click', () => { sfx.whoosh(); const out = state.isSurvivalMode && state.lives <= 0; state.currentIndex++; if (!out && state.currentIndex < state.quiz.questions.length) renderQuestion(); else showResults(); });
 
-    /* RESULTS, GHOST & FLASHCARDS */
+    /* RESULTS, GHOST, DIRECT CHAPTER LINKS & SCORE CARD */
     async function showResults() {
       sfx.win(); spawnVictoryFireworks(); switchScreen('result');
       const tot = state.quiz.questions.length, avg = (state.totalResponseTime / Math.max(1, state.questionTimes.length)).toFixed(1);
@@ -1766,12 +1786,149 @@
 
     const encodeGhost = (q, t, s, n) => btoa(encodeURIComponent(JSON.stringify({ t:q.title.slice(0,40), q:q.questions.map(i=>[i.q,i.options,i.answerIndex,i.explanation]), g:t, s, n })));
     const decodeGhost = (str) => { try { const c = JSON.parse(decodeURIComponent(atob(str))); return { senderName:c.n||'Friend', targetScore:Number(c.s)||0, ghostTimes:c.g||[], quiz:{ title:c.t, questions:c.q.map(a=>({q:a[0],options:a[1],answerIndex:a[2],explanation:a[3]})) } }; } catch { return null; } };
-    $('share-btn').addEventListener('click', async () => {
-      const p = getProfile(), url = `${window.location.origin}${window.location.pathname}?race=${encodeURIComponent(encodeGhost(state.quiz, state.questionTimes, state.score, p.name))}`;
-      const msg = `👻 Race my Ghost on StudySnap!\n${p.name} scored ${state.score} PTS (${state.correctCount}/${state.quiz.questions.length}) on "${state.quiz.title}".\nPlay my exact same questions & beat my speed 👇\n${url}`;
-      try { await navigator.clipboard.writeText(msg); $('share-btn').textContent = '✅ GHOST CHALLENGE COPIED!'; setTimeout(() => $('share-btn').textContent = '👻 CHALLENGE FRIEND (SAME QUIZ + GHOST)', 3000); }
-      catch { prompt('Copy challenge:', msg); }
+
+    /* DIRECT CHAPTER SHARE LINKS (WHATSAPP + CLIPBOARD) */
+    function buildChapterShareUrl(chObj) {
+      const u = new URL(window.location.origin + window.location.pathname);
+      u.searchParams.set('cls', chObj.cls);
+      u.searchParams.set('book', chObj.book);
+      u.searchParams.set('ch', chObj.ch);
+      return u.toString();
+    }
+    $('chap-wa-share-btn').addEventListener('click', () => {
+      if (!selectedRiverChapter) return;
+      const url = buildChapterShareUrl(selectedRiverChapter);
+      const msg = `📚 StudySnap Quick Revision!\nChapter: *${selectedRiverChapter.ch}*\n(${selectedRiverChapter.cls} • ${selectedRiverChapter.book})\nOpen instant Smart Notes, 2-Min Cram & Quiz 👇\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
+    $('chap-copy-link-btn').addEventListener('click', async () => {
+      if (!selectedRiverChapter) return;
+      const url = buildChapterShareUrl(selectedRiverChapter);
+      try {
+        await navigator.clipboard.writeText(url);
+        $('chap-copy-link-btn').textContent = '✅ Link Copied!';
+        setTimeout(() => $('chap-copy-link-btn').textContent = '🔗 Copy Chapter Link', 2500);
+      } catch { prompt('Copy chapter link:', url); }
+    });
+
+    /* 1-TAP WHATSAPP GHOST SHARE + CANVAS SCORE CARD GENERATOR */
+    function buildGhostShareMessage() {
+      const p = getProfile();
+      const url = `${window.location.origin}${window.location.pathname}?race=${encodeURIComponent(encodeGhost(state.quiz, state.questionTimes, state.score, p.name))}`;
+      return `👻 *Race my Ghost on StudySnap!*\n🏆 ${p.name} scored *${state.score} PTS* (${state.correctCount}/${state.quiz.questions.length} correct, 🔥 ${state.bestStreak}x streak) on "${state.quiz.title}".\nPlay my exact same questions & beat my speed 👇\n${url}`;
+    }
+
+    $('wa-share-btn').addEventListener('click', () => {
+      sfx.whoosh();
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildGhostShareMessage())}`, '_blank', 'noopener');
+    });
+
+    $('share-btn').addEventListener('click', async () => {
+      const msg = buildGhostShareMessage();
+      try {
+        await navigator.clipboard.writeText(msg);
+        $('share-btn').textContent = '✅ Copied!';
+        setTimeout(() => $('share-btn').textContent = '📋 Copy Ghost Link', 2800);
+      } catch { prompt('Copy challenge:', msg); }
+    });
+
+    function wrapCanvasLines(ctx, text, maxWidth, maxLines = 2) {
+      const words = String(text || '').split(/\s+/), lines = [];
+      let line = '';
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+          if (lines.length === maxLines - 1) break;
+        } else line = test;
+      }
+      if (line) lines.push(line);
+      return lines.slice(0, maxLines);
+    }
+
+    async function generateScoreCardBlob() {
+      const p = getProfile(), c = document.createElement('canvas');
+      c.width = 1080; c.height = 1080;
+      const ctx = c.getContext('2d');
+      const avg = (state.totalResponseTime / Math.max(1, state.questionTimes.length)).toFixed(1);
+      const rank = $('rank-pill').textContent || 'S-TIER SCHOLAR';
+
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1080);
+      bg.addColorStop(0, '#0b0d13'); bg.addColorStop(0.55, '#151a2e'); bg.addColorStop(1, '#091a1d');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1080);
+
+      ctx.strokeStyle = 'rgba(0, 245, 212, 0.35)'; ctx.lineWidth = 6;
+      ctx.strokeRect(42, 42, 996, 996);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#00f5d4'; ctx.font = 'bold 44px sans-serif';
+      ctx.fillText('⚡ STUDYSNAP SCORE CARD', 540, 130);
+
+      ctx.fillStyle = 'rgba(139, 92, 246, 0.35)';
+      ctx.fillRect(240, 175, 600, 68);
+      ctx.strokeStyle = '#8b5cf6'; ctx.lineWidth = 3;
+      ctx.strokeRect(240, 175, 600, 68);
+      ctx.fillStyle = '#e9d5ff'; ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(rank, 540, 221);
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '600 36px sans-serif';
+      const titleLines = wrapCanvasLines(ctx, state.quiz?.title || 'Chapter Quiz', 880, 2);
+      titleLines.forEach((ln, i) => ctx.fillText(ln, 540, 315 + i * 48));
+
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 170px sans-serif';
+      ctx.fillText(String(state.score), 540, 545);
+      ctx.fillStyle = '#00f5d4'; ctx.font = 'bold 34px sans-serif';
+      ctx.fillText('ARCADE POINTS', 540, 600);
+
+      const stats = [
+        { lbl: 'ACCURACY', val: `${state.correctCount}/${state.quiz.questions.length}` },
+        { lbl: 'BEST STREAK', val: `🔥 ${state.bestStreak}x` },
+        { lbl: 'AVG SPEED', val: `${avg}s` }
+      ];
+      stats.forEach((st, i) => {
+        const bx = 95 + i * 310;
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fillRect(bx, 665, 270, 175);
+        ctx.strokeStyle = '#283046'; ctx.lineWidth = 2;
+        ctx.strokeRect(bx, 665, 270, 175);
+        ctx.fillStyle = '#00f5d4'; ctx.font = 'bold 52px sans-serif';
+        ctx.fillText(st.val, bx + 135, 745);
+        ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 24px sans-serif';
+        ctx.fillText(st.lbl, bx + 135, 800);
+      });
+
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 34px sans-serif';
+      ctx.fillText(`${p.name} • ${p.targetClass}`, 540, 920);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '600 28px sans-serif';
+      ctx.fillText('Beat my score at studysnap-ai.pages.dev', 540, 980);
+
+      return new Promise((resolve) => c.toBlob(resolve, 'image/png'));
+    }
+
+    $('score-card-btn').addEventListener('click', async () => {
+      const btn = $('score-card-btn');
+      btn.disabled = true; btn.textContent = '⏳ Creating Card...';
+      try {
+        const blob = await generateScoreCardBlob();
+        const file = new File([blob], 'studysnap-score-card.png', { type: 'image/png' });
+        const msg = buildGhostShareMessage();
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: 'StudySnap Score Card', text: msg, files: [file] });
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'studysnap-score-card.png'; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 3000);
+          btn.textContent = '✅ Card Downloaded!';
+          setTimeout(() => btn.textContent = '🖼️ Share Score Card', 2800);
+          btn.disabled = false;
+          return;
+        }
+      } catch {}
+      btn.disabled = false; btn.textContent = '🖼️ Share Score Card';
+    });
+
     $('solo-ghost-btn').addEventListener('click', () => { sfx.whoosh(); state.ghostTimes = [...state.questionTimes]; state.ghostTargetScore = state.score; state.ghostChallengerName = 'Your Ghost'; startQuiz(state.quiz, state.quiz._topicContext || state.quiz.title); });
 
     $('open-flashcards-btn').addEventListener('click', () => { sfx.whoosh(); state.fcIndex = 0; switchScreen('flashcard'); renderFlashcard(); });
@@ -1790,13 +1947,33 @@
     window.addEventListener('DOMContentLoaded', () => {
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
       populateClassDropdowns(); refreshProfileUI(); renderSidebarHistory(); syncWithGlobalLeaderboard();
+
+      const params = new URLSearchParams(window.location.search);
+      const sharedCls = params.get('cls'), sharedBook = params.get('book'), sharedCh = params.get('ch');
+      const race = params.get('race');
       const p = getProfile();
-      if (!p.surveyCompleted) {
+
+      if (sharedCls && sharedBook && sharedCh) {
+        if ([...$('class-select').options].some((o) => o.value === sharedCls)) {
+          $('class-select').value = sharedCls;
+          $('river-class-select').value = sharedCls;
+          populateRiverBooks();
+          if ([...$('river-book-select').options].some((o) => o.value === sharedBook)) {
+            $('river-book-select').value = sharedBook;
+            renderLearningRiver();
+          }
+        }
+        setEngine('river');
+        selectedRiverChapter = { cls: sharedCls, book: sharedBook, ch: sharedCh };
+        $('chap-modal-title').textContent = sharedCh;
+        $('chap-modal-sub').textContent = `${sharedCls} • ${sharedBook} (Shared Chapter)`;
+        $('chapter-modal').classList.remove('hidden');
+      } else if (!p.surveyCompleted) {
         $('welcome-survey-modal').classList.remove('hidden');
       } else if (p.notifyEnabled && p.dailyXpDate !== todayStr()) {
         triggerSingleDailyPing(false);
       }
-      const race = new URLSearchParams(window.location.search).get('race');
+
       if (race) {
         const d = decodeGhost(race);
         if (d) {
