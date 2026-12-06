@@ -12,8 +12,7 @@ const FAST_MODELS = [
 
 // 1. TOP PRIORITY: Pin your school's exact upcoming exam chapters here (cached first!)
 const PRIORITY_SCHOOL_CHAPTERS = [
-  // Example: { cls: "Class 8", book: "Science — Curiosity / Jigyasa (New NCERT)", ch: "Light: Mirrors and Lenses" },
-  // Example: { cls: "Class 8", book: "Maths — Ganita Prakash Part 1 (New NCERT)", ch: "A Square and A Cube" }
+  // Example: { cls: "Class 8", book: "Science — Curiosity / Jigyasa (New NCERT)", ch: "Light: Mirrors and Lenses" }
 ];
 
 // 2. CLASS PRIORITY ORDER: Your class & New NCERT books build first, then all other classes
@@ -34,8 +33,26 @@ const PRIORITY_CLASSES = [
   "College / Competitive"
 ];
 
+// Budget guards (override DAILY_API_BUDGET anytime in Cloudflare Pages Environment Variables)
+const DEFAULT_DAILY_API_BUDGET = 160;
+const RESERVE_FOR_LIVE_STUDENTS = 10;
+const MAX_CHAPTERS_PER_DAY_KV_SAFE = 150; // ~750 KV writes/day, safely under Cloudflare's 1,000/day free cap
+
 function makeLibKey(type, cls, content) {
   return `${type}_${cls || "any"}_${content || ""}`.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 110);
+}
+
+function getUtcDateStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getPacificDateStr() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
 }
 
 function jsonResponse(data, status = 200) {
@@ -142,6 +159,8 @@ Chapter: "${ch}"
 Generate complete exam-ready revision notes (with 2-minute exam cram Q&As) AND a 5-question Medium-difficulty quiz aligned tightly to this exact textbook chapter.`;
 
   let lastErr = "No model succeeded";
+  let hitRateLimitCount = 0;
+
   for (const model of FAST_MODELS) {
     try {
       let res = await sendToModel(apiKey, model, sys, userText, true);
@@ -162,13 +181,19 @@ Generate complete exam-ready revision notes (with 2-minute exam cram Q&As) AND a
         }
       } else {
         lastErr = `${model}: HTTP ${res.status}`;
+        if (res.status === 429) hitRateLimitCount++;
         if (res.status === 401 || res.status === 403) break;
       }
     } catch (e) {
       lastErr = `${model}: ${e.message}`;
     }
   }
-  return { ok: false, error: lastErr };
+
+  return {
+    ok: false,
+    error: lastErr,
+    quotaExhausted: hitRateLimitCount >= FAST_MODELS.length
+  };
 }
 
 function buildPriorityQueue(staticCatalog, customBooks) {
@@ -183,18 +208,15 @@ function buildPriorityQueue(staticCatalog, customBooks) {
     queue.push({ id, cls, book, ch, riverContent, tier });
   };
 
-  // Tier 1: Manually pinned school chapters
   for (const item of PRIORITY_SCHOOL_CHAPTERS) {
     if (item?.cls && item?.book && item?.ch) pushItem(item.cls, item.book, item.ch, "pinned_school");
   }
 
-  // Tier 2: Custom school books added inside the app ("+ Add School Book")
   for (const b of customBooks || []) {
     if (!b?.cls || !b?.book || !Array.isArray(b.chapters)) continue;
     for (const ch of b.chapters) pushItem(b.cls, b.book, ch, "custom_school_book");
   }
 
-  // Tier 3: Full catalog ordered by PRIORITY_CLASSES, with New NCERT books first in each class
   const allClasses = [
     ...PRIORITY_CLASSES,
     ...Object.keys(staticCatalog).filter((c) => !PRIORITY_CLASSES.includes(c))
@@ -227,10 +249,29 @@ export async function onRequest(context) {
     return jsonResponse({ ok: false, error: "STUDYSNAP_KV binding is missing." }, 500);
   }
 
+  const todayUtc = getUtcDateStr();
+  const todayPt = getPacificDateStr();
+  const dailyBudget = Math.max(20, Number(env.DAILY_API_BUDGET) || DEFAULT_DAILY_API_BUDGET);
+
   const staticCatalog = catalogModule?.STUDYSNAP_CATALOG || {};
   const customBooks = await kvGetJson(kv, "custom_books_catalog", []);
   const queue = buildPriorityQueue(staticCatalog, customBooks);
   const doneMap = await kvGetJson(kv, "auto_expand_done_map_v1", {});
+  const usageRec = await kvGetJson(kv, "daily_usage", { date: todayUtc, count: 0 });
+  const sweepState = await kvGetJson(kv, "auto_expand_daily_v1", {
+    ptDate: todayPt,
+    utcDate: todayUtc,
+    chaptersExpandedToday: 0,
+    quotaExhaustedPtDate: ""
+  });
+
+  const liveAndExpandCallsToday = usageRec.date === todayUtc ? Number(usageRec.count) || 0 : 0;
+  const chaptersExpandedToday = sweepState.utcDate === todayUtc ? Number(sweepState.chaptersExpandedToday) || 0 : 0;
+  const quotaExhaustedToday = sweepState.quotaExhaustedPtDate === todayPt;
+
+  const remainingApiBudget = Math.max(0, dailyBudget - RESERVE_FOR_LIVE_STUDENTS - liveAndExpandCallsToday);
+  const remainingKvChapters = Math.max(0, MAX_CHAPTERS_PER_DAY_KV_SAFE - chaptersExpandedToday);
+  const allowedChaptersNow = quotaExhaustedToday ? 0 : Math.min(remainingApiBudget, remainingKvChapters);
 
   // Read-only status dashboard: /api/auto-expand?status=1
   if (url.searchParams.get("status") === "1") {
@@ -242,12 +283,16 @@ export async function onRequest(context) {
       cachedChapters: doneCount,
       totalCatalogChapters: queue.length,
       percentComplete: queue.length ? `${Math.round((doneCount / queue.length) * 100)}%` : "0%",
+      todayApiCallsUsed: liveAndExpandCallsToday,
+      dailyApiBudget: dailyBudget,
+      remainingSweepBudgetToday: allowedChaptersNow,
+      chaptersExpandedToday,
+      quotaExhaustedUntilPacificMidnight: quotaExhaustedToday,
       nextUp: nextPending,
       lastRun: lastMeta
     });
   }
 
-  // Protect the write trigger with a key (override anytime via CRON_SECRET in Cloudflare Settings)
   const expectedKey = env.CRON_SECRET || "studysnap-expand";
   const providedKey = url.searchParams.get("key") || request.headers.get("x-cron-key") || "";
   if (providedKey !== expectedKey) {
@@ -258,8 +303,27 @@ export async function onRequest(context) {
     return jsonResponse({ ok: false, error: "GEMINI_API_KEY is missing in Cloudflare Settings." }, 503);
   }
 
-  // Keep batch at 1-3 chapters per run so subrequests & KV daily write limits stay safely in free tier
-  const batchSize = Math.min(3, Math.max(1, Number(url.searchParams.get("batch")) || 2));
+  if (quotaExhaustedToday) {
+    return jsonResponse({
+      ok: true,
+      skipped: true,
+      reason: "Gemini daily quota already reached for today (Pacific Time). Waiting for midnight PT reset."
+    });
+  }
+
+  if (allowedChaptersNow <= 0) {
+    return jsonResponse({
+      ok: true,
+      skipped: true,
+      reason: "Daily pre-reset expansion budget already used safely (live-student buffer + KV limit preserved).",
+      todayApiCallsUsed: liveAndExpandCallsToday,
+      chaptersExpandedToday
+    });
+  }
+
+  // Up to 3 chapters per 2-minute burst keeps RPM & Worker execution safely within limits
+  const requestedBatch = Math.min(3, Math.max(1, Number(url.searchParams.get("batch")) || 3));
+  const batchSize = Math.min(requestedBatch, allowedChaptersNow);
   const pending = queue.filter((item) => !doneMap[item.id]).slice(0, batchSize);
 
   if (pending.length === 0) {
@@ -272,17 +336,21 @@ export async function onRequest(context) {
 
   const processed = [];
   const errors = [];
+  let hitQuotaWall = false;
 
   for (const item of pending) {
     const result = await generateChapterBundle(apiKey, item.cls, item.book, item.ch);
     if (!result.ok) {
       errors.push({ chapter: item.ch, error: result.error });
+      if (result.quotaExhausted) {
+        hitQuotaWall = true;
+        break;
+      }
       continue;
     }
 
     const { notes, quiz } = result.bundle;
 
-    // Save BOTH exact River keys and short manual-search keys so every entry point hits KV (0 API calls)
     await kvPutJson(kv, makeLibKey("notes", item.cls, item.riverContent), notes);
     await kvPutJson(kv, makeLibKey("notes", item.cls, item.ch), notes);
     await kvPutJson(kv, makeLibKey("quiz", item.cls, item.riverContent), quiz);
@@ -297,12 +365,24 @@ export async function onRequest(context) {
     });
   }
 
+  const newUsageCount = liveAndExpandCallsToday + processed.length;
+  const newChaptersToday = chaptersExpandedToday + processed.length;
+
+  await kvPutJson(kv, "daily_usage", { date: todayUtc, count: newUsageCount });
+  await kvPutJson(kv, "auto_expand_daily_v1", {
+    ptDate: todayPt,
+    utcDate: todayUtc,
+    chaptersExpandedToday: newChaptersToday,
+    quotaExhaustedPtDate: hitQuotaWall ? todayPt : ""
+  });
+
   const totalDone = queue.filter((q) => doneMap[q.id]).length;
   const statusSummary = {
     lastRunAt: new Date().toISOString(),
     processedNow: processed.length,
     cachedChapters: totalDone,
     totalCatalogChapters: queue.length,
+    remainingSweepBudgetToday: hitQuotaWall ? 0 : Math.max(0, allowedChaptersNow - processed.length),
     lastProcessed: processed
   };
 
@@ -312,7 +392,8 @@ export async function onRequest(context) {
   }
 
   return jsonResponse({
-    ok: processed.length > 0,
+    ok: processed.length > 0 || hitQuotaWall,
+    hitQuotaWall,
     ...statusSummary,
     errors
   });
