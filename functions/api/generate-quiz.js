@@ -279,9 +279,10 @@ export async function onRequest(context) {
         const cleanTitle = String(body.title || "🎓 Rookie Scholar").slice(0, 32);
         const cleanXp = Math.max(0, Number(body.xp) || 0);
         const cleanGames = Math.max(0, Number(body.games) || 0);
+        const cleanStreak = Math.max(1, Math.min(999, Math.floor(Number(body.dayStreak) || 1)));
         const addedXp = Math.max(0, Number(body.addedXp) || 0);
 
-        const rec = { id: cleanId, name: cleanName, targetClass: cleanClass, title: cleanTitle, xp: cleanXp, games: cleanGames, lastSeen: Date.now() };
+        const rec = { id: cleanId, name: cleanName, targetClass: cleanClass, title: cleanTitle, xp: cleanXp, games: cleanGames, dayStreak: cleanStreak, lastSeen: Date.now() };
         const beforeLen = players.length;
         players = players.filter((p) => !isGhostVisitor(p));
 
