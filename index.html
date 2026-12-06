@@ -65,15 +65,20 @@
     .avatar-btn { background: linear-gradient(135deg, var(--secondary), var(--primary)); color: #05080f; font-weight: 700; font-size: 0.82rem; border: none; padding: 0 12px; height: 36px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 
     .main-wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 4px 16px 28px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
-    .ad-slot { width: 100%; min-height: 44px; background: rgba(255,255,255,0.015); border: 1px dashed var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 4px; }
+    .ad-slot { display: none; width: 100%; min-height: 44px; background: rgba(255,255,255,0.015); border: 1px dashed var(--border); border-radius: 12px; align-items: center; justify-content: center; overflow: hidden; padding: 4px; }
     .ad-label { font-size: 10px; color: #475569; letter-spacing: 0.5px; text-transform: uppercase; }
 
+    /* HINDI / SANSKRIT LANGUAGE SWITCHER BAR */
+    .lang-toggle-bar { display: none; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 14px 0; padding: 8px 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(139,92,246,0.14), rgba(0,245,212,0.08)); border: 1px solid rgba(0,245,212,0.28); }
+    .lang-toggle-bar.show { display: flex; }
+    .lang-toggle-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-right: 2px; }
+    .lang-pill { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.16s ease; }
+    .lang-pill:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .lang-pill.active { background: linear-gradient(135deg, var(--primary), #00bbf9); border-color: var(--primary); color: #05080f; box-shadow: 0 0 12px var(--primary-glow); }
+    .lang-pill:disabled { opacity: 0.55; cursor: wait; }
+
     /* BIG-SCREEN CHEERING STREAK HERO WIDGET */
-    .streak-widget {
-      background: linear-gradient(135deg, rgba(255,77,0,0.2), rgba(139,92,246,0.25) 48%, rgba(0,245,212,0.16));
-      border: 1.5px solid var(--primary); border-radius: 24px; padding: 18px 20px;
-      display: flex; align-items: center; gap: 16px; box-shadow: 0 16px 38px rgba(0,0,0,0.45);
-    }
+    .streak-widget { background: linear-gradient(135deg, rgba(255,77,0,0.2), rgba(139,92,246,0.25) 48%, rgba(0,245,212,0.16)); border: 1.5px solid var(--primary); border-radius: 24px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; box-shadow: 0 16px 38px rgba(0,0,0,0.45); }
     @media (max-width: 500px) { .streak-widget { flex-direction: column; text-align: center; } .widget-top, .widget-foot { justify-content: center; } }
     .widget-body { flex: 1; min-width: 0; width: 100%; }
     .widget-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
@@ -89,11 +94,7 @@
     .notify-pill.cheer-big-btn { background: linear-gradient(135deg, rgba(255,77,0,0.28), rgba(245,158,11,0.28)); border-color: #fb923c; color: #fef08a; }
 
     /* FULL-SCREEN BIG CHEERING STREAK OVERLAY */
-    .big-cheer-box {
-      background: radial-gradient(circle at 50% 15%, rgba(255,94,0,0.3), transparent 55%), linear-gradient(160deg, #121728, #0b0d13);
-      border: 2px solid var(--primary); border-radius: 28px; padding: 28px 24px; width: 100%; max-width: 600px;
-      text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.85); animation: screenSpring 0.32s ease; max-height: 92vh; overflow-y: auto;
-    }
+    .big-cheer-box { background: radial-gradient(circle at 50% 15%, rgba(255,94,0,0.3), transparent 55%), linear-gradient(160deg, #121728, #0b0d13); border: 2px solid var(--primary); border-radius: 28px; padding: 28px 24px; width: 100%; max-width: 600px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.85); animation: screenSpring 0.32s ease; max-height: 92vh; overflow-y: auto; }
     .big-flame-stage { position: relative; width: 136px; height: 136px; margin: 4px auto 14px; display: grid; place-items: center; }
     .big-flame-stage .flame-aura { inset: -14px; border-radius: 40px; filter: blur(14px); }
     .big-flame-stage .mascot-orb { width: 120px; height: 120px; border-radius: 32px; font-size: 3.8rem; border-width: 3px; }
@@ -101,10 +102,7 @@
     .big-cheer-quote { font-size: 1.06rem; line-height: 1.5; color: var(--text); margin-bottom: 18px; }
 
     /* ADD APP ICON CARD */
-    .install-card {
-      background: linear-gradient(135deg, rgba(0,245,212,0.12), rgba(139,92,246,0.16));
-      border: 1px dashed var(--primary); border-radius: 16px; padding: 13px 14px; margin: 12px 0; text-align: left;
-    }
+    .install-card { background: linear-gradient(135deg, rgba(0,245,212,0.12), rgba(139,92,246,0.16)); border: 1px dashed var(--primary); border-radius: 16px; padding: 13px 14px; margin: 12px 0; text-align: left; }
     .install-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .install-hint { font-size: 0.78rem; color: #cbd5e1; margin-top: 8px; line-height: 1.45; background: rgba(0,0,0,0.38); padding: 8px 10px; border-radius: 10px; }
 
@@ -429,6 +427,7 @@
         </div>
         <button type="button" id="notes-speak-btn" class="speak-btn">🔊 Listen</button>
       </div>
+      <div id="notes-lang-bar" class="lang-toggle-bar"></div>
       <div class="tutor-actions" style="margin-bottom:14px;margin-top:0;">
         <button type="button" id="toggle-cram-btn" class="ai-tutor-btn" style="border-color:var(--accent);">⏱️ 2-Min Exam Cram</button>
         <button type="button" id="notes-to-quiz-btn" class="quiz-from-snap-btn">⚡ Quiz Me on This</button>
@@ -443,7 +442,6 @@
       <div class="notes-section"><h4>📐 Formulas, Laws & Key Terms</h4><ul class="notes-list" id="notes-formulas-list"></ul></div>
     </section>
 
-    <!-- SCREEN 3: SNAP AI -->
     <!-- SCREEN 3: SNAP AI -->
     <section id="snap-screen" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
@@ -462,10 +460,7 @@
       </div>
     </section>
 
-    <div id="snap-ad-slot" class="ad-slot hidden">
-      <!-- ADSTERRA_SNAP_BANNER_HERE -->
-      <span class="ad-label">StudySnap Tutor</span>
-    </div>
+    <div id="snap-ad-slot" class="ad-slot hidden"></div>
 
     <!-- SCREEN 4: TOURNAMENTS -->
     <section id="tournament-screen" class="card hidden">
@@ -510,6 +505,7 @@
       <div id="ghost-bar" class="ghost-bar hidden"><span id="ghost-status"></span><span id="ghost-target"></span></div>
       <div class="timer-track"><div id="timer-fill" class="timer-fill"></div></div>
       <div id="pause-notice" class="pause-notice hidden">⏸ Timer paused — take your time (speed bonus paused for this Q)</div>
+      <div id="quiz-lang-bar" class="lang-toggle-bar"></div>
       <div class="question-header">
         <div id="question-text" class="question-text">Loading question...</div>
         <button type="button" id="speak-q-btn" class="speak-btn">🔊 Listen</button>
@@ -580,10 +576,7 @@
       </div>
     </section>
 
-    <div id="results-ad-slot" class="ad-slot hidden">
-      <!-- ADSTERRA_RESULTS_BANNER_HERE -->
-      <span class="ad-label">StudySnap Results</span>
-    </div>
+    <div id="results-ad-slot" class="ad-slot hidden"></div>
   </main>
 
   <!-- ONE-TIME WELCOME CLASS SURVEY + ADD APP ICON PROMPT -->
@@ -792,16 +785,131 @@
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking'));
     }
-    function speakText(text, btnEl = null) {
+    function speakText(text, btnEl = null, langHint = null) {
       if (!sfx.enabled || !('speechSynthesis' in window)) return;
       const was = btnEl && btnEl.classList.contains('speaking'); stopSpeaking(); if (was) return;
-      const u = new SpeechSynthesisUtterance(String(text).replace(/[*#_`]/g, '')); u.rate = 1.02;
-      const vs = window.speechSynthesis.getVoices(), pref = vs.find(v => v.lang.includes('en-IN')) || vs.find(v => v.lang.startsWith('en'));
+      const clean = String(text).replace(/[*#_`]/g, '');
+      const u = new SpeechSynthesisUtterance(clean); u.rate = 1.0;
+      const hasDevanagari = /[\u0900-\u097F]/.test(clean) || langHint === 'hindi' || langHint === 'sanskrit';
+      const vs = window.speechSynthesis.getVoices();
+      const pref = hasDevanagari
+        ? (vs.find(v => v.lang.toLowerCase().includes('hi')) || vs.find(v => v.lang.includes('en-IN')))
+        : (vs.find(v => v.lang.includes('en-IN')) || vs.find(v => v.lang.startsWith('en')));
+      if (hasDevanagari) u.lang = 'hi-IN';
       if (pref) u.voice = pref;
       if (btnEl) btnEl.classList.add('speaking');
       u.onend = u.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
       window.speechSynthesis.speak(u);
     }
+
+    /* HINDI & SANSKRIT LANGUAGE CONTROLLER (NATIVE DEFAULT + KV-CACHED TRANSLATION) */
+    const StudySnapLang = {
+      state: {
+        notes: { sourceLang: 'english', currentLang: 'english', variants: {}, onApply: null },
+        quiz:  { sourceLang: 'english', currentLang: 'english', variants: {}, onApply: null }
+      },
+
+      detect(label = '', explicitLang = '') {
+        if (explicitLang === 'sanskrit' || explicitLang === 'hindi') return explicitLang;
+        const txt = String(label || '').toLowerCase();
+        if (/(sanskrit|संस्कृत|deepakam|दीपकम्|ruchira|रुचिरा|shemushi|शेमुषी|bhaswati|भास्वती|shashwati|शाश्वती|abhyaswaan|अभ्यासवान्|vyakaranvithi|व्याकरणवीथि|manika|मणिका)/.test(txt)) {
+          return 'sanskrit';
+        }
+        if (/(hindi|हिंदी|हिन्दी|malhar|मल्हार|vasant|वसंत|kshitij|क्षितिज|kritika|कृतिका|sparsh|स्पर्श|sanchayan|संचयन|rimjhim|रिमझिम|sarangi|सारंगी|veena|वीणा|durva|दूर्वा|antral|अंतराल|antara|अंतरा|aroh|आरोह|vitan|वितान|bal ram|bal mahabharat|bharat ki khoj|vyakaran|व्याकरण)/.test(txt)) {
+          return 'hindi';
+        }
+        return 'english';
+      },
+
+      init(type, topicLabel, originalPayload, onApply) {
+        const sourceLang = this.detect(topicLabel, originalPayload?.subjectLang);
+        const st = this.state[type];
+        st.sourceLang = sourceLang;
+        st.currentLang = sourceLang;
+        st.variants = { [sourceLang]: originalPayload };
+        st.onApply = onApply;
+        this.renderBar(type);
+      },
+
+      getCurrentLang(type) {
+        return this.state[type]?.currentLang || 'english';
+      },
+
+      renderBar(type, loadingLang = null) {
+        const bar = $(type === 'notes' ? 'notes-lang-bar' : 'quiz-lang-bar');
+        if (!bar) return;
+        const st = this.state[type];
+        if (st.sourceLang === 'english') {
+          bar.classList.remove('show');
+          bar.innerHTML = '';
+          return;
+        }
+        const buttons = st.sourceLang === 'sanskrit'
+          ? [
+              { code: 'sanskrit', label: 'संस्कृत (Default)' },
+              { code: 'hindi',    label: 'हिंदी' },
+              { code: 'english',  label: 'English' }
+            ]
+          : [
+              { code: 'hindi',   label: 'हिंदी (Default)' },
+              { code: 'english', label: 'English' }
+            ];
+
+        bar.classList.add('show');
+        bar.innerHTML = `<span class="lang-toggle-label">🌐 View in:</span>` + buttons.map((b) => {
+          const isActive = st.currentLang === b.code;
+          const isLoading = loadingLang === b.code;
+          return `<button type="button" class="lang-pill ${isActive ? 'active' : ''}" ${loadingLang ? 'disabled' : ''} data-lang-type="${type}" data-lang-code="${b.code}">${isLoading ? 'Translating...' : b.label}</button>`;
+        }).join('');
+
+        bar.querySelectorAll('.lang-pill').forEach((btn) => {
+          btn.addEventListener('click', () => this.switchTo(btn.dataset.langType, btn.dataset.langCode));
+        });
+      },
+
+      async switchTo(type, targetLang) {
+        const st = this.state[type];
+        if (!st || st.currentLang === targetLang) return;
+        sfx.tick();
+
+        if (st.variants[targetLang]) {
+          st.currentLang = targetLang;
+          this.renderBar(type);
+          if (st.onApply) st.onApply(st.variants[targetLang]);
+          return;
+        }
+
+        // Pause quiz timer politely while translating without penalizing speed bonus
+        const holdQuizTimer = type === 'quiz' && !state.answered && !state.isPaused;
+        if (holdQuizTimer) state.isPaused = true;
+
+        this.renderBar(type, targetLang);
+        try {
+          const res = await fetch('/api/translate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              type,
+              sourceLang: st.sourceLang,
+              targetLang,
+              payload: st.variants[st.sourceLang]
+            })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok || !json.data) throw new Error(json.error || `HTTP ${res.status}`);
+
+          st.variants[targetLang] = json.data;
+          st.currentLang = targetLang;
+          this.renderBar(type);
+          if (st.onApply) st.onApply(json.data);
+        } catch (err) {
+          this.renderBar(type);
+          alert('Could not translate right now: ' + err.message);
+        } finally {
+          if (holdQuizTimer) state.isPaused = false;
+        }
+      }
+    };
 
     /* PWA APP ICON INSTALLER */
     let deferredInstall = null;
@@ -849,7 +957,7 @@
       { id:'champ', label:'🏆 Tournament Champ', cost:99999, rewardOnly:true }
     ];
 
-    const PROFILE_KEY = 'studysnap_profile_v4', CACHE_KEY = 'studysnap_quiz_cache_v8', NOTES_CACHE_KEY = 'studysnap_notes_cache_v2', RIVER_KEY = 'studysnap_river_progress_v1', MISTAKES_KEY = 'studysnap_mistakes_v1';
+    const PROFILE_KEY = 'studysnap_profile_v4', CACHE_KEY = 'studysnap_quiz_cache_v9', NOTES_CACHE_KEY = 'studysnap_notes_cache_v3', RIVER_KEY = 'studysnap_river_progress_v1', MISTAKES_KEY = 'studysnap_mistakes_v1';
 
     function getVisitorId() {
       let id = localStorage.getItem('studysnap_visitor_id');
@@ -1086,7 +1194,7 @@
     }
     document.querySelectorAll('[data-tourney]').forEach(btn => btn.addEventListener('click', () => {
       const deck = window.STUDYSNAP_INSTANT_DECKS[btn.dataset.tourney]; if (!deck) return;
-      sfx.whoosh(); state.activeTournament = deck; state.activeRiverNode = null; state.isMistakeVaultRound = false; state.ghostTimes = null; startQuiz(deck);
+      sfx.whoosh(); state.activeTournament = deck; state.activeRiverNode = null; state.isMistakeVaultRound = false; state.ghostTimes = null; startQuiz(deck, deck.title);
     }));
     $('tourney-board-select').addEventListener('change', (e) => loadTournamentStandings(e.target.value));
 
@@ -1122,7 +1230,7 @@
       const m = getMistakes();
       if (!m.length) { showError('Your Mistake Vault is clear! Missed quiz questions will appear here for revision.', false); return; }
       sfx.whoosh(); state.isMistakeVaultRound = true; state.activeTournament = null; state.activeRiverNode = null; state.ghostTimes = null;
-      startQuiz({ title:'🧠 Mistake Vault Revision', questions:m.slice(0,5) });
+      startQuiz({ title:'🧠 Mistake Vault Revision', questions:m.slice(0,5) }, 'Mistake Vault');
     });
     function saveLocalQuiz(k, obj) {
       try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)||'{}'), ks = Object.keys(c); if (ks.length>=25) delete c[ks[0]]; c[k]=obj; localStorage.setItem(CACHE_KEY, JSON.stringify(c)); renderSidebarHistory(); } catch {}
@@ -1134,7 +1242,7 @@
         entries.forEach(q => {
           const b = document.createElement('button'); b.className = 'history-item';
           b.innerHTML = `<span>⚡ ${escapeHtml(q.title)}</span><span style="color:var(--primary);font-size:0.74rem;">Play</span>`;
-          b.addEventListener('click', () => { closeSidebar(); sfx.whoosh(); state.isMistakeVaultRound = false; state.activeTournament = null; startQuiz(q); });
+          b.addEventListener('click', () => { closeSidebar(); sfx.whoosh(); state.isMistakeVaultRound = false; state.activeTournament = null; startQuiz(q, q._topicContext || q.title); });
           box.appendChild(b);
         });
       } catch {}
@@ -1143,12 +1251,13 @@
     /* NAVIGATION & APP STATE */
     let state = {
       engine:'quiz', inputMode:'topic', photoBase64:null, photoMimeType:null, photoPreviewUrl:null,
-      snapHistory:[], lastSnapTopic:'', vivaActive:false, currentNotes:null,
+      snapHistory:[], lastSnapTopic:'', snapBusy:false, vivaActive:false, vivaStep:0,
+      currentNotes:null, currentNotesTopic:'', currentNotesClass:'',
       quiz:null, activeRiverNode:null, activeTournament:null, isMistakeVaultRound:false,
       isSurvivalMode:false, lives:3, currentIndex:0, score:0, streak:0, bestStreak:0,
       correctCount:0, totalResponseTime:0, questionTimes:[], ghostTimes:null, ghostTargetScore:0,
       ghostChallengerName:'', pendingChallengeQuiz:null, timerInterval:null, timeLeft:15.0,
-      isPaused:false, wasPausedThisQuestion:false, answered:false, lastSelectedIndex:-1, currentDeepExplanation:'', fcIndex:0
+      isPaused:false, wasPausedThisQuestion:false, answered:false, lastSelectedIndex:-1, lastAnswerStatus:'', currentDeepExplanation:'', fcIndex:0
     };
 
     function switchScreen(name) {
@@ -1209,7 +1318,7 @@
     });
     $('sound-toggle').addEventListener('click', () => { sfx.enabled = !sfx.enabled; if (!sfx.enabled) stopSpeaking(); $('sound-toggle').textContent = sfx.enabled ? '🔊' : '🔇'; });
 
-    /* ATTACHMENTS, VOICE & SUBMIT (NO LENS-QUIZ HIJACK!) */
+    /* ATTACHMENTS, VOICE & SUBMIT */
     $('plus-attach-btn').addEventListener('click', (e) => { e.stopPropagation(); $('plus-menu').classList.toggle('hidden'); });
     document.addEventListener('click', () => $('plus-menu').classList.add('hidden'));
     $('trigger-photo-btn').addEventListener('click', () => $('photo-file-input').click());
@@ -1269,7 +1378,8 @@
       if (isBadSearch(content)) { showError("🛡️ Let's keep StudySnap safe and focused on learning! Try a school subject or chapter.", false); return; }
 
       if (state.engine === 'snap') {
-        state.snapHistory = []; state.vivaActive = false; state.lastSnapTopic = content || 'Chapter Photo';
+        state.snapHistory = []; state.vivaActive = false; state.vivaStep = 0; state.lastSnapTopic = content || 'Chapter Photo';
+        updateVivaUI();
         $('snap-chat-thread').innerHTML = ''; switchScreen('snap');
         await runSnapAI(content, state.photoBase64, state.photoMimeType, state.photoPreviewUrl, 'standard'); return;
       }
@@ -1279,17 +1389,19 @@
       const diff = $('difficulty-select').value, count = $('format-select').value === 'survival' ? 10 : 5;
       const cKey = `${state.inputMode}|${cls}|${diff}|${count}|${content.toLowerCase().slice(0,100)}`;
       if (state.inputMode !== 'photo') {
-        try { const cached = JSON.parse(localStorage.getItem(CACHE_KEY)||'{}')[cKey]; if (cached) { startQuiz(cached); return; } } catch {}
+        try { const cached = JSON.parse(localStorage.getItem(CACHE_KEY)||'{}')[cKey]; if (cached) { startQuiz(cached, content); return; } } catch {}
       }
       setBusy(true);
       try {
-        const payload = { action:'quiz', mode:state.inputMode, content, difficulty:diff, studentClass:cls, count };
+        const subjectLang = StudySnapLang.detect(content);
+        const payload = { action:'quiz', mode:state.inputMode, content, difficulty:diff, studentClass:cls, count, subjectLang };
         if (state.inputMode === 'photo') { payload.imageBase64 = state.photoBase64; payload.imageMimeType = state.photoMimeType; }
         const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `Server returned HTTP ${res.status}`);
         if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('Quiz came back empty. Tap Retry!');
-        saveLocalQuiz(cKey, data); setBusy(false); startQuiz(data);
+        data._topicContext = content;
+        saveLocalQuiz(cKey, data); setBusy(false); startQuiz(data, content);
       } catch (err) {
         setBusy(false);
         showError(err.message || 'Could not build this chapter quiz right now. Tap Retry!', !String(err.message).includes('🛡️'));
@@ -1300,32 +1412,41 @@
     async function generateSmartNotes(content, cls) {
       const nKey = `${cls}|${content.toLowerCase().slice(0,100)}`;
       if (state.inputMode !== 'photo') {
-        try { const cached = JSON.parse(localStorage.getItem(NOTES_CACHE_KEY)||'{}')[nKey]; if (cached) { renderNotesScreen(cached, cls); return; } } catch {}
+        try { const cached = JSON.parse(localStorage.getItem(NOTES_CACHE_KEY)||'{}')[nKey]; if (cached) { renderNotesScreen(cached, cls, content); return; } } catch {}
       }
       setBusy(true);
       try {
-        const payload = { action:'notes', content, studentClass:cls };
+        const subjectLang = StudySnapLang.detect(content);
+        const payload = { action:'notes', content, studentClass:cls, subjectLang };
         if (state.inputMode === 'photo') { payload.imageBase64 = state.photoBase64; payload.imageMimeType = state.photoMimeType; }
         const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `Notes returned HTTP ${res.status}`);
+        data._topicContext = content;
         if (state.inputMode !== 'photo') { try { const nc = JSON.parse(localStorage.getItem(NOTES_CACHE_KEY)||'{}'); nc[nKey]=data; localStorage.setItem(NOTES_CACHE_KEY, JSON.stringify(nc)); } catch {} }
-        setBusy(false); renderNotesScreen(data, cls);
+        setBusy(false); renderNotesScreen(data, cls, content);
       } catch (err) { setBusy(false); showError(err.message || 'Could not build notes right now. Tap Retry!', true); }
     }
-    function renderNotesScreen(n, cls) {
-      state.currentNotes = n; switchScreen('notes');
+    function applyNotesContent(n, cls) {
+      state.currentNotes = n;
       $('notes-class-badge').textContent = `${cls} • Smart Notes`;
       $('notes-title').textContent = n.title || 'Revision Notes';
       $('notes-overview').textContent = n.overview || '';
-      $('notes-cram-box').classList.add('hidden');
       $('notes-video-link').href = getYouTubeSearchUrl(n.videoQuery || `${cls} ${n.title}`);
       const fill = (id, arr) => { const el = $(id); el.innerHTML = ''; (arr||[]).forEach(x => { const li = document.createElement('li'); li.textContent = x; el.appendChild(li); }); };
       fill('notes-points-list', n.keyPoints); fill('notes-formulas-list', n.formulas); fill('notes-cram-list', n.examCram);
     }
+    function renderNotesScreen(n, cls, topicLabel = '') {
+      state.currentNotesTopic = topicLabel || n._topicContext || n.title || '';
+      state.currentNotesClass = cls;
+      switchScreen('notes');
+      $('notes-cram-box').classList.add('hidden');
+      applyNotesContent(n, cls);
+      StudySnapLang.init('notes', state.currentNotesTopic, n, (translated) => applyNotesContent(translated, cls));
+    }
     $('toggle-cram-btn').addEventListener('click', () => { sfx.whoosh(); $('notes-cram-box').classList.toggle('hidden'); });
-    $('notes-speak-btn').addEventListener('click', () => { if (state.currentNotes) speakText(`${state.currentNotes.title}. ${state.currentNotes.overview}. ${(state.currentNotes.keyPoints||[]).join('. ')}`, $('notes-speak-btn')); });
-    $('notes-to-quiz-btn').addEventListener('click', () => { if (!state.currentNotes) return; clearPhoto(); state.inputMode='topic'; renderAttachBar(); setEngine('quiz'); $('main-prompt-input').value = state.currentNotes.title; launchPrimaryAction(); });
+    $('notes-speak-btn').addEventListener('click', () => { if (state.currentNotes) speakText(`${state.currentNotes.title}. ${state.currentNotes.overview}. ${(state.currentNotes.keyPoints||[]).join('. ')}`, $('notes-speak-btn'), StudySnapLang.getCurrentLang('notes')); });
+    $('notes-to-quiz-btn').addEventListener('click', () => { if (!state.currentNotes) return; clearPhoto(); state.inputMode='topic'; renderAttachBar(); setEngine('quiz'); $('main-prompt-input').value = state.currentNotesTopic || state.currentNotes.title; launchPrimaryAction(); });
 
     /* SNAP AI + ORAL VIVA */
     function updateVivaUI() {
@@ -1381,7 +1502,6 @@
       a.innerHTML = `<div class="snap-badge-header"><span>${state.vivaActive?'🎙️ Snap Oral Viva Examiner':'✨ Snap AI'}</span><span style="display:inline-flex;align-items:center;gap:6px;"><span class="spinner" style="border-top-color:var(--primary);border-color:rgba(255,255,255,0.2);"></span>Thinking...</span></div><div style="color:var(--muted);">Preparing your response...</div>`;
       th.appendChild(a);
 
-      // Gemini-style shift straight to the new prompt
       requestAnimationFrame(() => u.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 
       try {
@@ -1460,11 +1580,26 @@
     $('snap-followup-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('snap-followup-btn').click(); });
 
     /* QUIZ GAMEPLAY */
-    function startQuiz(obj) {
+    function applyQuizTranslation(translatedQuiz) {
+      state.quiz = translatedQuiz;
+      const q = state.quiz.questions[state.currentIndex];
+      if (!q) return;
+      $('question-text').textContent = q.q;
+      const optionSpans = document.querySelectorAll('#options-list .option-text');
+      optionSpans.forEach((sp, i) => { if (q.options[i] !== undefined) sp.textContent = q.options[i]; });
+      if (state.answered) {
+        const prefix = state.lastAnswerStatus === 'ok' ? '✅ Spot on!' : state.lastAnswerStatus === 'timeout' ? '⏰ Time up!' : '❌ Saved to Mistake Vault!';
+        $('explanation-text').innerHTML = `<strong>${prefix}</strong> ${escapeHtml(q.explanation)}`;
+      }
+    }
+
+    function startQuiz(obj, topicLabel = '') {
       state.quiz = obj;
       state.isSurvivalMode = $('format-select').value === 'survival' && obj.questions.length >= 10 && !state.isMistakeVaultRound && !state.ghostTimes && !state.activeTournament;
       state.lives = 3; state.currentIndex = 0; state.score = 0; state.streak = 0; state.bestStreak = 0; state.correctCount = 0; state.totalResponseTime = 0; state.questionTimes = [];
-      switchScreen('quiz'); renderQuestion();
+      switchScreen('quiz');
+      StudySnapLang.init('quiz', topicLabel || obj._topicContext || obj.title, obj, (translated) => applyQuizTranslation(translated));
+      renderQuestion();
     }
     function updateHeartsUI() {
       const el = $('hearts-display');
@@ -1473,7 +1608,7 @@
     }
     function renderQuestion() {
       clearInterval(state.timerInterval); stopSpeaking();
-      state.answered = false; state.isPaused = false; state.wasPausedThisQuestion = false; state.timeLeft = 15.0;
+      state.answered = false; state.lastAnswerStatus = ''; state.isPaused = false; state.wasPausedThisQuestion = false; state.timeLeft = 15.0;
       const tot = state.quiz.questions.length, q = state.quiz.questions[state.currentIndex];
       $('boss-banner').classList.toggle('hidden', !(state.isSurvivalMode && state.currentIndex === tot - 1));
       updateHeartsUI();
@@ -1499,7 +1634,7 @@
       ['A','B','C','D'].forEach((L, idx) => {
         if (!q.options[idx]) return;
         const b = document.createElement('button'); b.className = 'option-btn';
-        b.innerHTML = `<span class="option-letter">${L}</span><span>${escapeHtml(q.options[idx])}</span>`;
+        b.innerHTML = `<span class="option-letter">${L}</span><span class="option-text">${escapeHtml(q.options[idx])}</span>`;
         b.addEventListener('click', () => handleAnswer(idx));
         list.appendChild(b);
       });
@@ -1522,7 +1657,7 @@
       if (state.isPaused) { state.wasPausedThisQuestion = true; $('pause-timer-btn').classList.add('paused'); $('pause-timer-btn').textContent = '▶ Resume'; $('timer-fill').classList.add('paused-bar'); $('pause-notice').classList.remove('hidden'); }
       else { $('pause-timer-btn').classList.remove('paused'); $('pause-timer-btn').textContent = '⏸ Pause'; $('timer-fill').classList.remove('paused-bar'); $('pause-notice').classList.add('hidden'); }
     });
-    $('speak-q-btn').addEventListener('click', () => { const q = state.quiz.questions[state.currentIndex]; speakText(`${q.q}. A: ${q.options[0]}. B: ${q.options[1]}. C: ${q.options[2]}. D: ${q.options[3]}.`, $('speak-q-btn')); });
+    $('speak-q-btn').addEventListener('click', () => { const q = state.quiz.questions[state.currentIndex]; speakText(`${q.q}. A: ${q.options[0]}. B: ${q.options[1]}. C: ${q.options[2]}. D: ${q.options[3]}.`, $('speak-q-btn'), StudySnapLang.getCurrentLang('quiz')); });
 
     function handleAnswer(idx) {
       if (state.answered) return;
@@ -1535,6 +1670,7 @@
       const q = state.quiz.questions[state.currentIndex], btns = document.querySelectorAll('.option-btn');
       btns.forEach(b => b.disabled = true);
       const ok = idx === q.answerIndex, isBoss = state.isSurvivalMode && state.currentIndex === state.quiz.questions.length - 1;
+      state.lastAnswerStatus = ok ? 'ok' : (idx === -1 ? 'timeout' : 'wrong');
       const targetBtn = (idx >= 0 && btns[idx]) ? btns[idx] : btns[q.answerIndex];
       const rect = targetBtn ? targetBtn.getBoundingClientRect() : { left: window.innerWidth/2, top: window.innerHeight/2, width: 0, height: 0 };
       const bx = rect.left + rect.width/2, by = rect.top + rect.height/2;
@@ -1569,19 +1705,20 @@
       $('next-btn').classList.remove('hidden');
     }
 
-    $('speak-exp-btn').addEventListener('click', () => { const q = state.quiz.questions[state.currentIndex]; speakText(`Correct answer: ${q.options[q.answerIndex]}. ${q.explanation}`, $('speak-exp-btn')); });
+    $('speak-exp-btn').addEventListener('click', () => { const q = state.quiz.questions[state.currentIndex]; speakText(`Correct answer: ${q.options[q.answerIndex]}. ${q.explanation}`, $('speak-exp-btn'), StudySnapLang.getCurrentLang('quiz')); });
     $('ai-explain-btn').addEventListener('click', async () => {
       const q = state.quiz.questions[state.currentIndex], btn = $('ai-explain-btn');
+      const viewLang = StudySnapLang.getCurrentLang('quiz');
       btn.disabled = true; btn.textContent = '⏳ Thinking...';
       try {
-        const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'explain', topic:state.quiz.title, question:q.q, options:q.options, userAnswer:q.options[state.lastSelectedIndex]||'None', correctAnswer:q.options[q.answerIndex] }) });
+        const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'explain', topic:state.quiz.title, question:q.q, options:q.options, userAnswer:q.options[state.lastSelectedIndex]||'None', correctAnswer:q.options[q.answerIndex], viewLang }) });
         const d = await res.json(); state.currentDeepExplanation = d.explanation || q.explanation;
       } catch { state.currentDeepExplanation = q.explanation; }
       $('ai-deep-text').textContent = `🤖 Snap Tutor: ${state.currentDeepExplanation}`;
       $('ai-deep-box').classList.remove('hidden'); btn.textContent = '✨ Explained';
-      if (sfx.enabled) speakText(state.currentDeepExplanation, $('speak-deep-btn'));
+      if (sfx.enabled) speakText(state.currentDeepExplanation, $('speak-deep-btn'), viewLang);
     });
-    $('speak-deep-btn').addEventListener('click', () => speakText(state.currentDeepExplanation, $('speak-deep-btn')));
+    $('speak-deep-btn').addEventListener('click', () => speakText(state.currentDeepExplanation, $('speak-deep-btn'), StudySnapLang.getCurrentLang('quiz')));
     $('next-btn').addEventListener('click', () => { sfx.whoosh(); const out = state.isSurvivalMode && state.lives <= 0; state.currentIndex++; if (!out && state.currentIndex < state.quiz.questions.length) renderQuestion(); else showResults(); });
 
     /* RESULTS, GHOST & FLASHCARDS */
@@ -1618,10 +1755,11 @@
       $('stat-accuracy').textContent = `${state.correctCount}/${tot}`; $('stat-streak').textContent = `${state.bestStreak}x`; $('stat-speed').textContent = `${avg}s`;
 
       const rev = $('review-list'); rev.innerHTML = '';
+      const activeLang = StudySnapLang.getCurrentLang('quiz');
       state.quiz.questions.forEach((item, i) => {
         const ans = item.options[item.answerIndex], d = document.createElement('div'); d.className = 'review-item';
         d.innerHTML = `<div class="review-q"><span>${i+1}. ${escapeHtml(item.q)}</span><button type="button" class="speak-btn">🔊</button></div><div class="review-ans">✓ ${escapeHtml(ans)}</div><div class="review-exp">${escapeHtml(item.explanation)}</div><a href="${getYouTubeSearchUrl(item.videoQuery||state.quiz.title)}" target="_blank" rel="noopener" class="video-link-btn">📺 Watch Video</a>`;
-        d.querySelector('.speak-btn').addEventListener('click', (e) => speakText(`Question ${i+1}: ${item.q}. Answer: ${ans}. ${item.explanation}`, e.currentTarget));
+        d.querySelector('.speak-btn').addEventListener('click', (e) => speakText(`Question ${i+1}: ${item.q}. Answer: ${ans}. ${item.explanation}`, e.currentTarget, activeLang));
         rev.appendChild(d);
       });
     }
@@ -1634,7 +1772,7 @@
       try { await navigator.clipboard.writeText(msg); $('share-btn').textContent = '✅ GHOST CHALLENGE COPIED!'; setTimeout(() => $('share-btn').textContent = '👻 CHALLENGE FRIEND (SAME QUIZ + GHOST)', 3000); }
       catch { prompt('Copy challenge:', msg); }
     });
-    $('solo-ghost-btn').addEventListener('click', () => { sfx.whoosh(); state.ghostTimes = [...state.questionTimes]; state.ghostTargetScore = state.score; state.ghostChallengerName = 'Your Ghost'; startQuiz(state.quiz); });
+    $('solo-ghost-btn').addEventListener('click', () => { sfx.whoosh(); state.ghostTimes = [...state.questionTimes]; state.ghostTargetScore = state.score; state.ghostChallengerName = 'Your Ghost'; startQuiz(state.quiz, state.quiz._topicContext || state.quiz.title); });
 
     $('open-flashcards-btn').addEventListener('click', () => { sfx.whoosh(); state.fcIndex = 0; switchScreen('flashcard'); renderFlashcard(); });
     function renderFlashcard() {
@@ -1646,7 +1784,7 @@
     $('flashcard-stage').addEventListener('click', () => { sfx.whoosh(); $('flashcard-inner').classList.toggle('flipped'); });
     $('fc-prev-btn').addEventListener('click', () => { sfx.tick(); state.fcIndex = (state.fcIndex - 1 + state.quiz.questions.length) % state.quiz.questions.length; renderFlashcard(); });
     $('fc-next-btn').addEventListener('click', () => { sfx.tick(); state.fcIndex = (state.fcIndex + 1) % state.quiz.questions.length; renderFlashcard(); });
-    $('fc-speak-btn').addEventListener('click', () => { const c = state.quiz.questions[state.fcIndex]; speakText($('flashcard-inner').classList.contains('flipped') ? `Answer: ${c.options[c.answerIndex]}. ${c.explanation}` : `Question: ${c.q}`, $('fc-speak-btn')); });
+    $('fc-speak-btn').addEventListener('click', () => { const c = state.quiz.questions[state.fcIndex]; speakText($('flashcard-inner').classList.contains('flipped') ? `Answer: ${c.options[c.answerIndex]}. ${c.explanation}` : `Question: ${c.q}`, $('fc-speak-btn'), StudySnapLang.getCurrentLang('quiz')); });
 
     /* BOOTSTRAP */
     window.addEventListener('DOMContentLoaded', () => {
@@ -1668,7 +1806,7 @@
         }
       }
     });
-    $('accept-ghost-btn').addEventListener('click', () => { if (!state.pendingChallengeQuiz) return; sfx.whoosh(); state.isMistakeVaultRound = false; state.activeTournament = null; startQuiz(state.pendingChallengeQuiz); });
+    $('accept-ghost-btn').addEventListener('click', () => { if (!state.pendingChallengeQuiz) return; sfx.whoosh(); state.isMistakeVaultRound = false; state.activeTournament = null; startQuiz(state.pendingChallengeQuiz, state.pendingChallengeQuiz.title); });
   </script>
 </body>
 </html>
