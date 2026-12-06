@@ -989,7 +989,7 @@
       const def = { visitorId:vid, name:`Visitor #${num}`, isDefaultName:true, targetClass:'Class 8', surveyCompleted:false, xp:0, games:0, streak:0, dayStreak:1, lastActiveDate:'', dailyXp:0, dailyXpDate:todayStr(), unlockedThemes:['cyan'], equippedTheme:'cyan', unlockedTitles:['rookie'], equippedTitle:'rookie', notifyEnabled:false, lastNotifiedDate:'' };
       try { return { ...def, ...(JSON.parse(localStorage.getItem(PROFILE_KEY)) || {}) }; } catch { return def; }
     }
-    function saveProfile(p, addedXp = 0) { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); refreshProfileUI(); syncWithGlobalLeaderboard(p, addedXp); }
+    function saveProfile(p, addedXp = 0) { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); refreshProfileUI(); syncWithGlobalLeaderboard(p, addedXp, true); }
     function recordDailyProgress(xpEarned) {
       const p = getProfile(), t = todayStr(), y = new Date(Date.now() - 86400000).toISOString().slice(0,10);
       if (p.dailyXpDate !== t) { p.dailyXp = 0; p.dailyXpDate = t; }
@@ -1176,10 +1176,14 @@
     });
 
     /* LEADERBOARD, CLASS BATTLE & TOURNAMENTS */
-    async function syncWithGlobalLeaderboard(prof = null, addedXp = 0) {
+    async function syncWithGlobalLeaderboard(prof = null, addedXp = 0, shouldWrite = false) {
       const p = prof || getProfile(), titleObj = SHOP_TITLES.find(t => t.id === p.equippedTitle) || SHOP_TITLES[0];
+      const canSync = shouldWrite && (p.xp > 0 || !p.isDefaultName);
+      const payload = canSync
+        ? { action:'sync_player', visitorId:p.visitorId, name:p.name, targetClass:p.targetClass, title:titleObj.label, xp:p.xp, games:p.games, addedXp }
+        : { action:'get_leaderboard' };
       try {
-        const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'sync_player', visitorId:p.visitorId, name:p.name, targetClass:p.targetClass, title:titleObj.label, xp:p.xp, games:p.games, addedXp }) });
+        const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
         const data = await res.json();
         if (res.ok) { mergeExtraBooks(data.extraBooks || []); renderGlobalLeaderboard(data.players || [], p); renderClassPrideBattle(data.classScores || {}); }
       } catch {}
