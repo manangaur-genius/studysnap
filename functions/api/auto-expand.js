@@ -42,6 +42,17 @@ function makeLibKey(type, cls, content) {
   return `${type}_${cls || "any"}_${content || ""}`.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 110);
 }
 
+function detectSubjectLanguage(book = "", ch = "") {
+  const txt = `${book} ${ch}`.toLowerCase();
+  if (/(sanskrit|संस्कृत|deepakam|दीपकम्|ruchira|रुचिरा|shemushi|शेमुषी|bhaswati|भास्वती|shashwati|शाश्वती|abhyaswaan|अभ्यासवान्|vyakaranvithi|व्याकरणवीथि|manika|मणिका)/.test(txt)) {
+    return "sanskrit";
+  }
+  if (/(hindi|हिंदी|हिन्दी|malhar|मल्हार|vasant|वसंत|kshitij|क्षितिज|kritika|कृतिका|sparsh|स्पर्श|sanchayan|संचयन|rimjhim|रिमझिम|sarangi|सारंगी|veena|वीणा|durva|दूर्वा|antral|अंतराल|antara|अंतरा|aroh|आरोह|vitan|वितान|bal ram|bal mahabharat|bharat ki khoj|vyakaran|व्याकरण)/.test(txt)) {
+    return "hindi";
+  }
+  return "english";
+}
+
 function getUtcDateStr() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -128,13 +139,21 @@ async function sendToModel(apiKey, model, sysText, userText, useLowThinking = tr
 }
 
 async function generateChapterBundle(apiKey, cls, book, ch) {
+  const subjectLang = detectSubjectLanguage(book, ch);
+
+  const langRule = subjectLang === "sanskrit"
+    ? "LANGUAGE RULE: Keep all JSON keys in exact English, but write EVERY string value (notes title, overview, keyPoints, formulas, examCram, quiz title, questions, options, explanations) strictly in clear NCERT school-level SANSKRIT using Devanagari script. Keep only videoQuery in English/Hinglish for YouTube search."
+    : subjectLang === "hindi"
+      ? "LANGUAGE RULE: Keep all JSON keys in exact English, but write EVERY string value (notes title, overview, keyPoints, formulas, examCram, quiz title, questions, options, explanations) strictly in clear NCERT HINDI using Devanagari script. Keep only videoQuery in English/Hinglish for YouTube search."
+      : "LANGUAGE RULE: Write all text in clear, student-friendly English.";
+
   const sys = `Return ONLY valid JSON with BOTH "notes" and "quiz" for this single chapter:
 {
   "notes": {
     "title": "Short chapter title (max 45 chars)",
     "overview": "Clear 2-3 sentence introduction to the chapter.",
     "keyPoints": ["Key concept 1", "Key concept 2", "Key concept 3", "Key concept 4", "Key concept 5"],
-    "formulas": ["Important formula, law, date, or rule 1", "Important formula/rule 2", "Important formula/rule 3"],
+    "formulas": ["Important formula, grammar rule, law, date, or shloka 1", "Rule 2", "Rule 3"],
     "examCram": ["Likely Exam Q1 -> Crisp 1-line answer", "Likely Exam Q2 -> Crisp 1-line answer", "Likely Exam Q3 -> Crisp 1-line answer", "Likely Exam Q4 -> Crisp 1-line answer", "Likely Exam Q5 -> Crisp 1-line answer"],
     "videoQuery": "Short YouTube search query for an animated concept video"
   },
@@ -151,11 +170,12 @@ async function generateChapterBundle(apiKey, cls, book, ch) {
     ]
   }
 }
-Rules: Exactly 5 quiz questions, 4 options each, answerIndex 0-3, plain readable text only (no markdown ** or #).`;
+Rules: Keep JSON keys strictly in English. Exactly 5 quiz questions, 4 options each, answerIndex 0-3, plain readable text only (no markdown ** or #). ${langRule}`;
 
   const userText = `You are an expert NCERT/CBSE teacher for ${cls}.
 Textbook: "${book}"
 Chapter: "${ch}"
+${langRule}
 Generate complete exam-ready revision notes (with 2-minute exam cram Q&As) AND a 5-question Medium-difficulty quiz aligned tightly to this exact textbook chapter.`;
 
   let lastErr = "No model succeeded";
@@ -177,7 +197,9 @@ Generate complete exam-ready revision notes (with 2-minute exam cram Q&As) AND a
         if (!raw) continue;
         const parsed = parseJsonSafe(raw);
         if (parsed?.notes?.overview && Array.isArray(parsed?.quiz?.questions) && parsed.quiz.questions.length >= 4) {
-          return { ok: true, bundle: parsed, model };
+          parsed.notes.subjectLang = subjectLang;
+          parsed.quiz.subjectLang = subjectLang;
+          return { ok: true, bundle: parsed, model, subjectLang };
         }
       } else {
         lastErr = `${model}: HTTP ${res.status}`;
@@ -321,7 +343,6 @@ export async function onRequest(context) {
     });
   }
 
-  // Up to 3 chapters per 2-minute burst keeps RPM & Worker execution safely within limits
   const requestedBatch = Math.min(3, Math.max(1, Number(url.searchParams.get("batch")) || 3));
   const batchSize = Math.min(requestedBatch, allowedChaptersNow);
   const pending = queue.filter((item) => !doneMap[item.id]).slice(0, batchSize);
@@ -361,6 +382,7 @@ export async function onRequest(context) {
       cls: item.cls,
       book: item.book,
       chapter: item.ch,
+      lang: result.subjectLang,
       model: result.model
     });
   }
