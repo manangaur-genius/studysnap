@@ -1180,7 +1180,7 @@
       const p = prof || getProfile(), titleObj = SHOP_TITLES.find(t => t.id === p.equippedTitle) || SHOP_TITLES[0];
       const canSync = shouldWrite && (p.xp > 0 || !p.isDefaultName);
       const payload = canSync
-        ? { action:'sync_player', visitorId:p.visitorId, name:p.name, targetClass:p.targetClass, title:titleObj.label, xp:p.xp, games:p.games, addedXp }
+        ? { action:'sync_player', visitorId:p.visitorId, name:p.name, targetClass:p.targetClass, title:titleObj.label, xp:p.xp, games:p.games, dayStreak:p.dayStreak || 1, addedXp }
         : { action:'get_leaderboard' };
       try {
         const res = await fetch('/api/generate-quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
@@ -1196,7 +1196,8 @@
       players.forEach((e, i) => {
         const isMe = e.id === me.visitorId, m = i===0?'🥇':i===1?'🥈':i===2?'🥉':`#${i+1}`;
         const d = document.createElement('div'); d.className = `lb-row ${isMe?'me':''}`;
-        d.innerHTML = `<div><div><strong>${m} ${escapeHtml(e.name)}</strong> ${isMe?'(You)':''}</div><div class="lb-meta">${escapeHtml(e.title||'🎓 Scholar')} • ${escapeHtml(e.targetClass||'Student')}</div></div><span style="color:var(--primary);font-weight:700;">${e.xp||0} XP</span>`;
+        const streak = Math.max(1, Number(e.dayStreak) || 1);
+        d.innerHTML = `<div><div><strong>${m} ${escapeHtml(e.name)}</strong> ${isMe?'(You)':''}</div><div class="lb-meta">${escapeHtml(e.title||'🎓 Scholar')} • ${escapeHtml(e.targetClass||'Student')}</div></div><div style="text-align:right;flex-shrink:0;"><div style="color:var(--primary);font-weight:700;">${e.xp||0} XP</div><div style="font-size:0.72rem;color:#fde047;font-weight:700;">🔥 ${streak}d</div></div>`;
         list.appendChild(d);
       });
     }
