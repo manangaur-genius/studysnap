@@ -24,6 +24,27 @@ function makeLibKey(type, cls, content) {
   return `${type}_${cls || "any"}_${content || ""}`.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 110);
 }
 
+function detectSubjectLanguage(text = "") {
+  const txt = String(text || "").toLowerCase();
+  if (/(sanskrit|संस्कृत|deepakam|दीपकम्|ruchira|रुचिरा|shemushi|शेमुषी|bhaswati|भास्वती|shashwati|शाश्वती|abhyaswaan|अभ्यासवान्|vyakaranvithi|व्याकरणवीथि|manika|मणिका)/.test(txt)) {
+    return "sanskrit";
+  }
+  if (/(hindi|हिंदी|हिन्दी|malhar|मल्हार|vasant|वसंत|kshitij|क्षितिज|kritika|कृतिका|sparsh|स्पर्श|sanchayan|संचयन|rimjhim|रिमझिम|sarangi|सारंगी|veena|वीणा|durva|दूर्वा|antral|अंतराल|antara|अंतरा|aroh|आरोह|vitan|वितान|bal ram|bal mahabharat|bharat ki khoj|vyakaran|व्याकरण)/.test(txt)) {
+    return "hindi";
+  }
+  return "english";
+}
+
+function getLanguageRule(subjectLang) {
+  if (subjectLang === "sanskrit") {
+    return "LANGUAGE RULE: Keep all JSON keys strictly in English, but write EVERY string value (title, overview, keyPoints, formulas, examCram, questions, options, explanations) strictly in clear NCERT school-level SANSKRIT using Devanagari script. Keep only videoQuery in English/Hinglish for YouTube search.";
+  }
+  if (subjectLang === "hindi") {
+    return "LANGUAGE RULE: Keep all JSON keys strictly in English, but write EVERY string value (title, overview, keyPoints, formulas, examCram, questions, options, explanations) strictly in clear NCERT HINDI using Devanagari script. Keep only videoQuery in English/Hinglish for YouTube search.";
+  }
+  return "LANGUAGE RULE: Write all text in clear, student-friendly English.";
+}
+
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -362,22 +383,28 @@ export async function onRequest(context) {
       return jsonResponse({ added: newEntry });
     }
 
-    // 6. SMART NOTES GENERATOR
+    // 6. SMART NOTES GENERATOR (Native Devanagari default for Hindi & Sanskrit)
     if (action === "notes") {
       const { content, studentClass, imageBase64, imageMimeType } = body;
       const cls = studentClass || "Class 8";
+      const subjectLang = ["hindi", "sanskrit", "english"].includes(body.subjectLang)
+        ? body.subjectLang
+        : detectSubjectLanguage(content);
 
       if (!imageBase64 && kv && content) {
         const cachedNote = await kvGetJson(kv, makeLibKey("notes", cls, content), null);
-        if (cachedNote) return jsonResponse(cachedNote);
+        if (cachedNote) {
+          return jsonResponse({ ...cachedNote, subjectLang: cachedNote.subjectLang || subjectLang });
+        }
       }
 
+      const langRule = getLanguageRule(subjectLang);
       const parts = [];
       if (imageBase64) {
-        parts.push({ text: `You are an expert NCERT/CBSE teacher for ${cls}. Read this image and create crisp, high-scoring revision notes.${content ? ` Focus on: "${content.slice(0, 400)}"` : ""}` });
+        parts.push({ text: `You are an expert NCERT/CBSE teacher for ${cls}. Read this image and create crisp, high-scoring revision notes.${content ? ` Focus on: "${content.slice(0, 400)}"` : ""}\n${langRule}` });
         parts.push({ inlineData: { mimeType: imageMimeType || "image/jpeg", data: imageBase64 } });
       } else {
-        parts.push({ text: `You are an expert NCERT/CBSE teacher for ${cls}. Create crisp, exam-ready revision notes for: "${String(content || "").slice(0, 2000)}".` });
+        parts.push({ text: `You are an expert NCERT/CBSE teacher for ${cls}. Create crisp, exam-ready revision notes for: "${String(content || "").slice(0, 2000)}".\n${langRule}` });
       }
 
       const sys = `Return ONLY valid JSON:
@@ -385,19 +412,20 @@ export async function onRequest(context) {
   "title": "Short chapter title (max 45 chars)",
   "overview": "Clear 2-3 sentence introduction.",
   "keyPoints": ["Key concept 1", "Key concept 2", "Key concept 3", "Key concept 4", "Key concept 5"],
-  "formulas": ["Important formula, law, date, or rule 1", "Important formula/rule 2", "Important formula/rule 3"],
+  "formulas": ["Important formula, grammar rule, law, date, or shloka 1", "Rule 2", "Rule 3"],
   "examCram": ["Likely Exam Q1 -> Crisp 1-line answer", "Likely Exam Q2 -> Crisp 1-line answer", "Likely Exam Q3 -> Crisp 1-line answer", "Likely Exam Q4 -> Crisp 1-line answer", "Likely Exam Q5 -> Crisp 1-line answer"],
   "videoQuery": "Short YouTube search query for an animated concept video"
 }
-Plain readable text only (no markdown ** or #).`;
+Keep JSON keys strictly in English. Plain readable text only (no markdown ** or #). ${langRule}`;
 
       const out = await callGeminiSmart(apiKey, sys, parts, kv);
       if (!out.ok) return jsonResponse({ error: formatAiError("Notes Studio error", out) }, 502);
 
-      if (!imageBase64 && kv && content && out.data?.overview) {
-        await kvPutJson(kv, makeLibKey("notes", cls, content), out.data);
+      const finalNotes = { ...out.data, subjectLang };
+      if (!imageBase64 && kv && content && finalNotes.overview) {
+        await kvPutJson(kv, makeLibKey("notes", cls, content), finalNotes);
       }
-      return jsonResponse(out.data);
+      return jsonResponse(finalNotes);
     }
 
     // 7. ASK SNAP AI + 3-QUESTION ORAL VIVA
@@ -451,13 +479,21 @@ Student input: "${(question || "Solve and explain this photo.").slice(0, 3000)}"
 
     // 8. IN-QUIZ DEEP TUTOR EXPLANATION
     if (action === "explain") {
-      const { question, options, userAnswer, correctAnswer, topic } = body;
+      const { question, options, userAnswer, correctAnswer, topic, viewLang } = body;
+      const explainLang = viewLang || detectSubjectLanguage(topic);
+      const explainLangNote = explainLang === "sanskrit"
+        ? "Write the explanation in simple NCERT Sanskrit (Devanagari)."
+        : explainLang === "hindi"
+          ? "Write the explanation in clear Hindi (Devanagari). Keep any tested Sanskrit words in Sanskrit Devanagari inside single quotes."
+          : "Write the explanation in clear English. Keep any tested Sanskrit or Hindi words in Devanagari inside single quotes.";
+
       const prompt = `You are Snap (created by Manan Gaur), a friendly tutor.
 Topic: "${topic || "General"}"
 Question: "${question}"
 Options: ${JSON.stringify(options || [])}
 Student picked: "${userAnswer || "No answer"}"
 Correct answer: "${correctAnswer}"
+${explainLangNote}
 Explain in 3 short, friendly sentences why "${correctAnswer}" is right using a simple real-world example.`;
 
       const out = await callGeminiSmart(
@@ -470,31 +506,35 @@ Explain in 3 short, friendly sentences why "${correctAnswer}" is right using a s
       return jsonResponse({ explanation: out.data?.explanation || "Review the core concept and keep going!" });
     }
 
-    // 9. QUIZ GENERATOR
+    // 9. QUIZ GENERATOR (Native Devanagari default for Hindi & Sanskrit)
     const { mode, content, difficulty, studentClass, imageBase64, imageMimeType, count } = body;
     const qCount = count === 10 ? 10 : 5;
     const cls = studentClass || "Class 8";
     const diffLevel = difficulty || "Medium";
+    const subjectLang = ["hindi", "sanskrit", "english"].includes(body.subjectLang)
+      ? body.subjectLang
+      : detectSubjectLanguage(content);
 
     if (mode === "topic" && qCount === 5 && !imageBase64 && kv && content) {
       const cachedQuiz = await kvGetJson(kv, makeLibKey("quiz", cls, content), null);
       if (cachedQuiz && Array.isArray(cachedQuiz.questions) && cachedQuiz.questions.length > 0) {
-        return jsonResponse(cachedQuiz);
+        return jsonResponse({ ...cachedQuiz, subjectLang: cachedQuiz.subjectLang || subjectLang });
       }
     }
 
+    const langRule = getLanguageRule(subjectLang);
     const parts = [];
     const survivalNote = qCount === 10 ? " Escalate difficulty from Q1 to Q9 and make Q10 a Final Boss question." : "";
 
     if (mode === "photo" && imageBase64) {
-      parts.push({ text: `Create a fast-paced ${qCount}-question multiple-choice quiz for ${cls} based on this image. Difficulty: ${diffLevel}.${survivalNote}${content ? ` Focus: "${content.slice(0, 400)}"` : ""}` });
+      parts.push({ text: `Create a fast-paced ${qCount}-question multiple-choice quiz for ${cls} based on this image. Difficulty: ${diffLevel}.${survivalNote}${content ? ` Focus: "${content.slice(0, 400)}"` : ""}\n${langRule}` });
       parts.push({ inlineData: { mimeType: imageMimeType || "image/jpeg", data: imageBase64 } });
     } else {
       const trimmed = String(content || "").slice(0, 6000);
       parts.push({
         text: mode === "notes"
-          ? `Create a ${qCount}-question multiple-choice quiz for ${cls} strictly from these study notes (Difficulty: ${diffLevel}).${survivalNote}\nNotes:\n"""${trimmed}"""`
-          : `Create a ${qCount}-question multiple-choice quiz for ${cls} on the chapter/topic "${trimmed}" (Difficulty: ${diffLevel}).${survivalNote} Align closely with NCERT/syllabus concepts.`
+          ? `Create a ${qCount}-question multiple-choice quiz for ${cls} strictly from these study notes (Difficulty: ${diffLevel}).${survivalNote}\n${langRule}\nNotes:\n"""${trimmed}"""`
+          : `Create a ${qCount}-question multiple-choice quiz for ${cls} on the chapter/topic "${trimmed}" (Difficulty: ${diffLevel}).${survivalNote} Align closely with NCERT/syllabus concepts.\n${langRule}`
       });
     }
 
@@ -511,17 +551,18 @@ Explain in 3 short, friendly sentences why "${correctAnswer}" is right using a s
     }
   ]
 }
-Rules: Exactly ${qCount} questions, 4 options each, answerIndex 0-3, no markdown asterisks.`;
+Rules: Keep JSON keys strictly in English. Exactly ${qCount} questions, 4 options each, answerIndex 0-3, no markdown asterisks. ${langRule}`;
 
     const out = await callGeminiSmart(apiKey, sys, parts, kv);
     if (!out.ok || !Array.isArray(out.data?.questions) || out.data.questions.length === 0) {
       return jsonResponse({ error: formatAiError("Quiz builder error", out) }, 502);
     }
 
+    const finalQuiz = { ...out.data, subjectLang };
     if (mode === "topic" && qCount === 5 && !imageBase64 && kv && content) {
-      await kvPutJson(kv, makeLibKey("quiz", cls, content), out.data);
+      await kvPutJson(kv, makeLibKey("quiz", cls, content), finalQuiz);
     }
-    return jsonResponse(out.data);
+    return jsonResponse(finalQuiz);
   } catch (error) {
     console.error("Handler error:", error);
     return jsonResponse({ error: `Server error: ${error.message || "Unexpected failure"}` }, 500);
